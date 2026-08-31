@@ -1,0 +1,50 @@
+{
+  "_comment": [
+    "Firebase is used for TWO things only, both free on the Spark plan:",
+    "  1. Cloud Messaging (push delivery) — configured via the platform blocks",
+    "     below, which is what generates lib/firebase_options.dart and",
+    "     android/app/google-services.json.",
+    "  2. Hosting for the Flutter web admin panel.",
+    "",
+    "Firestore, Storage and Functions have all moved to Supabase. Their config",
+    "(firestore.rules, firestore.indexes.json, storage.rules, functions/) has",
+    "been deleted — the equivalents now live in supabase/schema.sql and",
+    "supabase/functions/.",
+    "",
+    "Deploy the web panel with:  flutter build web && firebase deploy --only hosting"
+  ],
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "backend-testing-d4ece",
+          "appId": "1:103971069446:android:1fc8ee2975b18d4429ed87",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "backend-testing-d4ece",
+          "configurations": {
+            "android": "1:103971069446:android:1fc8ee2975b18d4429ed87",
+            "web": "1:103971069446:web:7c86efca2ae81ec629ed87"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

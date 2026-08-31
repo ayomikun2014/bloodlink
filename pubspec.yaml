@@ -1,0 +1,95 @@
+name: bloodlink
+description: "BloodLink — Intelligent Blood Bank Management System"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ── State Management ──────────────────────────────────────────────────────
+  # Provider: UI → Provider → Service → Supabase (strict architecture)
+  provider: ^6.1.2
+
+  # ── Supabase ──────────────────────────────────────────────────────────────
+  # The whole backend: Postgres database, Auth, Storage, Realtime, and Edge
+  # Functions all come from this single package. Replaces cloud_firestore,
+  # firebase_auth and firebase_storage.
+  supabase_flutter: ^2.8.0
+
+  # ── Firebase (Cloud Messaging ONLY) ───────────────────────────────────────
+  # FCM is the only piece of Firebase left, and it is kept because it is free
+  # on the Spark plan — it was Cloud FUNCTIONS that required the paid Blaze
+  # plan, not messaging. Push delivery is now triggered by a Supabase Edge
+  # Function (supabase/functions/send-push) instead of a Cloud Function.
+  #
+  # firebase_core is required purely to initialise firebase_messaging.
+  firebase_core: ^3.13.1
+  firebase_messaging: ^15.2.5
+
+  # ── UI & Fonts ────────────────────────────────────────────────────────────
+  # Custom typography (Inter/Outfit) for a polished UI in later phases
+  google_fonts: ^6.2.1
+
+  # ── Location ──────────────────────────────────────────────────────────────
+  # Get the donor's GPS position and calculate distances to hospitals/donors
+  geolocator: ^13.0.2
+
+  # Interactive map for viewing/editing a saved GPS pin. Tiles come from
+  # OpenStreetMap (free, no API key) — matches the Nominatim reverse-geocoding
+  # already used elsewhere in the app, so no Google Maps key is needed anywhere.
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+
+
+  # ── Formatting & Internationalisation ────────────────────────────────────
+  # Date formatting (DateFormat), used in DateHelper (timeAgo, formatDate, etc.)
+  intl: ^0.20.2
+
+  # ── Charts ────────────────────────────────────────────────────────────────
+  # Admin dashboard: donation trends, stock levels, fulfilment rate bar/line charts
+  fl_chart: ^0.70.2
+
+  # ── Networking ────────────────────────────────────────────────────────────
+  # HTTP client for calling the Anthropic Claude API (AiService)
+  http: ^1.4.0
+
+  # ── Media ─────────────────────────────────────────────────────────────────
+  # Allow donors to upload a profile photo from camera or gallery
+  image_picker: ^1.1.2
+
+  # Efficiently load and cache profile photos from Supabase Storage URLs
+  cached_network_image: ^3.4.1
+
+  # ── Notifications ─────────────────────────────────────────────────────────
+  # Show FCM alerts as local banners when the app is in the foreground
+  flutter_local_notifications: ^18.0.1
+
+  # ── Persistence ───────────────────────────────────────────────────────────
+  # Cache the logged-in user's uid/role so we can skip the auth stream on cold start
+  shared_preferences: ^2.5.3
+
+  # ── IDs ───────────────────────────────────────────────────────────────────
+  # Generate unique IDs for donations, notifications, and units where we need
+  # the ID before the write (e.g. a blood unit that references its donation)
+  uuid: ^4.5.1
+
+  cupertino_icons: ^1.0.8
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Recommended lint rules — enforces null-safety, style, and best practices
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
