@@ -20,6 +20,8 @@
 //   doing that from the client would mean shipping a server key in the app.
 // ============================================================================
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -63,7 +65,7 @@ class NotificationService extends SupabaseService {
       if (_isInitialized) {
         // Already initialised, but the session may have changed — resync the
         // token only if it actually differs, to avoid a pointless write.
-        final token = await messaging.getToken();
+        final token = await _tokenOrNull();
         final uid = currentUid;
         if (token != null && uid != null && token != currentFcmToken) {
           await _authService.saveFcmToken(uid, token);
@@ -72,11 +74,19 @@ class NotificationService extends SupabaseService {
       }
       _isInitialized = true;
 
-      // 1. Request OS notification permission
-      await messaging.requestPermission(alert: true, badge: true, sound: true);
+      // 1. Request OS notification permission. Bounded, but generously — this
+      // one genuinely waits on a person reading a permission prompt, unlike
+      // getToken() below. Only a truly stuck browser call should trip it.
+      try {
+        await messaging
+            .requestPermission(alert: true, badge: true, sound: true)
+            .timeout(const Duration(seconds: 20));
+      } catch (e) {
+        debugPrint('NotificationService: permission request did not complete ($e); continuing.');
+      }
 
       // 2. Get the FCM token and save it only if different
-      final token = await messaging.getToken();
+      final token = await _tokenOrNull();
       final uid = currentUid;
       if (token != null && uid != null && token != currentFcmToken) {
         await _authService.saveFcmToken(uid, token);
@@ -131,6 +141,25 @@ class NotificationService extends SupabaseService {
       });
     } catch (e) {
       debugPrint('NotificationService initialization failed: $e');
+    }
+  }
+
+  /// FCM's `getToken()` — bounded.
+  ///
+  /// On web, a service worker that failed to register once (missing
+  /// `firebase-messaging-sw.js`, wrong MIME type, browser cache holding the
+  /// bad registration) does not reliably make later `getToken()` calls throw.
+  /// The underlying JS promise can simply never settle. That is what left
+  /// registration stuck on its very first await with no error and no timeout
+  /// in the console — the loading state had nothing to end it. Push
+  /// registration must never be able to block sign-up, sign-in, or anything
+  /// else in the app.
+  Future<String?> _tokenOrNull() async {
+    try {
+      return await messaging.getToken().timeout(const Duration(seconds: 6));
+    } catch (e) {
+      debugPrint('NotificationService: FCM token unavailable ($e); continuing without it.');
+      return null;
     }
   }
 

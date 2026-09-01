@@ -691,15 +691,24 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    request.hospital,
-                                    style: AppTypography.headingSm,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                  // Expanded gives the ellipsis a bounded
+                                  // width to clip against. Without it, a Text
+                                  // with maxLines/overflow set is still sized
+                                  // to its own intrinsic (full) width inside a
+                                  // Row, so a long hospital name pushed past
+                                  // the chip instead of truncating — that was
+                                  // the 110px RenderFlex overflow.
+                                  Expanded(
+                                    child: Text(
+                                      request.hospital,
+                                      style: AppTypography.headingSm,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
+                                  const SizedBox(width: AppSpacing.sm),
                                   StatusChip.urgency(request.urgency),
                                 ],
                               ),

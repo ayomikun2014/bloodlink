@@ -160,9 +160,14 @@ class AuthService extends SupabaseService {
 
       // Retrieve the device FCM token immediately so push notifications
       // (e.g. the welcome message) can be delivered from the first instant.
+      // Bounded: on web, getToken() called against a service worker that
+      // failed to register can hang the underlying JS promise indefinitely
+      // instead of rejecting. This is the very first await in registration,
+      // so an unbounded hang here left the whole sign-up stuck with no error
+      // and nothing further printed.
       String? fcmToken;
       try {
-        fcmToken = await FirebaseMessaging.instance.getToken();
+        fcmToken = await FirebaseMessaging.instance.getToken().timeout(const Duration(seconds: 6));
       } catch (e) {
         debugPrint('Error retrieving FCM token in registerDonor: $e');
       }
@@ -518,9 +523,10 @@ class AuthService extends SupabaseService {
       final uid = authUser.id;
       _assertSessionSwitchedTo(uid);
 
+      // Bounded — see the note in registerDonor().
       String? fcmToken;
       try {
-        fcmToken = await FirebaseMessaging.instance.getToken();
+        fcmToken = await FirebaseMessaging.instance.getToken().timeout(const Duration(seconds: 6));
       } catch (e) {
         debugPrint('Error retrieving FCM token in registerStaff: $e');
       }
