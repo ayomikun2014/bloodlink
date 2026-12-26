@@ -253,9 +253,10 @@ class RequestService extends SupabaseService {
         ])
         .order('createdAt', ascending: false)
         .map((rows) {
-          return mapRows(rows, BloodRequestModel.fromMap)
-              .where((r) => patientGroups.contains(r.bloodGroup))
-              .toList();
+          return mapRows(
+            rows,
+            BloodRequestModel.fromMap,
+          ).where((r) => patientGroups.contains(r.bloodGroup)).toList();
         })
         .handleError((Object e) {
           throw AppException.fromDatabase(e);

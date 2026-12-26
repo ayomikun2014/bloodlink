@@ -44,14 +44,17 @@ class RequestDetailScreen extends StatelessWidget {
       if (destination != null) {
         if (origin != null) {
           mapUrl = Uri.parse(
-              'https://www.google.com/maps/dir/?api=1&origin=${origin.latitude},${origin.longitude}&destination=${destination.latitude},${destination.longitude}&travelmode=driving');
+            'https://www.google.com/maps/dir/?api=1&origin=${origin.latitude},${origin.longitude}&destination=${destination.latitude},${destination.longitude}&travelmode=driving',
+          );
         } else {
           mapUrl = Uri.parse(
-              'https://www.google.com/maps/dir/?api=1&destination=${destination.latitude},${destination.longitude}&travelmode=driving');
+            'https://www.google.com/maps/dir/?api=1&destination=${destination.latitude},${destination.longitude}&travelmode=driving',
+          );
         }
       } else {
         mapUrl = Uri.parse(
-            'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(request.hospital)}');
+          'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(request.hospital)}',
+        );
       }
 
       if (await canLaunchUrl(mapUrl)) {
@@ -133,7 +136,7 @@ class RequestDetailScreen extends StatelessWidget {
         final body = status == DonorResponse.statusArrived
             ? '$donorName has arrived at the hospital for request.'
             : '$donorName is now on the way to donate blood.';
-        
+
         await context.read<NotificationProvider>().sendNotification(
           userId: request.requesterId,
           title: title,
@@ -241,8 +244,9 @@ class RequestDetailScreen extends StatelessWidget {
     // like the others made it read as "you're good to go".
     final isWaiting = !canTravel && !isArrived && !isFulfilled;
     final accent = isWaiting ? AppColors.warning : AppColors.success;
-    final accentSurface =
-        isWaiting ? AppColors.warningSurface : AppColors.successSurface;
+    final accentSurface = isWaiting
+        ? AppColors.warningSurface
+        : AppColors.successSurface;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -494,7 +498,8 @@ class RequestDetailScreen extends StatelessWidget {
                         AppSection(
                           title: 'Location & Map',
                           child: GestureDetector(
-                            onTap: () => _openMapDirections(context, request, donorLoc),
+                            onTap: () =>
+                                _openMapDirections(context, request, donorLoc),
                             child: AppCard(
                               padding: EdgeInsets.zero,
                               child: Column(
@@ -503,37 +508,50 @@ class RequestDetailScreen extends StatelessWidget {
                                   if (hospitalLoc != null)
                                     ClipRRect(
                                       borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(AppSpacing.radiusLg),
-                                        topRight: Radius.circular(AppSpacing.radiusLg),
+                                        topLeft: Radius.circular(
+                                          AppSpacing.radiusLg,
+                                        ),
+                                        topRight: Radius.circular(
+                                          AppSpacing.radiusLg,
+                                        ),
                                       ),
                                       child: Image.network(
                                         'https://static-maps.yandex.ru/1.x/?ll=${hospitalLoc.longitude},${hospitalLoc.latitude}&z=14&l=map&size=450,150&pt=${hospitalLoc.longitude},${hospitalLoc.latitude},pm2rdl',
                                         height: 140.0,
                                         width: double.infinity,
                                         fit: BoxFit.cover,
-                                        errorBuilder: (context, error, stackTrace) {
-                                          return Container(
-                                            height: 140.0,
-                                            color: isDark ? AppColors.darkOutline : AppColors.outline,
-                                            child: const Center(
-                                              child: Icon(
-                                                Icons.map_outlined,
-                                                size: 48.0,
-                                                color: AppColors.textSecondary,
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                        loadingBuilder: (context, child, loadingProgress) {
-                                          if (loadingProgress == null) return child;
-                                          return Container(
-                                            height: 140.0,
-                                            color: isDark ? AppColors.darkOutline : AppColors.outline,
-                                            child: const Center(
-                                              child: CircularProgressIndicator(),
-                                            ),
-                                          );
-                                        },
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                              return Container(
+                                                height: 140.0,
+                                                color: isDark
+                                                    ? AppColors.darkOutline
+                                                    : AppColors.outline,
+                                                child: const Center(
+                                                  child: Icon(
+                                                    Icons.map_outlined,
+                                                    size: 48.0,
+                                                    color:
+                                                        AppColors.textSecondary,
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                        loadingBuilder:
+                                            (context, child, loadingProgress) {
+                                              if (loadingProgress == null)
+                                                return child;
+                                              return Container(
+                                                height: 140.0,
+                                                color: isDark
+                                                    ? AppColors.darkOutline
+                                                    : AppColors.outline,
+                                                child: const Center(
+                                                  child:
+                                                      CircularProgressIndicator(),
+                                                ),
+                                              );
+                                            },
                                       ),
                                     )
                                   else
@@ -544,8 +562,12 @@ class RequestDetailScreen extends StatelessWidget {
                                             ? AppColors.darkOutline
                                             : AppColors.outline,
                                         borderRadius: const BorderRadius.only(
-                                          topLeft: Radius.circular(AppSpacing.radiusLg),
-                                          topRight: Radius.circular(AppSpacing.radiusLg),
+                                          topLeft: Radius.circular(
+                                            AppSpacing.radiusLg,
+                                          ),
+                                          topRight: Radius.circular(
+                                            AppSpacing.radiusLg,
+                                          ),
                                         ),
                                       ),
                                       child: const Center(
@@ -557,9 +579,12 @@ class RequestDetailScreen extends StatelessWidget {
                                       ),
                                     ),
                                   Padding(
-                                    padding: const EdgeInsets.all(AppSpacing.md),
+                                    padding: const EdgeInsets.all(
+                                      AppSpacing.md,
+                                    ),
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Row(
                                           children: [
@@ -571,9 +596,11 @@ class RequestDetailScreen extends StatelessWidget {
                                             Expanded(
                                               child: Text(
                                                 request.hospital,
-                                                style: AppTypography.bodySm.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                ),
+                                                style: AppTypography.bodySm
+                                                    .copyWith(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                               ),
                                             ),
                                           ],
@@ -590,10 +617,12 @@ class RequestDetailScreen extends StatelessWidget {
                                               AppSpacing.gapSm,
                                               Text(
                                                 'Approximately ${distance.toStringAsFixed(1)} km away from you',
-                                                style: AppTypography.caption.copyWith(
-                                                  color: AppColors.success,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
+                                                style: AppTypography.caption
+                                                    .copyWith(
+                                                      color: AppColors.success,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                               ),
                                             ],
                                           ),
@@ -627,87 +656,91 @@ class RequestDetailScreen extends StatelessWidget {
                   child: hasResponded
                       ? _buildMovementPanel(context, request, user.uid, isDark)
                       : (request.status == RequestStatus.fulfilled ||
-                              request.status == RequestStatus.cancelled)
-                          ? Container(
-                              padding: const EdgeInsets.all(AppSpacing.md),
-                              decoration: BoxDecoration(
+                            request.status == RequestStatus.cancelled)
+                      ? Container(
+                          padding: const EdgeInsets.all(AppSpacing.md),
+                          decoration: BoxDecoration(
+                            color: request.status == RequestStatus.fulfilled
+                                ? (isDark
+                                      ? AppColors.success.withValues(
+                                          alpha: 0.15,
+                                        )
+                                      : AppColors.successSurface)
+                                : (isDark
+                                      ? AppColors.darkOutline
+                                      : AppColors.surfaceVariant),
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusLg,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                request.status == RequestStatus.fulfilled
+                                    ? Icons.check_circle_outline
+                                    : Icons.cancel_outlined,
                                 color: request.status == RequestStatus.fulfilled
-                                    ? (isDark
-                                        ? AppColors.success.withValues(alpha: 0.15)
-                                        : AppColors.successSurface)
-                                    : (isDark
-                                        ? AppColors.darkOutline
-                                        : AppColors.surfaceVariant),
-                                borderRadius: BorderRadius.circular(
-                                  AppSpacing.radiusLg,
-                                ),
+                                    ? AppColors.success
+                                    : AppColors.textSecondary,
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    request.status == RequestStatus.fulfilled
-                                        ? Icons.check_circle_outline
-                                        : Icons.cancel_outlined,
-                                    color: request.status == RequestStatus.fulfilled
+                              AppSpacing.gapSm,
+                              Expanded(
+                                child: Text(
+                                  request.status == RequestStatus.fulfilled
+                                      ? 'This blood request has been fulfilled. Thank you for your support!'
+                                      : 'This blood request was cancelled by the hospital.',
+                                  style: AppTypography.bodySm.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color:
+                                        request.status ==
+                                            RequestStatus.fulfilled
                                         ? AppColors.success
                                         : AppColors.textSecondary,
                                   ),
-                                  AppSpacing.gapSm,
-                                  Expanded(
-                                    child: Text(
-                                      request.status == RequestStatus.fulfilled
-                                          ? 'This blood request has been fulfilled. Thank you for your support!'
-                                          : 'This blood request was cancelled by the hospital.',
-                                      style: AppTypography.bodySm.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: request.status == RequestStatus.fulfilled
-                                            ? AppColors.success
-                                            : AppColors.textSecondary,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : !isEligible
-                          ? Container(
-                              padding: const EdgeInsets.all(AppSpacing.md),
-                              decoration: BoxDecoration(
-                                color: isDark
-                                    ? AppColors.darkOutline
-                                    : AppColors.surfaceVariant,
-                                borderRadius: BorderRadius.circular(
-                                  AppSpacing.radiusLg,
                                 ),
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  const Icon(
-                                    Icons.info_outline,
+                            ],
+                          ),
+                        )
+                      : !isEligible
+                      ? Container(
+                          padding: const EdgeInsets.all(AppSpacing.md),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? AppColors.darkOutline
+                                : AppColors.surfaceVariant,
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusLg,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(
+                                Icons.info_outline,
+                                color: AppColors.textSecondary,
+                              ),
+                              AppSpacing.gapSm,
+                              Expanded(
+                                child: Text(
+                                  inCooldown
+                                      ? 'You are currently in recovery cooldown and cannot donate.'
+                                      : 'You are temporarily deferred from donating.',
+                                  style: AppTypography.bodySm.copyWith(
                                     color: AppColors.textSecondary,
                                   ),
-                                  AppSpacing.gapSm,
-                                  Expanded(
-                                    child: Text(
-                                      inCooldown
-                                          ? 'You are currently in recovery cooldown and cannot donate.'
-                                          : 'You are temporarily deferred from donating.',
-                                      style: AppTypography.bodySm.copyWith(
-                                        color: AppColors.textSecondary,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
-                            )
-                          : AppButton(
-                              label: 'Respond to Request',
-                              onPressed: () =>
-                                  _respond(context, request.id, user.uid),
-                              isLoading: requestProvider.isLoading,
-                            ),
+                            ],
+                          ),
+                        )
+                      : AppButton(
+                          label: 'Respond to Request',
+                          onPressed: () =>
+                              _respond(context, request.id, user.uid),
+                          isLoading: requestProvider.isLoading,
+                        ),
                 ),
               ],
             ),

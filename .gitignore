@@ -54,3 +54,12 @@ supabase/.branches/
 # Never commit a Firebase service account key — it can send push as your project
 **/serviceAccountKey.json
 **/*-firebase-adminsdk-*.json
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+node_modules/
+.artifacts/

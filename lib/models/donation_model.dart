@@ -69,21 +69,18 @@ class DonationModel {
     return DonationModel(
       id: id,
       donorId: map['donorId'] as String? ?? map['donor_id'] as String? ?? '',
-      donorName: map['donorName'] as String? ??
-          map['donor_name'] as String? ??
-          '',
-      bloodGroup: map['bloodGroup'] as String? ??
-          map['blood_group'] as String? ??
-          '',
+      donorName:
+          map['donorName'] as String? ?? map['donor_name'] as String? ?? '',
+      bloodGroup:
+          map['bloodGroup'] as String? ?? map['blood_group'] as String? ?? '',
       volumeMl: Db.intOr(map['volumeMl'] ?? map['volume_ml'], 450),
       donationDate: Db.dateOr(
         map['donationDate'] ?? map['donation_date'],
         DateTime.now(),
       ),
       location: map['location'] as String? ?? '',
-      verifiedBy: map['verifiedBy'] as String? ??
-          map['verified_by'] as String? ??
-          '',
+      verifiedBy:
+          map['verifiedBy'] as String? ?? map['verified_by'] as String? ?? '',
       requestId: map['requestId'] as String? ?? map['request_id'] as String?,
       status: DonationStatus.fromString(map['status'] as String?),
       notes: map['notes'] as String?,

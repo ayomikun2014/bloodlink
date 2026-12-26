@@ -30,9 +30,7 @@ class AuthGate extends StatelessWidget {
 
     // 1. Loading state validation
     if (authProvider.isLoading) {
-      return const Scaffold(
-        body: AppLoader(),
-      );
+      return const Scaffold(body: AppLoader());
     }
 
     // 2. Unauthenticated check — redirect to login immediately
@@ -48,18 +46,14 @@ class AuthGate extends StatelessWidget {
         }
       });
       // Return a blank loading screen while the redirect is scheduled
-      return const Scaffold(
-        body: AppLoader(),
-      );
+      return const Scaffold(body: AppLoader());
     }
 
     final user = authProvider.currentUser;
 
     // 3. User Document Integrity Validation
     if (user.isEmpty) {
-      return const Scaffold(
-        body: AppLoader(),
-      );
+      return const Scaffold(body: AppLoader());
     }
 
     // 4. Deactivation Check
@@ -78,10 +72,7 @@ class AuthGate extends StatelessWidget {
                     size: 64.0,
                   ),
                   AppSpacing.gapMd,
-                  Text(
-                    'Account Deactivated',
-                    style: AppTypography.headingMd,
-                  ),
+                  Text('Account Deactivated', style: AppTypography.headingMd),
                   AppSpacing.gapSm,
                   Text(
                     'Your account has been deactivated. Please contact support for assistance.',

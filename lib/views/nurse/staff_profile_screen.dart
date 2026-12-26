@@ -51,7 +51,10 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
         final updatedUser = await userService.getUser(uid);
         if (updatedUser != null && context.mounted) {
           authProvider.updateCachedUser(updatedUser);
-          AppDialogs.showSuccessSnack(context, 'Profile photo updated successfully!');
+          AppDialogs.showSuccessSnack(
+            context,
+            'Profile photo updated successfully!',
+          );
         }
       } catch (e) {
         if (context.mounted) {
@@ -72,7 +75,7 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
     final formKey = GlobalKey<FormState>();
     final nameCtrl = TextEditingController(text: user.fullName);
     final hospitalCtrl = TextEditingController(text: user.hospital ?? '');
-    
+
     // Safely strip the '234' country prefix so only the core 10 digits load for editing
     var phoneText = user.phone;
     final cleanedPhone = phoneText.replaceAll(RegExp(r'[\s\-\(\)\+\.]'), '');
@@ -184,7 +187,10 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
                               setDialogState(() => selectedDob = date);
                             }
                           },
-                          icon: const Icon(Icons.calendar_today_outlined, size: 16.0),
+                          icon: const Icon(
+                            Icons.calendar_today_outlined,
+                            size: 16.0,
+                          ),
                           label: Text(
                             selectedDob != null
                                 ? DateFormat('yyyy-MM-dd').format(selectedDob!)
@@ -208,9 +214,15 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
                 ElevatedButton(
                   onPressed: () async {
                     if (formKey.currentState!.validate()) {
-                      AppDialogs.showLoadingDialog(context, message: 'Updating profile...');
+                      AppDialogs.showLoadingDialog(
+                        context,
+                        message: 'Updating profile...',
+                      );
                       try {
-                        final normalizedPhone = Validators.normalizeNigerianPhone(phoneCtrl.text.trim());
+                        final normalizedPhone =
+                            Validators.normalizeNigerianPhone(
+                              phoneCtrl.text.trim(),
+                            );
                         final updated = user.copyWith(
                           fullName: nameCtrl.text.trim(),
                           hospital: hospitalCtrl.text.trim(),
@@ -221,14 +233,24 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
                         await UserService().updateUser(updated);
                         authProvider.updateCachedUser(updated);
                         if (context.mounted) {
-                          AppDialogs.hideLoadingDialog(context); // 1. Hide loader first
+                          AppDialogs.hideLoadingDialog(
+                            context,
+                          ); // 1. Hide loader first
                           Navigator.of(context).pop(); // 2. Close edit dialog
-                          AppDialogs.showSuccessSnack(context, 'Profile updated successfully!');
+                          AppDialogs.showSuccessSnack(
+                            context,
+                            'Profile updated successfully!',
+                          );
                         }
                       } catch (e) {
                         if (context.mounted) {
-                          AppDialogs.hideLoadingDialog(context); // Hide loader on error
-                          AppDialogs.showErrorSnack(context, 'Update failed: $e');
+                          AppDialogs.hideLoadingDialog(
+                            context,
+                          ); // Hide loader on error
+                          AppDialogs.showErrorSnack(
+                            context,
+                            'Update failed: $e',
+                          );
                         }
                       }
                     }
@@ -264,10 +286,9 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
     if (confirmed == true && context.mounted) {
       await context.read<AuthProvider>().logout();
       if (context.mounted) {
-        Navigator.of(context).pushNamedAndRemoveUntil(
-          AppRoutes.authGate,
-          (route) => false,
-        );
+        Navigator.of(
+          context,
+        ).pushNamedAndRemoveUntil(AppRoutes.authGate, (route) => false);
       }
     }
   }
@@ -276,7 +297,8 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
     final confirmed = await AppDialogs.confirm(
       context,
       title: 'Delete Account Permanently',
-      message: 'Are you sure you want to permanently delete your staff account? This action is irreversible and will erase all your profile data and records.',
+      message:
+          'Are you sure you want to permanently delete your staff account? This action is irreversible and will erase all your profile data and records.',
       confirmLabel: 'Delete Permanently',
       isDestructive: true,
     );
@@ -286,17 +308,19 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
       try {
         final uid = context.read<AuthProvider>().currentUser.uid;
         await UserService().deleteUser(uid);
-        
+
         if (context.mounted) {
           await context.read<AuthProvider>().logout();
-          
+
           if (context.mounted) {
             AppDialogs.hideLoadingDialog(context); // 1. Hide loader first
-            AppDialogs.showSuccessSnack(context, 'Your account has been permanently deleted.');
-            Navigator.of(context).pushNamedAndRemoveUntil(
-              AppRoutes.authGate,
-              (route) => false,
+            AppDialogs.showSuccessSnack(
+              context,
+              'Your account has been permanently deleted.',
             );
+            Navigator.of(
+              context,
+            ).pushNamedAndRemoveUntil(AppRoutes.authGate, (route) => false);
           }
         }
       } catch (e) {
@@ -358,7 +382,9 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
                         Text(
                           user.email,
                           style: AppTypography.bodySm.copyWith(
-                            color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                            color: isDark
+                                ? AppColors.darkTextSecondary
+                                : AppColors.textSecondary,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -387,7 +413,11 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
                           _ProfileInfoTile(
                             icon: Icons.local_hospital_outlined,
                             label: 'Hospital Name',
-                            value: user.hospital != null && user.hospital!.isNotEmpty ? user.hospital! : 'Not set',
+                            value:
+                                user.hospital != null &&
+                                    user.hospital!.isNotEmpty
+                                ? user.hospital!
+                                : 'Not set',
                           ),
                           const Divider(),
                           _ProfileInfoTile(
@@ -399,13 +429,17 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
                           _ProfileInfoTile(
                             icon: Icons.calendar_today_outlined,
                             label: 'Date of Birth',
-                            value: DateFormat('yyyy-MM-dd').format(user.dateOfBirth),
+                            value: DateFormat(
+                              'yyyy-MM-dd',
+                            ).format(user.dateOfBirth),
                           ),
                           const Divider(),
                           _ProfileInfoTile(
                             icon: Icons.phone_outlined,
                             label: 'Phone Number',
-                            value: user.phone.isNotEmpty ? user.phone : 'Not set',
+                            value: user.phone.isNotEmpty
+                                ? user.phone
+                                : 'Not set',
                           ),
                         ],
                       ),
@@ -420,30 +454,44 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
                         children: [
                           SwitchListTile(
                             value: themeProvider.isDarkMode,
-                            activeThumbColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                            activeThumbColor: isDark
+                                ? AppColors.darkPrimary
+                                : AppColors.primary,
                             onChanged: (val) {
-                              themeProvider.setThemeMode(val ? ThemeMode.dark : ThemeMode.light);
+                              themeProvider.setThemeMode(
+                                val ? ThemeMode.dark : ThemeMode.light,
+                              );
                             },
                             title: const Text('Dark Color Theme'),
                             subtitle: Text(
                               'Adjust the interface display contrast scheme.',
                               style: AppTypography.bodySm.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.textSecondary,
                               ),
                             ),
                             contentPadding: EdgeInsets.zero,
                           ),
                           const Divider(),
                           ListTile(
-                            leading: const Icon(Icons.logout, color: AppColors.danger),
+                            leading: const Icon(
+                              Icons.logout,
+                              color: AppColors.danger,
+                            ),
                             title: const Text(
                               'Log Out',
-                              style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                color: AppColors.danger,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             subtitle: Text(
                               'Sign out of your account on this device.',
                               style: AppTypography.bodySm.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.textSecondary,
                               ),
                             ),
                             contentPadding: EdgeInsets.zero,
@@ -451,15 +499,23 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
                           ),
                           const Divider(),
                           ListTile(
-                            leading: const Icon(Icons.delete_forever_outlined, color: AppColors.danger),
+                            leading: const Icon(
+                              Icons.delete_forever_outlined,
+                              color: AppColors.danger,
+                            ),
                             title: const Text(
                               'Delete Account',
-                              style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                color: AppColors.danger,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             subtitle: Text(
                               'Permanently erase your staff account and records.',
                               style: AppTypography.bodySm.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.textSecondary,
                               ),
                             ),
                             contentPadding: EdgeInsets.zero,
@@ -505,9 +561,7 @@ class _ProfileInfoTile extends StatelessWidget {
             width: 130.0,
             child: Text(
               label,
-              style: AppTypography.bodyMd.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppTypography.bodyMd.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
           AppSpacing.gapMd,
@@ -515,7 +569,9 @@ class _ProfileInfoTile extends StatelessWidget {
             child: Text(
               value,
               style: AppTypography.bodyMd.copyWith(
-                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.textSecondary,
               ),
             ),
           ),

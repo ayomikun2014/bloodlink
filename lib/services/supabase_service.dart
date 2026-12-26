@@ -125,13 +125,15 @@ class SupabaseService {
     T Function(Map<String, dynamic> data, String id) fromMap, {
     String idKey = DbTables.idKey,
   }) {
-    return stream.map((rows) {
-      if (rows.isEmpty) return null;
-      final row = rows.first;
-      return fromMap(row, '${row[idKey]}');
-    }).handleError((Object e) {
-      throw AppException.fromDatabase(e);
-    });
+    return stream
+        .map((rows) {
+          if (rows.isEmpty) return null;
+          final row = rows.first;
+          return fromMap(row, '${row[idKey]}');
+        })
+        .handleError((Object e) {
+          throw AppException.fromDatabase(e);
+        });
   }
 
   /// Maps already-fetched rows to models. Used when a stream needs extra

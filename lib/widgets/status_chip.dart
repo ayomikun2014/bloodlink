@@ -252,9 +252,6 @@ class _PulsingWrapperState extends State<_PulsingWrapper>
 
   @override
   Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _animation,
-      child: widget.child,
-    );
+    return FadeTransition(opacity: _animation, child: widget.child);
   }
 }

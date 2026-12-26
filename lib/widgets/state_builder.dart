@@ -37,10 +37,7 @@ class StateBuilder extends StatelessWidget {
       case ViewState.loading:
         return loadingWidget ?? const Center(child: ShimmerList());
       case ViewState.error:
-        return EmptyState.error(
-          errorMessage,
-          onRetry ?? () {},
-        );
+        return EmptyState.error(errorMessage, onRetry ?? () {});
       case ViewState.success:
       case ViewState.idle:
         if (isEmpty) {

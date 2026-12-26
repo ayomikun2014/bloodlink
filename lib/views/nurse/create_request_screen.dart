@@ -91,13 +91,15 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
               ? 'GPS Coordinates Loaded: (${loc.latitude.toStringAsFixed(5)}, ${loc.longitude.toStringAsFixed(5)})'
               : 'GPS Coordinates Unavailable (Falling back to hospital name)';
         });
-        if (loc != null) _mapController.move(ll.LatLng(loc.latitude, loc.longitude), 15);
+        if (loc != null)
+          _mapController.move(ll.LatLng(loc.latitude, loc.longitude), 15);
       }
     } catch (_) {
       if (mounted) {
         setState(() {
           _isFetchingLocation = false;
-          _locationStatus = 'GPS Coordinates Unavailable (Falling back to hospital name)';
+          _locationStatus =
+              'GPS Coordinates Unavailable (Falling back to hospital name)';
         });
       }
     }
@@ -139,7 +141,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
       final staff = context.read<AuthProvider>().currentUser;
       final requestProvider = context.read<RequestProvider>();
 
-      final hospitalLocation = _hospitalLocation ?? await LocationService().getCurrentGeoPoint();
+      final hospitalLocation =
+          _hospitalLocation ?? await LocationService().getCurrentGeoPoint();
 
       final request = BloodRequestModel(
         id: '', // Firestore generates document ID automatically
@@ -187,7 +190,10 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
           );
           await matchingProvider.findAndRankDonors(requestWithId);
           if (matchingProvider.rankedDonors.isNotEmpty) {
-            await matchingProvider.notifyDonors(requestWithId, count: matchingProvider.rankedDonors.length);
+            await matchingProvider.notifyDonors(
+              requestWithId,
+              count: matchingProvider.rankedDonors.length,
+            );
           }
         } catch (e) {
           debugPrint('Error triggering automatic matching notifications: $e');
@@ -320,7 +326,9 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                         color: isDark
                             ? AppColors.darkOutline
                             : AppColors.surfaceVariant,
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusMd,
+                        ),
                         border: Border.all(
                           color: _hospitalLocation != null
                               ? AppColors.success.withValues(alpha: 0.3)
@@ -336,8 +344,8 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                                 _hospitalLocation != null
                                     ? Icons.gps_fixed
                                     : _isFetchingLocation
-                                        ? Icons.gps_not_fixed
-                                        : Icons.gps_off,
+                                    ? Icons.gps_not_fixed
+                                    : Icons.gps_off,
                                 color: _hospitalLocation != null
                                     ? AppColors.success
                                     : AppColors.textSecondary,
@@ -374,7 +382,9 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                                 const SizedBox(
                                   width: 20.0,
                                   height: 20.0,
-                                  child: CircularProgressIndicator(strokeWidth: 2.0),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.0,
+                                  ),
                                 ),
                             ],
                           ),
@@ -387,24 +397,31 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                           ),
                           AppSpacing.gapSm,
                           ClipRRect(
-                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusMd,
+                            ),
                             child: SizedBox(
                               height: 180,
                               child: FlutterMap(
                                 mapController: _mapController,
                                 options: MapOptions(
                                   initialCenter: ll.LatLng(
-                                    (_hospitalLocation ?? _defaultMapCentre).latitude,
-                                    (_hospitalLocation ?? _defaultMapCentre).longitude,
+                                    (_hospitalLocation ?? _defaultMapCentre)
+                                        .latitude,
+                                    (_hospitalLocation ?? _defaultMapCentre)
+                                        .longitude,
                                   ),
-                                  initialZoom: _hospitalLocation != null ? 15 : 5,
+                                  initialZoom: _hospitalLocation != null
+                                      ? 15
+                                      : 5,
                                   onTap: _onMapTap,
                                 ),
                                 children: [
                                   TileLayer(
                                     urlTemplate:
                                         'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                                    userAgentPackageName: 'com.example.bloodlink',
+                                    userAgentPackageName:
+                                        'com.example.bloodlink',
                                   ),
                                   if (_hospitalLocation != null)
                                     MarkerLayer(

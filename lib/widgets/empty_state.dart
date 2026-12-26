@@ -35,7 +35,8 @@ class EmptyState extends StatelessWidget {
     return const EmptyState(
       icon: Icons.bloodtype_outlined,
       title: 'No requests right now',
-      message: "When a hospital needs your blood type, you'll see it here. Thank you for staying ready!",
+      message:
+          "When a hospital needs your blood type, you'll see it here. Thank you for staying ready!",
     );
   }
 
@@ -44,7 +45,8 @@ class EmptyState extends StatelessWidget {
     return const EmptyState(
       icon: Icons.history,
       title: 'No donations yet',
-      message: 'Your completed donation records will appear here. Ready to make an impact?',
+      message:
+          'Your completed donation records will appear here. Ready to make an impact?',
     );
   }
 
@@ -53,7 +55,8 @@ class EmptyState extends StatelessWidget {
     return const EmptyState(
       icon: Icons.kitchen_outlined,
       title: 'The fridge is empty',
-      message: 'No blood units match current search criteria. Record a donation to update the bank.',
+      message:
+          'No blood units match current search criteria. Record a donation to update the bank.',
     );
   }
 
@@ -71,7 +74,9 @@ class EmptyState extends StatelessWidget {
     return EmptyState(
       icon: Icons.error_outline,
       title: 'Something went wrong',
-      message: errorMessage ?? 'Could not complete query. Please check your connection.',
+      message:
+          errorMessage ??
+          'Could not complete query. Please check your connection.',
       actionLabel: 'Try Again',
       onAction: onRetry,
     );
@@ -95,13 +100,17 @@ class EmptyState extends StatelessWidget {
             Icon(
               icon,
               size: 64.0,
-              color: isDark ? AppColors.darkTextSecondary.withValues(alpha: 0.5) : AppColors.textSecondary.withValues(alpha: 0.4),
+              color: isDark
+                  ? AppColors.darkTextSecondary.withValues(alpha: 0.5)
+                  : AppColors.textSecondary.withValues(alpha: 0.4),
             ),
             AppSpacing.gapMd,
             Text(
               title,
               style: AppTypography.headingMd.copyWith(
-                color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                color: isDark
+                    ? AppColors.darkTextPrimary
+                    : AppColors.textPrimary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -109,7 +118,9 @@ class EmptyState extends StatelessWidget {
             Text(
               message,
               style: AppTypography.bodyMd.copyWith(
-                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),

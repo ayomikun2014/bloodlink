@@ -257,7 +257,9 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                       final statusColor = _movementColor(response.status);
 
                       return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppSpacing.xs,
+                        ),
                         child: Row(
                           children: [
                             AppAvatar(
@@ -279,13 +281,17 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                                   Text(
                                     'Phone: ${donor.phone.isNotEmpty ? donor.phone : "Not set"}',
                                     style: AppTypography.caption.copyWith(
-                                      color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                      color: isDark
+                                          ? AppColors.darkTextSecondary
+                                          : AppColors.textSecondary,
                                     ),
                                   ),
                                   Text(
                                     'Email: ${donor.email}',
                                     style: AppTypography.caption.copyWith(
-                                      color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                      color: isDark
+                                          ? AppColors.darkTextSecondary
+                                          : AppColors.textSecondary,
                                     ),
                                   ),
                                 ],
@@ -296,7 +302,10 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: statusColor.withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(4),
@@ -362,7 +371,9 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                     ),
                     IconButton(
                       onPressed: () {
-                        context.read<RequestProvider>().startAllRequestsStream();
+                        context
+                            .read<RequestProvider>()
+                            .startAllRequestsStream();
                         context.read<UserProvider>().startAllUsersStream();
                       },
                       icon: const Icon(Icons.refresh),
@@ -374,7 +385,13 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
               const Divider(),
               _buildReadyToDonateRoster(
                 context,
-                requestProvider.allRequests.where((r) => r.status == RequestStatus.pending || r.status == RequestStatus.matched).toList(),
+                requestProvider.allRequests
+                    .where(
+                      (r) =>
+                          r.status == RequestStatus.pending ||
+                          r.status == RequestStatus.matched,
+                    )
+                    .toList(),
                 isDark,
               ),
               Expanded(
@@ -382,16 +399,18 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                     ? const EmptyState(
                         icon: Icons.people_outline,
                         title: 'No Staff Found',
-                        message: 'Register staff members to track requests raised.',
+                        message:
+                            'Register staff members to track requests raised.',
                       )
                     : GridView.builder(
                         padding: const EdgeInsets.all(AppSpacing.lg),
-                        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 260.0,
-                          mainAxisSpacing: AppSpacing.md,
-                          crossAxisSpacing: AppSpacing.md,
-                          childAspectRatio: 1.1,
-                        ),
+                        gridDelegate:
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 260.0,
+                              mainAxisSpacing: AppSpacing.md,
+                              crossAxisSpacing: AppSpacing.md,
+                              childAspectRatio: 1.1,
+                            ),
                         itemCount: employees.length,
                         itemBuilder: (context, index) {
                           final emp = employees[index];
@@ -426,7 +445,9 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                                 Text(
                                   'Staff: ${emp.fullName}',
                                   style: AppTypography.caption.copyWith(
-                                    color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                    color: isDark
+                                        ? AppColors.darkTextSecondary
+                                        : AppColors.textSecondary,
                                   ),
                                   textAlign: TextAlign.center,
                                   maxLines: 1,
@@ -434,15 +455,24 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                                 ),
                                 AppSpacing.gapSm,
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color: (isDark ? AppColors.darkPrimary : AppColors.primary).withValues(alpha: 0.1),
+                                    color:
+                                        (isDark
+                                                ? AppColors.darkPrimary
+                                                : AppColors.primary)
+                                            .withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Text(
                                     '$count Requests Raised',
                                     style: TextStyle(
-                                      color: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                      color: isDark
+                                          ? AppColors.darkPrimary
+                                          : AppColors.primary,
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -466,11 +496,19 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
         .toList();
 
     final activeRequests = staffRequests
-        .where((r) => r.status == RequestStatus.pending || r.status == RequestStatus.matched)
+        .where(
+          (r) =>
+              r.status == RequestStatus.pending ||
+              r.status == RequestStatus.matched,
+        )
         .toList();
 
     final completedRequests = staffRequests
-        .where((r) => r.status == RequestStatus.fulfilled || r.status == RequestStatus.cancelled)
+        .where(
+          (r) =>
+              r.status == RequestStatus.fulfilled ||
+              r.status == RequestStatus.cancelled,
+        )
         .toList();
 
     return DefaultTabController(
@@ -492,12 +530,16 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                   children: [
                     Text(
                       'Requests by ${_selectedStaff!.hospital ?? _selectedStaff!.fullName}',
-                      style: AppTypography.bodyLg.copyWith(fontWeight: FontWeight.bold),
+                      style: AppTypography.bodyLg.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     Text(
                       'Staff: ${_selectedStaff!.fullName} • ${_selectedStaff!.email}',
                       style: AppTypography.caption.copyWith(
-                        color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.textSecondary,
                       ),
                     ),
                   ],
@@ -533,8 +575,9 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
                   borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                   boxShadow: [
                     BoxShadow(
-                      color: (isDark ? AppColors.darkPrimary : AppColors.primary)
-                          .withValues(alpha: 0.3),
+                      color:
+                          (isDark ? AppColors.darkPrimary : AppColors.primary)
+                              .withValues(alpha: 0.3),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -678,18 +721,15 @@ class _AdminRequestsScreenState extends State<AdminRequestsScreen> {
               ),
               AppSpacing.gapMd,
               ClipRRect(
-                borderRadius: BorderRadius.circular(
-                  AppSpacing.radiusSm,
-                ),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
                 child: LinearProgressIndicator(
                   value: request.fulfilmentProgress,
                   backgroundColor: isDark
                       ? AppColors.darkOutline
                       : AppColors.outline,
-                  valueColor:
-                      const AlwaysStoppedAnimation<Color>(
-                        AppColors.primary,
-                      ),
+                  valueColor: const AlwaysStoppedAnimation<Color>(
+                    AppColors.primary,
+                  ),
                   minHeight: 6.0,
                 ),
               ),

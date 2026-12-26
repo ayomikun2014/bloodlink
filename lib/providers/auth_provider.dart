@@ -103,39 +103,44 @@ class AuthProvider extends ChangeNotifier {
     if (_currentUser.isEmpty || _currentUser.uid != uid) {
       _setState(ViewState.loading);
     }
-    _userDocSub = _authService.streamUserDoc(uid).listen((user) async {
-      if (user != null) {
-        // Automatically log out if deactivated
-        if (!user.isActive) {
-          _subscribedUid = null;
-          _userDocSub?.cancel();
-          _userDocSub = null;
-          await _authService.logout();
-          _currentUser = UserModel.empty();
-          _setState(ViewState.idle);
-          return;
-        }
+    _userDocSub = _authService
+        .streamUserDoc(uid)
+        .listen(
+          (user) async {
+            if (user != null) {
+              // Automatically log out if deactivated
+              if (!user.isActive) {
+                _subscribedUid = null;
+                _userDocSub?.cancel();
+                _userDocSub = null;
+                await _authService.logout();
+                _currentUser = UserModel.empty();
+                _setState(ViewState.idle);
+                return;
+              }
 
-        _currentUser = user;
-        _setState(ViewState.success);
-        
-        // Initialise push notifications and register FCM token only if session changed
-        if (_lastInitializedUid != user.uid) {
-          _lastInitializedUid = user.uid;
-          _notificationService.init(currentFcmToken: user.fcmToken);
-        }
-      } else {
-        // Document deleted — sign out gracefully
-        _subscribedUid = null;
-        _userDocSub?.cancel();
-        _userDocSub = null;
-        await _authService.logout();
-        _currentUser = UserModel.empty();
-        _setState(ViewState.idle);
-      }
-    }, onError: (Object err) {
-      _setError('Could not stream user profile: $err');
-    });
+              _currentUser = user;
+              _setState(ViewState.success);
+
+              // Initialise push notifications and register FCM token only if session changed
+              if (_lastInitializedUid != user.uid) {
+                _lastInitializedUid = user.uid;
+                _notificationService.init(currentFcmToken: user.fcmToken);
+              }
+            } else {
+              // Document deleted — sign out gracefully
+              _subscribedUid = null;
+              _userDocSub?.cancel();
+              _userDocSub = null;
+              await _authService.logout();
+              _currentUser = UserModel.empty();
+              _setState(ViewState.idle);
+            }
+          },
+          onError: (Object err) {
+            _setError('Could not stream user profile: $err');
+          },
+        );
   }
 
   /// Manually pulls the latest user profile row from the database.
@@ -177,7 +182,9 @@ class AuthProvider extends ChangeNotifier {
       try {
         await _notificationService.init();
       } catch (e) {
-        debugPrint('Non-fatal error initializing notifications during registration: $e');
+        debugPrint(
+          'Non-fatal error initializing notifications during registration: $e',
+        );
       }
 
       var user = await _authService.registerDonor(
@@ -223,14 +230,16 @@ class AuthProvider extends ChangeNotifier {
         await _notificationService.send(
           userId: user.uid,
           title: 'Welcome to BloodLink! ❤️',
-          body: 'Thank you for registering, $fullName. Your profile is currently pending review.',
+          body:
+              'Thank you for registering, $fullName. Your profile is currently pending review.',
           type: NotificationType.system,
         );
 
         await _notificationService.sendToRole(
           role: UserRole.admin,
           title: 'New Donor Registered ✨',
-          body: '$fullName ($bloodGroup) has registered and is pending verification.',
+          body:
+              '$fullName ($bloodGroup) has registered and is pending verification.',
           type: NotificationType.system,
           data: {'userId': user.uid},
         );
@@ -271,7 +280,9 @@ class AuthProvider extends ChangeNotifier {
       try {
         await _notificationService.init();
       } catch (e) {
-        debugPrint('Non-fatal error initializing notifications during registration: $e');
+        debugPrint(
+          'Non-fatal error initializing notifications during registration: $e',
+        );
       }
 
       final user = await _authService.registerStaff(
@@ -292,14 +303,16 @@ class AuthProvider extends ChangeNotifier {
         await _notificationService.send(
           userId: user.uid,
           title: 'Welcome to BloodLink! ❤️',
-          body: 'Thank you for registering, $fullName. Your staff account at $hospital is active.',
+          body:
+              'Thank you for registering, $fullName. Your staff account at $hospital is active.',
           type: NotificationType.system,
         );
 
         await _notificationService.sendToRole(
           role: UserRole.admin,
           title: 'New Staff Registered ✨',
-          body: '$fullName has self-registered as staff at $hospital using an access code.',
+          body:
+              '$fullName has self-registered as staff at $hospital using an access code.',
           type: NotificationType.system,
           data: {'userId': user.uid},
         );

@@ -77,9 +77,8 @@ class BloodUnitModel {
   factory BloodUnitModel.fromMap(Map<String, dynamic> map, String id) {
     return BloodUnitModel(
       id: id,
-      bloodGroup: map['bloodGroup'] as String? ??
-          map['blood_group'] as String? ??
-          '',
+      bloodGroup:
+          map['bloodGroup'] as String? ?? map['blood_group'] as String? ?? '',
       volumeMl: Db.intOr(
         map['volumeMl'] ?? map['volume_ml'],
         AppConstants.standardUnitVolumeMl,
@@ -94,19 +93,19 @@ class BloodUnitModel {
       ),
       status: UnitStatus.fromString(map['status'] as String?),
       donorId: map['donorId'] as String? ?? map['donor_id'] as String?,
-      donorName: map['donorName'] as String? ??
-          map['donor_name'] as String? ??
-          '',
-      donationId: map['donationId'] as String? ??
-          map['donation_id'] as String?,
-      storageLocation: map['storageLocation'] as String? ??
+      donorName:
+          map['donorName'] as String? ?? map['donor_name'] as String? ?? '',
+      donationId: map['donationId'] as String? ?? map['donation_id'] as String?,
+      storageLocation:
+          map['storageLocation'] as String? ??
           map['storage_location'] as String? ??
           '',
       addedBy: map['addedBy'] as String? ?? map['added_by'] as String? ?? '',
-      usedForRequestId: map['usedForRequestId'] as String? ??
+      usedForRequestId:
+          map['usedForRequestId'] as String? ??
           map['used_for_request_id'] as String?,
-      reserveReason: map['reserveReason'] as String? ??
-          map['reserve_reason'] as String?,
+      reserveReason:
+          map['reserveReason'] as String? ?? map['reserve_reason'] as String?,
       createdAt: Db.dateOr(
         map['createdAt'] ?? map['created_at'],
         DateTime.now(),

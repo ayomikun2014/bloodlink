@@ -54,10 +54,7 @@ class BloodGroupBadge extends StatelessWidget {
     return Container(
       width: dimension,
       height: dimension,
-      decoration: BoxDecoration(
-        color: groupColor,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: groupColor, shape: BoxShape.circle),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(3.0),
@@ -68,11 +65,7 @@ class BloodGroupBadge extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (showDroplet) ...[
-                  Icon(
-                    Icons.water_drop,
-                    color: Colors.white,
-                    size: iconSize,
-                  ),
+                  Icon(Icons.water_drop, color: Colors.white, size: iconSize),
                   const SizedBox(width: 2.0),
                 ],
                 Text(

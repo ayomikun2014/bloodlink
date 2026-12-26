@@ -88,27 +88,27 @@ class DashboardStats {
 
   /// An empty stats object used as placeholder while loading.
   factory DashboardStats.empty() => const DashboardStats(
-        totalDonors: 0,
-        activeDonors: 0,
-        eligibleDonors: 0,
-        stockByGroup: {},
-        totalUnits: 0,
-        expiringSoon: 0,
-        expiredThisMonth: 0,
-        openRequests: 0,
-        emergencyRequests: 0,
-        fulfilledThisMonth: 0,
-        donationsThisMonth: 0,
-        fulfilmentRate: 0.0,
-        donationTrend: [],
-        requestTrend: [],
-        pendingUsersApproval: 0,
-        pendingRequests: 0,
-        scheduledDonors: 0,
-        totalUsedUnits: 0,
-        totalExpiredUnits: 0,
-        totalDiscardedUnits: 0,
-      );
+    totalDonors: 0,
+    activeDonors: 0,
+    eligibleDonors: 0,
+    stockByGroup: {},
+    totalUnits: 0,
+    expiringSoon: 0,
+    expiredThisMonth: 0,
+    openRequests: 0,
+    emergencyRequests: 0,
+    fulfilledThisMonth: 0,
+    donationsThisMonth: 0,
+    fulfilmentRate: 0.0,
+    donationTrend: [],
+    requestTrend: [],
+    pendingUsersApproval: 0,
+    pendingRequests: 0,
+    scheduledDonors: 0,
+    totalUsedUnits: 0,
+    totalExpiredUnits: 0,
+    totalDiscardedUnits: 0,
+  );
 }
 
 /// Provides aggregated data for the admin dashboard.
@@ -156,68 +156,97 @@ class AnalyticsService extends SupabaseService {
       await _cleanupExpiredScheduledTestsInMemory(allUsers, now);
 
       // 2. Compute statistics
-      final totalDonors = allUsers.where((u) => u.role == UserRole.donor).length;
-      final activeDonors = allUsers.where((u) => u.role == UserRole.donor && u.isActive).length;
+      final totalDonors = allUsers
+          .where((u) => u.role == UserRole.donor)
+          .length;
+      final activeDonors = allUsers
+          .where((u) => u.role == UserRole.donor && u.isActive)
+          .length;
       final eligibleDonors = allDonors.where((d) => d.isEligible).length;
 
       final stockByGroup = <String, int>{
         for (final g in AppConstants.bloodGroups) g: 0,
       };
       for (final unit in allUnits) {
-        if (unit.status == UnitStatus.available && unit.expiryDate.isAfter(now)) {
-          stockByGroup[unit.bloodGroup] = (stockByGroup[unit.bloodGroup] ?? 0) + 1;
+        if (unit.status == UnitStatus.available &&
+            unit.expiryDate.isAfter(now)) {
+          stockByGroup[unit.bloodGroup] =
+              (stockByGroup[unit.bloodGroup] ?? 0) + 1;
         }
       }
       final totalUnits = stockByGroup.values.fold<int>(0, (acc, v) => acc + v);
 
-      final expiringSoon = allUnits.where((u) => u.status == UnitStatus.available && u.isExpiringSoon).length;
-      final expiredThisMonth = allUnits.where((u) => 
-        u.status == UnitStatus.expired && 
-        u.expiryDate.isAfter(monthStart) && 
-        u.expiryDate.isBefore(monthEnd)
-      ).length;
+      final expiringSoon = allUnits
+          .where((u) => u.status == UnitStatus.available && u.isExpiringSoon)
+          .length;
+      final expiredThisMonth = allUnits
+          .where(
+            (u) =>
+                u.status == UnitStatus.expired &&
+                u.expiryDate.isAfter(monthStart) &&
+                u.expiryDate.isBefore(monthEnd),
+          )
+          .length;
 
-      final openRequests = allRequests.where((r) => 
-        r.status == RequestStatus.pending || 
-        r.status == RequestStatus.matched
-      ).length;
+      final openRequests = allRequests
+          .where(
+            (r) =>
+                r.status == RequestStatus.pending ||
+                r.status == RequestStatus.matched,
+          )
+          .length;
 
-      final emergencyRequests = allRequests.where((r) => 
-        r.urgency == RequestUrgency.emergency && 
-        (r.status == RequestStatus.pending || r.status == RequestStatus.matched)
-      ).length;
+      final emergencyRequests = allRequests
+          .where(
+            (r) =>
+                r.urgency == RequestUrgency.emergency &&
+                (r.status == RequestStatus.pending ||
+                    r.status == RequestStatus.matched),
+          )
+          .length;
 
-      final fulfilledThisMonth = allRequests.where((r) => 
-        r.status == RequestStatus.fulfilled && 
-        r.fulfilledAt != null && 
-        r.fulfilledAt!.isAfter(monthStart) && 
-        r.fulfilledAt!.isBefore(monthEnd)
-      ).length;
+      final fulfilledThisMonth = allRequests
+          .where(
+            (r) =>
+                r.status == RequestStatus.fulfilled &&
+                r.fulfilledAt != null &&
+                r.fulfilledAt!.isAfter(monthStart) &&
+                r.fulfilledAt!.isBefore(monthEnd),
+          )
+          .length;
 
-      final donationsThisMonth = allDonations.where((d) => 
-        d.status == DonationStatus.completed && 
-        d.donationDate.isAfter(monthStart) && 
-        d.donationDate.isBefore(monthEnd)
-      ).length;
+      final donationsThisMonth = allDonations
+          .where(
+            (d) =>
+                d.status == DonationStatus.completed &&
+                d.donationDate.isAfter(monthStart) &&
+                d.donationDate.isBefore(monthEnd),
+          )
+          .length;
 
-      final double fulfilmentRate = allRequests.isEmpty 
-          ? 0.0 
-          : allRequests.where((r) => r.status == RequestStatus.fulfilled).length / allRequests.length;
+      final double fulfilmentRate = allRequests.isEmpty
+          ? 0.0
+          : allRequests
+                    .where((r) => r.status == RequestStatus.fulfilled)
+                    .length /
+                allRequests.length;
 
       // Donation trend
       final donationTrend = <MonthlyPoint>[];
       for (var i = 5; i >= 0; i--) {
         final mStart = DateTime(now.year, now.month - i, 1);
         final mEnd = DateTime(mStart.year, mStart.month + 1, 0, 23, 59, 59);
-        final count = allDonations.where((d) => 
-          d.status == DonationStatus.completed && 
-          d.donationDate.isAfter(mStart) && 
-          d.donationDate.isBefore(mEnd)
-        ).length;
-        donationTrend.add(MonthlyPoint(
-          month: DateHelper.formatMonth(mStart),
-          count: count,
-        ));
+        final count = allDonations
+            .where(
+              (d) =>
+                  d.status == DonationStatus.completed &&
+                  d.donationDate.isAfter(mStart) &&
+                  d.donationDate.isBefore(mEnd),
+            )
+            .length;
+        donationTrend.add(
+          MonthlyPoint(month: DateHelper.formatMonth(mStart), count: count),
+        );
       }
 
       // Request trend
@@ -225,33 +254,46 @@ class AnalyticsService extends SupabaseService {
       for (var i = 5; i >= 0; i--) {
         final mStart = DateTime(now.year, now.month - i, 1);
         final mEnd = DateTime(mStart.year, mStart.month + 1, 0, 23, 59, 59);
-        final count = allRequests.where((r) => 
-          r.createdAt.isAfter(mStart) && 
-          r.createdAt.isBefore(mEnd)
-        ).length;
-        requestTrend.add(MonthlyPoint(
-          month: DateHelper.formatMonth(mStart),
-          count: count,
-        ));
+        final count = allRequests
+            .where(
+              (r) => r.createdAt.isAfter(mStart) && r.createdAt.isBefore(mEnd),
+            )
+            .length;
+        requestTrend.add(
+          MonthlyPoint(month: DateHelper.formatMonth(mStart), count: count),
+        );
       }
 
-      final pendingUsersApproval = allUsers.where((u) => 
-        u.role == UserRole.donor && 
-        u.verificationStatus == 'pending'
-      ).length;
+      final pendingUsersApproval = allUsers
+          .where(
+            (u) =>
+                u.role == UserRole.donor && u.verificationStatus == 'pending',
+          )
+          .length;
 
-      final pendingRequests = allRequests.where((r) => r.status == RequestStatus.pending).length;
+      final pendingRequests = allRequests
+          .where((r) => r.status == RequestStatus.pending)
+          .length;
 
-      final scheduledDonors = allUsers.where((u) => 
-        u.role == UserRole.donor && 
-        u.verificationStatus == 'scheduled' && 
-        u.scheduledTestDate != null && 
-        u.scheduledTestDate!.isAfter(now)
-      ).length;
+      final scheduledDonors = allUsers
+          .where(
+            (u) =>
+                u.role == UserRole.donor &&
+                u.verificationStatus == 'scheduled' &&
+                u.scheduledTestDate != null &&
+                u.scheduledTestDate!.isAfter(now),
+          )
+          .length;
 
-      final totalUsedUnits = allUnits.where((u) => u.status == UnitStatus.used).length;
-      final totalExpiredUnits = allUnits.where((u) => u.status == UnitStatus.expired).length;
-      final totalDiscardedUnits = allUnits.where((u) => u.status == UnitStatus.discarded).length;
+      final totalUsedUnits = allUnits
+          .where((u) => u.status == UnitStatus.used)
+          .length;
+      final totalExpiredUnits = allUnits
+          .where((u) => u.status == UnitStatus.expired)
+          .length;
+      final totalDiscardedUnits = allUnits
+          .where((u) => u.status == UnitStatus.discarded)
+          .length;
 
       return DashboardStats(
         totalDonors: totalDonors,
@@ -320,10 +362,12 @@ class AnalyticsService extends SupabaseService {
         final month = DateTime(now.year, now.month - i, 1);
         final monthEnd = DateTime(month.year, month.month + 1, 0, 23, 59, 59);
 
-        final requests = allRequests.where((r) => 
-          r.createdAt.isAfter(month) && 
-          r.createdAt.isBefore(monthEnd)
-        ).toList();
+        final requests = allRequests
+            .where(
+              (r) =>
+                  r.createdAt.isAfter(month) && r.createdAt.isBefore(monthEnd),
+            )
+            .toList();
 
         final counts = <String, int>{
           for (final g in AppConstants.bloodGroups) g: 0,
@@ -384,11 +428,12 @@ class AnalyticsService extends SupabaseService {
     DateTime now,
   ) async {
     try {
-      final expiredUsers = allUsers.where((u) => 
-        u.role == UserRole.donor && 
-        u.verificationStatus == 'scheduled' && 
-        u.scheduledTestDate != null && 
-        u.scheduledTestDate!.isBefore(now)
+      final expiredUsers = allUsers.where(
+        (u) =>
+            u.role == UserRole.donor &&
+            u.verificationStatus == 'scheduled' &&
+            u.scheduledTestDate != null &&
+            u.scheduledTestDate!.isBefore(now),
       );
 
       for (final user in expiredUsers) {
@@ -408,7 +453,7 @@ class AnalyticsService extends SupabaseService {
           'scheduled_test_expired',
           details: {
             'targetUid': user.uid,
-            'scheduledDate': user.scheduledTestDate?.toIso8601String()
+            'scheduledDate': user.scheduledTestDate?.toIso8601String(),
           },
         );
       }

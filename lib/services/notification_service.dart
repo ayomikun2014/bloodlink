@@ -82,7 +82,9 @@ class NotificationService extends SupabaseService {
             .requestPermission(alert: true, badge: true, sound: true)
             .timeout(const Duration(seconds: 20));
       } catch (e) {
-        debugPrint('NotificationService: permission request did not complete ($e); continuing.');
+        debugPrint(
+          'NotificationService: permission request did not complete ($e); continuing.',
+        );
       }
 
       // 2. Get the FCM token and save it only if different
@@ -158,7 +160,9 @@ class NotificationService extends SupabaseService {
     try {
       return await messaging.getToken().timeout(const Duration(seconds: 6));
     } catch (e) {
-      debugPrint('NotificationService: FCM token unavailable ($e); continuing without it.');
+      debugPrint(
+        'NotificationService: FCM token unavailable ($e); continuing without it.',
+      );
       return null;
     }
   }

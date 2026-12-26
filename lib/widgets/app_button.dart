@@ -67,35 +67,37 @@ class AppButton extends StatelessWidget {
         break;
     }
 
-    final buttonStyle = ElevatedButton.styleFrom(
-      backgroundColor: bg,
-      foregroundColor: fg,
-      elevation: 0,
-      minimumSize: Size(
-        isFullWidth ? double.infinity : 0,
-        AppSpacing.buttonHeight,
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        side: border,
-      ),
-      textStyle: AppTypography.label,
-    ).copyWith(
-      backgroundColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.disabled)) {
-          return variant == AppButtonVariant.outline || variant == AppButtonVariant.text
-              ? Colors.transparent
-              : AppColors.textDisabled.withValues(alpha: 0.15);
-        }
-        return bg;
-      }),
-      foregroundColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.disabled)) {
-          return AppColors.textDisabled;
-        }
-        return fg;
-      }),
-    );
+    final buttonStyle =
+        ElevatedButton.styleFrom(
+          backgroundColor: bg,
+          foregroundColor: fg,
+          elevation: 0,
+          minimumSize: Size(
+            isFullWidth ? double.infinity : 0,
+            AppSpacing.buttonHeight,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+            side: border,
+          ),
+          textStyle: AppTypography.label,
+        ).copyWith(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return variant == AppButtonVariant.outline ||
+                      variant == AppButtonVariant.text
+                  ? Colors.transparent
+                  : AppColors.textDisabled.withValues(alpha: 0.15);
+            }
+            return bg;
+          }),
+          foregroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
+              return AppColors.textDisabled;
+            }
+            return fg;
+          }),
+        );
 
     // Disable clicks during loading states
     final clickAction = (isLoading || onPressed == null) ? null : onPressed;
@@ -161,15 +163,8 @@ class AppIconButton extends StatelessWidget {
       child: Container(
         height: 48,
         width: 48,
-        decoration: BoxDecoration(
-          color: finalBgColor,
-          shape: BoxShape.circle,
-        ),
-        child: Icon(
-          icon,
-          color: finalIconColor,
-          size: AppSpacing.iconMd,
-        ),
+        decoration: BoxDecoration(color: finalBgColor, shape: BoxShape.circle),
+        child: Icon(icon, color: finalIconColor, size: AppSpacing.iconMd),
       ),
     );
 
@@ -187,10 +182,7 @@ class AppIconButton extends StatelessWidget {
                 color: AppColors.primary,
                 shape: BoxShape.circle,
               ),
-              constraints: const BoxConstraints(
-                minWidth: 20,
-                minHeight: 20,
-              ),
+              constraints: const BoxConstraints(minWidth: 20, minHeight: 20),
               child: Center(
                 child: Text(
                   badgeCount > 99 ? '99+' : badgeCount.toString(),

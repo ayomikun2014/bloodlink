@@ -65,7 +65,11 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
     );
   }
 
-  Future<void> _discard(BuildContext context, String unitId, {bool isExpired = false}) async {
+  Future<void> _discard(
+    BuildContext context,
+    String unitId, {
+    bool isExpired = false,
+  }) async {
     final confirmed = await AppDialogs.confirm(
       context,
       title: isExpired ? 'Remove Expired Blood Unit' : 'Discard Blood Unit',
@@ -85,7 +89,9 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
         if (success) {
           AppDialogs.showSuccessSnack(
             context,
-            isExpired ? 'Expired unit removed from fridge.' : 'Blood unit marked as discarded.',
+            isExpired
+                ? 'Expired unit removed from fridge.'
+                : 'Blood unit marked as discarded.',
           );
           _refreshListening();
         } else {
@@ -100,7 +106,8 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
     final confirmed = await AppDialogs.confirm(
       context,
       title: 'Mark Blood Unit as Used',
-      message: 'Are you sure you want to mark this blood unit as used (transfused)? This action cannot be undone.',
+      message:
+          'Are you sure you want to mark this blood unit as used (transfused)? This action cannot be undone.',
       confirmLabel: 'Mark Used',
     );
 
@@ -125,7 +132,8 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
     final confirmed = await AppDialogs.confirm(
       context,
       title: 'Make Blood Unit Available',
-      message: 'Are you sure you want to release this blood unit and make it available for general use?',
+      message:
+          'Are you sure you want to release this blood unit and make it available for general use?',
       confirmLabel: 'Release',
     );
 
@@ -159,14 +167,15 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
     }
   }
 
-  Future<void> _showUnitDetails(BuildContext context, BloodUnitModel unit) async {
+  Future<void> _showUnitDetails(
+    BuildContext context,
+    BloodUnitModel unit,
+  ) async {
     // Show a loading dialog while we fetch donor and donation details
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => const Center(
-        child: CircularProgressIndicator(),
-      ),
+      builder: (context) => const Center(child: CircularProgressIndicator()),
     );
 
     UserModel? donor;
@@ -226,10 +235,17 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                 _detailItem('Bag ID', unit.id.toUpperCase()),
                 _detailItem('Volume', '${unit.volumeMl} mL'),
                 _detailItem('Status', unit.status.displayName),
-                _detailItem('Collection Date', DateHelper.formatDate(unit.collectionDate)),
-                _detailItem('Expiry Date', DateHelper.formatDate(unit.expiryDate)),
+                _detailItem(
+                  'Collection Date',
+                  DateHelper.formatDate(unit.collectionDate),
+                ),
+                _detailItem(
+                  'Expiry Date',
+                  DateHelper.formatDate(unit.expiryDate),
+                ),
                 _detailItem('Location Shelf', unit.storageLocation),
-                if (unit.status == UnitStatus.reserved && unit.reserveReason != null) ...[
+                if (unit.status == UnitStatus.reserved &&
+                    unit.reserveReason != null) ...[
                   _detailItem('Reservation Reason', unit.reserveReason!),
                 ],
                 const Divider(),
@@ -339,16 +355,18 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                     ? const EmptyState(
                         icon: Icons.people_outline,
                         title: 'No Staff Found',
-                        message: 'Register staff members to track inventory actions.',
+                        message:
+                            'Register staff members to track inventory actions.',
                       )
                     : GridView.builder(
                         padding: const EdgeInsets.all(AppSpacing.lg),
-                        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 260.0,
-                          mainAxisSpacing: AppSpacing.md,
-                          crossAxisSpacing: AppSpacing.md,
-                          childAspectRatio: 1.1,
-                        ),
+                        gridDelegate:
+                            const SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 260.0,
+                              mainAxisSpacing: AppSpacing.md,
+                              crossAxisSpacing: AppSpacing.md,
+                              childAspectRatio: 1.1,
+                            ),
                         itemCount: employees.length,
                         itemBuilder: (context, index) {
                           final emp = employees[index];
@@ -383,7 +401,9 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                                 Text(
                                   'Staff: ${emp.fullName}',
                                   style: AppTypography.caption.copyWith(
-                                    color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                    color: isDark
+                                        ? AppColors.darkTextSecondary
+                                        : AppColors.textSecondary,
                                   ),
                                   textAlign: TextAlign.center,
                                   maxLines: 1,
@@ -391,15 +411,24 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                                 ),
                                 AppSpacing.gapSm,
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color: (isDark ? AppColors.darkPrimary : AppColors.primary).withValues(alpha: 0.1),
+                                    color:
+                                        (isDark
+                                                ? AppColors.darkPrimary
+                                                : AppColors.primary)
+                                            .withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Text(
                                     '$count Units Added',
                                     style: TextStyle(
-                                      color: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                      color: isDark
+                                          ? AppColors.darkPrimary
+                                          : AppColors.primary,
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -419,7 +448,8 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
 
     final filteredUnits = inventoryProvider.units.where((unit) {
       if (unit.addedBy != _selectedStaff!.uid) return false;
-      if (_searchQuery.isNotEmpty && !unit.id.toLowerCase().contains(_searchQuery.toLowerCase())) {
+      if (_searchQuery.isNotEmpty &&
+          !unit.id.toLowerCase().contains(_searchQuery.toLowerCase())) {
         return false;
       }
       return true;
@@ -430,7 +460,12 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.lg, 0),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.lg,
+                0,
+              ),
               child: Row(
                 children: [
                   IconButton(
@@ -449,7 +484,9 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                         Text(
                           'Staff: ${_selectedStaff!.fullName} • ${_selectedStaff!.email}',
                           style: AppTypography.bodySm.copyWith(
-                            color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                            color: isDark
+                                ? AppColors.darkTextSecondary
+                                : AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -461,7 +498,10 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
             const Divider(),
             // Search & Filters section
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.md,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -479,91 +519,115 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                   AppSpacing.gapMd,
                   Row(
                     children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          DropdownButton<String?>(
-                            value: _filterGroup,
-                            underline: const SizedBox(),
-                            icon: const Icon(Icons.arrow_drop_down, size: 20),
-                            style: AppTypography.bodySm.copyWith(
-                              color: isDark
-                                  ? AppColors.darkTextPrimary
-                                  : AppColors.textPrimary,
-                            ),
-                            items: const [
-                              DropdownMenuItem(
-                                value: null,
-                                child: Text('All Blood Groups'),
-                              ),
-                              DropdownMenuItem(value: 'A+', child: Text('A+')),
-                              DropdownMenuItem(value: 'A-', child: Text('A-')),
-                              DropdownMenuItem(value: 'B+', child: Text('B+')),
-                              DropdownMenuItem(value: 'B-', child: Text('B-')),
-                              DropdownMenuItem(value: 'O+', child: Text('O+')),
-                              DropdownMenuItem(value: 'O-', child: Text('O-')),
-                              DropdownMenuItem(
-                                value: 'AB+',
-                                child: Text('AB+'),
-                              ),
-                              DropdownMenuItem(
-                                value: 'AB-',
-                                child: Text('AB-'),
-                              ),
-                            ],
-                            onChanged: (val) {
-                              setState(() => _filterGroup = val);
-                              _refreshListening();
-                            },
-                          ),
-                          AppSpacing.gapMd,
-                          DropdownButton<UnitStatus?>(
-                            value: _filterStatus,
-                            underline: const SizedBox(),
-                            icon: const Icon(Icons.arrow_drop_down, size: 20),
-                            style: AppTypography.bodySm.copyWith(
-                              color: isDark
-                                  ? AppColors.darkTextPrimary
-                                  : AppColors.textPrimary,
-                            ),
-                            items: [
-                              const DropdownMenuItem(
-                                value: null,
-                                child: Text('All Statuses'),
-                              ),
-                              ...UnitStatus.values.map(
-                                (status) => DropdownMenuItem(
-                                  value: status,
-                                  child: Text(status.displayName),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              DropdownButton<String?>(
+                                value: _filterGroup,
+                                underline: const SizedBox(),
+                                icon: const Icon(
+                                  Icons.arrow_drop_down,
+                                  size: 20,
                                 ),
+                                style: AppTypography.bodySm.copyWith(
+                                  color: isDark
+                                      ? AppColors.darkTextPrimary
+                                      : AppColors.textPrimary,
+                                ),
+                                items: const [
+                                  DropdownMenuItem(
+                                    value: null,
+                                    child: Text('All Blood Groups'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'A+',
+                                    child: Text('A+'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'A-',
+                                    child: Text('A-'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'B+',
+                                    child: Text('B+'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'B-',
+                                    child: Text('B-'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'O+',
+                                    child: Text('O+'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'O-',
+                                    child: Text('O-'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'AB+',
+                                    child: Text('AB+'),
+                                  ),
+                                  DropdownMenuItem(
+                                    value: 'AB-',
+                                    child: Text('AB-'),
+                                  ),
+                                ],
+                                onChanged: (val) {
+                                  setState(() => _filterGroup = val);
+                                  _refreshListening();
+                                },
+                              ),
+                              AppSpacing.gapMd,
+                              DropdownButton<UnitStatus?>(
+                                value: _filterStatus,
+                                underline: const SizedBox(),
+                                icon: const Icon(
+                                  Icons.arrow_drop_down,
+                                  size: 20,
+                                ),
+                                style: AppTypography.bodySm.copyWith(
+                                  color: isDark
+                                      ? AppColors.darkTextPrimary
+                                      : AppColors.textPrimary,
+                                ),
+                                items: [
+                                  const DropdownMenuItem(
+                                    value: null,
+                                    child: Text('All Statuses'),
+                                  ),
+                                  ...UnitStatus.values.map(
+                                    (status) => DropdownMenuItem(
+                                      value: status,
+                                      child: Text(status.displayName),
+                                    ),
+                                  ),
+                                ],
+                                onChanged: (val) {
+                                  setState(() => _filterStatus = val);
+                                  _refreshListening();
+                                },
                               ),
                             ],
-                            onChanged: (val) {
-                              setState(() => _filterStatus = val);
-                              _refreshListening();
-                            },
                           ),
-                        ],
+                        ),
                       ),
-                    ),
+                      AppSpacing.gapMd,
+                      AppButton(
+                        label: 'Run Maintenance Sweep',
+                        onPressed: () => _runMaintenance(context),
+                        isFullWidth: false,
+                        variant: AppButtonVariant.secondary,
+                      ),
+                      AppSpacing.gapMd,
+                      IconButton(
+                        onPressed: () => _refreshListening(),
+                        icon: const Icon(Icons.refresh),
+                        tooltip: 'Refresh',
+                      ),
+                    ],
                   ),
-                  AppSpacing.gapMd,
-                  AppButton(
-                    label: 'Run Maintenance Sweep',
-                    onPressed: () => _runMaintenance(context),
-                    isFullWidth: false,
-                    variant: AppButtonVariant.secondary,
-                  ),
-                  AppSpacing.gapMd,
-                  IconButton(
-                    onPressed: () => _refreshListening(),
-                    icon: const Icon(Icons.refresh),
-                    tooltip: 'Refresh',
-                  ),
-                ],
-              ),
                 ],
               ),
             ),
@@ -615,7 +679,8 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                                   AppSpacing.gapMd,
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           'Bag ID: ${unit.id.substring(0, 8).toUpperCase()}',
@@ -630,21 +695,25 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                                             color: expired
                                                 ? AppColors.danger
                                                 : (isDark
-                                                    ? AppColors.darkTextSecondary
-                                                    : AppColors.textSecondary),
+                                                      ? AppColors
+                                                            .darkTextSecondary
+                                                      : AppColors
+                                                            .textSecondary),
                                             fontWeight: expired
                                                 ? FontWeight.bold
                                                 : FontWeight.normal,
                                           ),
                                         ),
-                                        if (unit.status == UnitStatus.expired) ...[
+                                        if (unit.status ==
+                                            UnitStatus.expired) ...[
                                           AppSpacing.gapXs,
                                           Text(
                                             '⚠️ Expired - Please remove from fridge',
-                                            style: AppTypography.bodySm.copyWith(
-                                              color: AppColors.danger,
-                                              fontWeight: FontWeight.bold,
-                                            ),
+                                            style: AppTypography.bodySm
+                                                .copyWith(
+                                                  color: AppColors.danger,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
                                           ),
                                         ],
                                       ],
@@ -654,82 +723,137 @@ class _AdminInventoryScreenState extends State<AdminInventoryScreen> {
                                   StatusChip.unitStatus(unit.status),
                                 ],
                               ),
-                               if (unit.status == UnitStatus.available || 
-                                  unit.status == UnitStatus.reserved || 
+                              if (unit.status == UnitStatus.available ||
+                                  unit.status == UnitStatus.reserved ||
                                   unit.status == UnitStatus.expired) ...[
-                                 AppSpacing.gapMd,
-                                 const Divider(height: 1),
-                                 AppSpacing.gapMd,
-                                 Row(
-                                   mainAxisAlignment: MainAxisAlignment.end,
-                                   children: [
-                                     if (unit.status == UnitStatus.reserved) ...[
-                                       ElevatedButton.icon(
-                                         onPressed: () => _makeAvailable(context, unit.id),
-                                         icon: const Icon(Icons.lock_open_outlined, size: 16.0),
-                                         label: const Text('Make Available'),
-                                         style: ElevatedButton.styleFrom(
-                                           backgroundColor: isDark 
-                                               ? AppColors.darkPrimary.withValues(alpha: 0.15) 
-                                               : AppColors.primary.withValues(alpha: 0.1),
-                                           foregroundColor: isDark ? AppColors.darkPrimary : AppColors.primary,
-                                           elevation: 0,
-                                           minimumSize: const Size(0, 36.0),
-                                           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                                         ),
-                                       ),
-                                       AppSpacing.gapMd,
-                                       OutlinedButton.icon(
-                                         onPressed: () => _discard(context, unit.id, isExpired: false),
-                                         icon: const Icon(Icons.delete_outline, size: 16.0),
-                                         label: const Text('Discard'),
-                                         style: OutlinedButton.styleFrom(
-                                           foregroundColor: AppColors.danger,
-                                           side: const BorderSide(color: AppColors.danger),
-                                           minimumSize: const Size(0, 36.0),
-                                           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                                         ),
-                                       ),
-                                     ],
-                                     if (unit.status == UnitStatus.available) ...[
-                                       ElevatedButton.icon(
-                                        onPressed: () => _markAsUsed(context, unit.id),
-                                        icon: const Icon(Icons.volunteer_activism_outlined, size: 16.0),
-                                        label: const Text('Use'),
+                                AppSpacing.gapMd,
+                                const Divider(height: 1),
+                                AppSpacing.gapMd,
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    if (unit.status == UnitStatus.reserved) ...[
+                                      ElevatedButton.icon(
+                                        onPressed: () =>
+                                            _makeAvailable(context, unit.id),
+                                        icon: const Icon(
+                                          Icons.lock_open_outlined,
+                                          size: 16.0,
+                                        ),
+                                        label: const Text('Make Available'),
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor: isDark 
-                                              ? AppColors.darkPrimary.withValues(alpha: 0.15) 
-                                              : AppColors.primary.withValues(alpha: 0.1),
-                                          foregroundColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                          backgroundColor: isDark
+                                              ? AppColors.darkPrimary
+                                                    .withValues(alpha: 0.15)
+                                              : AppColors.primary.withValues(
+                                                  alpha: 0.1,
+                                                ),
+                                          foregroundColor: isDark
+                                              ? AppColors.darkPrimary
+                                              : AppColors.primary,
                                           elevation: 0,
                                           minimumSize: const Size(0, 36.0),
-                                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: AppSpacing.md,
+                                          ),
                                         ),
                                       ),
                                       AppSpacing.gapMd,
                                       OutlinedButton.icon(
-                                        onPressed: () => _discard(context, unit.id, isExpired: false),
-                                        icon: const Icon(Icons.delete_outline, size: 16.0),
+                                        onPressed: () => _discard(
+                                          context,
+                                          unit.id,
+                                          isExpired: false,
+                                        ),
+                                        icon: const Icon(
+                                          Icons.delete_outline,
+                                          size: 16.0,
+                                        ),
                                         label: const Text('Discard'),
                                         style: OutlinedButton.styleFrom(
                                           foregroundColor: AppColors.danger,
-                                          side: const BorderSide(color: AppColors.danger),
+                                          side: const BorderSide(
+                                            color: AppColors.danger,
+                                          ),
                                           minimumSize: const Size(0, 36.0),
-                                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: AppSpacing.md,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                    if (unit.status ==
+                                        UnitStatus.available) ...[
+                                      ElevatedButton.icon(
+                                        onPressed: () =>
+                                            _markAsUsed(context, unit.id),
+                                        icon: const Icon(
+                                          Icons.volunteer_activism_outlined,
+                                          size: 16.0,
+                                        ),
+                                        label: const Text('Use'),
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: isDark
+                                              ? AppColors.darkPrimary
+                                                    .withValues(alpha: 0.15)
+                                              : AppColors.primary.withValues(
+                                                  alpha: 0.1,
+                                                ),
+                                          foregroundColor: isDark
+                                              ? AppColors.darkPrimary
+                                              : AppColors.primary,
+                                          elevation: 0,
+                                          minimumSize: const Size(0, 36.0),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: AppSpacing.md,
+                                          ),
+                                        ),
+                                      ),
+                                      AppSpacing.gapMd,
+                                      OutlinedButton.icon(
+                                        onPressed: () => _discard(
+                                          context,
+                                          unit.id,
+                                          isExpired: false,
+                                        ),
+                                        icon: const Icon(
+                                          Icons.delete_outline,
+                                          size: 16.0,
+                                        ),
+                                        label: const Text('Discard'),
+                                        style: OutlinedButton.styleFrom(
+                                          foregroundColor: AppColors.danger,
+                                          side: const BorderSide(
+                                            color: AppColors.danger,
+                                          ),
+                                          minimumSize: const Size(0, 36.0),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: AppSpacing.md,
+                                          ),
                                         ),
                                       ),
                                     ],
                                     if (unit.status == UnitStatus.expired) ...[
                                       ElevatedButton.icon(
-                                        onPressed: () => _discard(context, unit.id, isExpired: true),
-                                        icon: const Icon(Icons.delete_sweep_outlined, size: 16.0),
+                                        onPressed: () => _discard(
+                                          context,
+                                          unit.id,
+                                          isExpired: true,
+                                        ),
+                                        icon: const Icon(
+                                          Icons.delete_sweep_outlined,
+                                          size: 16.0,
+                                        ),
                                         label: const Text('Remove'),
                                         style: ElevatedButton.styleFrom(
-                                          backgroundColor: AppColors.danger.withValues(alpha: 0.1),
+                                          backgroundColor: AppColors.danger
+                                              .withValues(alpha: 0.1),
                                           foregroundColor: AppColors.danger,
                                           elevation: 0,
                                           minimumSize: const Size(0, 36.0),
-                                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: AppSpacing.md,
+                                          ),
                                         ),
                                       ),
                                     ],

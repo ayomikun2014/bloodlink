@@ -211,18 +211,16 @@ class DonationService extends SupabaseService {
   );
 
   /// Completed donations within a date range (for analytics queries).
-  Future<List<DonationModel>> getDonationsInRange(
-    DateTime from,
-    DateTime to,
-  ) => getList(
-    db
-        .from(DbTables.donations)
-        .select()
-        .gte('donationDate', Db.iso(from)!)
-        .lte('donationDate', Db.iso(to)!)
-        .eq('status', DonationStatus.completed.value),
-    DonationModel.fromMap,
-  );
+  Future<List<DonationModel>> getDonationsInRange(DateTime from, DateTime to) =>
+      getList(
+        db
+            .from(DbTables.donations)
+            .select()
+            .gte('donationDate', Db.iso(from)!)
+            .lte('donationDate', Db.iso(to)!)
+            .eq('status', DonationStatus.completed.value),
+        DonationModel.fromMap,
+      );
 
   /// Count of completed donations in the current calendar month.
   ///

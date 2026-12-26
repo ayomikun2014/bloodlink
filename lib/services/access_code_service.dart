@@ -55,7 +55,10 @@ class AccessCodeService extends SupabaseService {
     try {
       await db
           .from(DbTables.accessCodes)
-          .update({'isActive': false, 'revokedAt': DateTime.now().toUtc().toIso8601String()})
+          .update({
+            'isActive': false,
+            'revokedAt': DateTime.now().toUtc().toIso8601String(),
+          })
           .eq(DbTables.idKey, id);
       await log('access_code_revoked', details: {'codeId': id});
     } catch (e) {

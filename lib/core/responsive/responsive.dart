@@ -64,11 +64,7 @@ class MaxWidthBox extends StatelessWidget {
   final Widget child;
   final double maxWidth;
 
-  const MaxWidthBox({
-    super.key,
-    required this.child,
-    this.maxWidth = 1200.0,
-  });
+  const MaxWidthBox({super.key, required this.child, this.maxWidth = 1200.0});
 
   @override
   Widget build(BuildContext context) {

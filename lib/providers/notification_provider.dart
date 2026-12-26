@@ -36,7 +36,8 @@ class NotificationProvider extends ChangeNotifier {
 
   // ── Getters ───────────────────────────────────────────────────────────────
 
-  List<NotificationModel> get notifications => List.unmodifiable(_notifications);
+  List<NotificationModel> get notifications =>
+      List.unmodifiable(_notifications);
   int get unreadCount => _unreadCount;
   bool get hasUnread => _unreadCount > 0;
   ViewState get state => _state;
@@ -55,13 +56,10 @@ class NotificationProvider extends ChangeNotifier {
     _currentUid = uid;
     // Stream 1: full notification list (for the inbox screen)
     _notifSub?.cancel();
-    _notifSub = _notificationService.streamForUser(uid).listen(
-      (notifications) {
-        _notifications = notifications;
-        _setState(ViewState.success);
-      },
-      onError: (_) => _setError('Could not load notifications.'),
-    );
+    _notifSub = _notificationService.streamForUser(uid).listen((notifications) {
+      _notifications = notifications;
+      _setState(ViewState.success);
+    }, onError: (_) => _setError('Could not load notifications.'));
 
     // Stream 2: unread count (for the badge)
     _countSub?.cancel();

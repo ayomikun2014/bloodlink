@@ -74,10 +74,15 @@ class DonorHistoryScreen extends StatelessWidget {
       progress = 1.0;
       progressText = 'Ultimate Savior status achieved!';
     } else {
-      final currentTierStart = nextTierLimit == 2 ? 0 : (nextTierLimit == 4 ? 2 : 4);
+      final currentTierStart = nextTierLimit == 2
+          ? 0
+          : (nextTierLimit == 4 ? 2 : 4);
       final needed = nextTierLimit - total;
-      progress = ((total - currentTierStart) / (nextTierLimit - currentTierStart)).clamp(0.0, 1.0);
-      progressText = '$needed more donation${needed > 1 ? "s" : ""} to $nextTierName!';
+      progress =
+          ((total - currentTierStart) / (nextTierLimit - currentTierStart))
+              .clamp(0.0, 1.0);
+      progressText =
+          '$needed more donation${needed > 1 ? "s" : ""} to $nextTierName!';
     }
 
     return AppScaffold(
@@ -95,7 +100,8 @@ class DonorHistoryScreen extends StatelessWidget {
                     child: EmptyState(
                       icon: Icons.history_edu_rounded,
                       title: 'No Donations Yet',
-                      message: 'Your donation records will appear here once you make your first donation. Start saving lives today!',
+                      message:
+                          'Your donation records will appear here once you make your first donation. Start saving lives today!',
                     ),
                   )
                 : Column(
@@ -117,29 +123,42 @@ class DonorHistoryScreen extends StatelessWidget {
                             AppSpacing.gapMd,
                             Expanded(
                               child: AppCard(
-                                color: tierColor.withValues(alpha: isDark ? 0.12 : 0.08),
+                                color: tierColor.withValues(
+                                  alpha: isDark ? 0.12 : 0.08,
+                                ),
                                 border: BorderSide(
                                   color: tierColor.withValues(alpha: 0.35),
                                   width: 1.5,
                                 ),
                                 child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Row(
                                           children: [
-                                            Icon(tierIcon, color: tierColor, size: 18.0),
+                                            Icon(
+                                              tierIcon,
+                                              color: tierColor,
+                                              size: 18.0,
+                                            ),
                                             AppSpacing.gapXxs,
                                             Text(
                                               'DONOR STATUS',
-                                              style: AppTypography.label.copyWith(
-                                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 10.0,
-                                                letterSpacing: 0.5,
-                                              ),
+                                              style: AppTypography.label
+                                                  .copyWith(
+                                                    color: isDark
+                                                        ? AppColors
+                                                              .darkTextSecondary
+                                                        : AppColors
+                                                              .textSecondary,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 10.0,
+                                                    letterSpacing: 0.5,
+                                                  ),
                                             ),
                                           ],
                                         ),
@@ -150,7 +169,9 @@ class DonorHistoryScreen extends StatelessWidget {
                                     Text(
                                       tierName,
                                       style: AppTypography.headingSm.copyWith(
-                                        color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                                        color: isDark
+                                            ? AppColors.darkTextPrimary
+                                            : AppColors.textPrimary,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
@@ -160,9 +181,16 @@ class DonorHistoryScreen extends StatelessWidget {
                                       child: LinearProgressIndicator(
                                         value: progress,
                                         backgroundColor: isDark
-                                            ? Colors.white.withValues(alpha: 0.1)
-                                            : Colors.black.withValues(alpha: 0.05),
-                                        valueColor: AlwaysStoppedAnimation<Color>(tierColor),
+                                            ? Colors.white.withValues(
+                                                alpha: 0.1,
+                                              )
+                                            : Colors.black.withValues(
+                                                alpha: 0.05,
+                                              ),
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              tierColor,
+                                            ),
                                         minHeight: 6.0,
                                       ),
                                     ),
@@ -170,7 +198,9 @@ class DonorHistoryScreen extends StatelessWidget {
                                     Text(
                                       progressText,
                                       style: AppTypography.caption.copyWith(
-                                        color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                        color: isDark
+                                            ? AppColors.darkTextSecondary
+                                            : AppColors.textSecondary,
                                         fontSize: 10.5,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -182,9 +212,11 @@ class DonorHistoryScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      
+
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.lg,
+                        ),
                         child: Text(
                           'Your Timeline',
                           style: AppTypography.headingSm,
@@ -200,7 +232,8 @@ class DonorHistoryScreen extends StatelessWidget {
                             bottom: AppSpacing.lg,
                           ),
                           itemCount: donations.length,
-                          separatorBuilder: (context, index) => AppSpacing.gapMd,
+                          separatorBuilder: (context, index) =>
+                              AppSpacing.gapMd,
                           itemBuilder: (context, index) {
                             final donation = donations[index];
                             return AppCard(
@@ -208,11 +241,17 @@ class DonorHistoryScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Container(
-                                    padding: const EdgeInsets.all(AppSpacing.sm),
+                                    padding: const EdgeInsets.all(
+                                      AppSpacing.sm,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: isDark
-                                          ? AppColors.darkPrimary.withValues(alpha: 0.1)
-                                          : AppColors.primary.withValues(alpha: 0.08),
+                                          ? AppColors.darkPrimary.withValues(
+                                              alpha: 0.1,
+                                            )
+                                          : AppColors.primary.withValues(
+                                              alpha: 0.08,
+                                            ),
                                       shape: BoxShape.circle,
                                     ),
                                     child: const Icon(
@@ -224,7 +263,8 @@ class DonorHistoryScreen extends StatelessWidget {
                                   AppSpacing.gapMd,
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           donation.location,
@@ -236,23 +276,32 @@ class DonorHistoryScreen extends StatelessWidget {
                                         Text(
                                           'Date: ${DateHelper.formatDate(donation.donationDate)}',
                                           style: AppTypography.bodySm.copyWith(
-                                            color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                            color: isDark
+                                                ? AppColors.darkTextSecondary
+                                                : AppColors.textSecondary,
                                           ),
                                         ),
                                         Text(
                                           'Volume: ${donation.volumeMl} mL',
                                           style: AppTypography.bodySm.copyWith(
-                                            color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                            color: isDark
+                                                ? AppColors.darkTextSecondary
+                                                : AppColors.textSecondary,
                                           ),
                                         ),
-                                        if (donation.notes != null && donation.notes!.isNotEmpty) ...[
+                                        if (donation.notes != null &&
+                                            donation.notes!.isNotEmpty) ...[
                                           AppSpacing.gapXs,
                                           Text(
                                             'Notes: ${donation.notes}',
-                                            style: AppTypography.bodySm.copyWith(
-                                              fontStyle: FontStyle.italic,
-                                              color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
-                                            ),
+                                            style: AppTypography.bodySm
+                                                .copyWith(
+                                                  fontStyle: FontStyle.italic,
+                                                  color: isDark
+                                                      ? AppColors
+                                                            .darkTextSecondary
+                                                      : AppColors.textSecondary,
+                                                ),
                                           ),
                                         ],
                                       ],
@@ -282,7 +331,8 @@ class AnimatedEmoji extends StatefulWidget {
   State<AnimatedEmoji> createState() => _AnimatedEmojiState();
 }
 
-class _AnimatedEmojiState extends State<AnimatedEmoji> with SingleTickerProviderStateMixin {
+class _AnimatedEmojiState extends State<AnimatedEmoji>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _scaleAnimation;
   late final Animation<double> _rotationAnimation;
@@ -327,10 +377,7 @@ class _AnimatedEmojiState extends State<AnimatedEmoji> with SingleTickerProvider
             angle: _rotationAnimation.value,
             child: Text(
               widget.emoji,
-              style: const TextStyle(
-                fontSize: 22.0,
-                height: 1.0,
-              ),
+              style: const TextStyle(fontSize: 22.0, height: 1.0),
             ),
           ),
         );

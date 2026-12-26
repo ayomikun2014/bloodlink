@@ -29,9 +29,7 @@ abstract final class Validators {
   static String? email(String? v) {
     if (v == null || v.trim().isEmpty) return 'Email is required.';
     // Matches user@domain.tld — allows subdomains and common TLD lengths
-    final regex = RegExp(
-      r"^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$",
-    );
+    final regex = RegExp(r"^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$");
     if (!regex.hasMatch(v.trim())) return 'Please enter a valid email address.';
     return null;
   }
@@ -54,28 +52,28 @@ abstract final class Validators {
   // ── Contact ───────────────────────────────────────────────────────────────
 
   /// Validates Nigerian mobile phone numbers strictly.
-  /// 
+  ///
   /// Step a: Strip all empty spaces, hyphens, or special characters.
   /// Step b: If a user accidentally types a leading '0', programmatically slice it off.
   /// Step c: Ensure the core string is exactly 10 digits and starts strictly with 7, 8, or 9.
   /// Step d: If it fails, returns a user-friendly UI validation error message.
   static String? phone(String? v) {
     if (v == null || v.trim().isEmpty) return 'Phone number is required.';
-    
+
     // Step a: Strip all spaces, hyphens, parentheses, plus, and other special characters
     var cleaned = v.trim().replaceAll(RegExp(r'[\s\-\(\)\+\.]'), '');
-    
+
     // Step b: If a user accidentally types a leading '0' (e.g., '0803...'), slice it off
     if (cleaned.startsWith('0')) {
       cleaned = cleaned.substring(1);
     }
-    
+
     // Step c: Run regex to check if exactly 10 digits and starts with 7, 8, or 9
     final regex = RegExp(r'^[789]\d{9}$');
     if (!regex.hasMatch(cleaned)) {
       return 'Enter a valid 10-digit number starting with 7, 8, or 9 (e.g. 8031234567).';
     }
-    
+
     return null;
   }
 
@@ -99,7 +97,9 @@ abstract final class Validators {
     if (v == null || v.trim().isEmpty) return 'Full name is required.';
     final trimmed = v.trim();
     // Must contain at least one space separating two non-empty words
-    final wordRegex = RegExp(r"^[a-zA-Z][a-zA-Z'\-]*(?: [a-zA-Z][a-zA-Z'\-]*)+$");
+    final wordRegex = RegExp(
+      r"^[a-zA-Z][a-zA-Z'\-]*(?: [a-zA-Z][a-zA-Z'\-]*)+$",
+    );
     if (!wordRegex.hasMatch(trimmed)) {
       return 'Please enter your first and last name (letters, hyphens, apostrophes only).';
     }
@@ -117,7 +117,8 @@ abstract final class Validators {
     if (v == null || v.trim().isEmpty) return 'Weight is required.';
     final parsed = double.tryParse(v.trim());
     if (parsed == null) return 'Please enter a valid number (e.g. 65.5).';
-    if (parsed < 30 || parsed > 200) return 'Weight must be between 30 and 200 kg.';
+    if (parsed < 30 || parsed > 200)
+      return 'Weight must be between 30 and 200 kg.';
     return null;
   }
 

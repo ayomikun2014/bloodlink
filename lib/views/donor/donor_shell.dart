@@ -28,7 +28,6 @@ class DonorShell extends StatefulWidget {
   State<DonorShell> createState() => _DonorShellState();
 }
 
-
 class _DonorShellState extends State<DonorShell> {
   int _selectedIndex = 0;
 
@@ -47,7 +46,9 @@ class _DonorShellState extends State<DonorShell> {
       final user = context.read<AuthProvider>().currentUser;
       if (user.isNotEmpty) {
         context.read<DonorProvider>().startListening(user.uid);
-        context.read<RequestProvider>().startDonorRequestsStream(user.bloodGroup);
+        context.read<RequestProvider>().startDonorRequestsStream(
+          user.bloodGroup,
+        );
         context.read<DonationProvider>().startDonorHistoryStream(user.uid);
         context.read<NotificationProvider>().startListening(user.uid);
       }
@@ -96,15 +97,12 @@ class _DonorShellState extends State<DonorShell> {
     }
 
     return AppScaffold(
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _pages,
-      ),
+      body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: _onItemTapped,
-        indicatorColor: isDark 
-            ? AppColors.darkPrimary.withValues(alpha: 0.2) 
+        indicatorColor: isDark
+            ? AppColors.darkPrimary.withValues(alpha: 0.2)
             : AppColors.primary.withValues(alpha: 0.1),
         destinations: const [
           NavigationDestination(

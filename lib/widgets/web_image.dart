@@ -5,5 +5,4 @@
 // on Web vs Mobile/Desktop. Prevents compilation failures due to dart:html.
 // ============================================================================
 
-export 'web_image_stub.dart'
-    if (dart.library.js_util) 'web_image_web.dart';
+export 'web_image_stub.dart' if (dart.library.js_util) 'web_image_web.dart';

@@ -162,22 +162,17 @@ class BloodRequestModel {
   factory BloodRequestModel.fromMap(Map<String, dynamic> map, String id) {
     return BloodRequestModel(
       id: id,
-      requesterId: map['requesterId'] as String? ??
-          map['requester_id'] as String? ??
-          '',
-      requesterName: map['requesterName'] as String? ??
+      requesterId:
+          map['requesterId'] as String? ?? map['requester_id'] as String? ?? '',
+      requesterName:
+          map['requesterName'] as String? ??
           map['requester_name'] as String? ??
           '',
-      patientName: map['patientName'] as String? ??
-          map['patient_name'] as String? ??
-          '',
-      bloodGroup: map['bloodGroup'] as String? ??
-          map['blood_group'] as String? ??
-          '',
-      unitsNeeded: Db.intOr(
-        map['unitsNeeded'] ?? map['units_needed'],
-        1,
-      ),
+      patientName:
+          map['patientName'] as String? ?? map['patient_name'] as String? ?? '',
+      bloodGroup:
+          map['bloodGroup'] as String? ?? map['blood_group'] as String? ?? '',
+      unitsNeeded: Db.intOr(map['unitsNeeded'] ?? map['units_needed'], 1),
       unitsFulfilled: Db.intOr(
         map['unitsFulfilled'] ?? map['units_fulfilled'],
         0,
@@ -190,26 +185,24 @@ class BloodRequestModel {
       matchedDonorIds: Db.stringList(
         map['matchedDonorIds'] ?? map['matched_donor_ids'],
       ),
-      donorResponses: Db.jsonMap(
-        map['donorResponses'] ?? map['donor_responses'],
-      ).map(
-        (uid, value) => MapEntry(
-          uid,
-          DonorResponse.fromMap(Map<String, dynamic>.from(value as Map)),
-        ),
-      ),
+      donorResponses:
+          Db.jsonMap(map['donorResponses'] ?? map['donor_responses']).map(
+            (uid, value) => MapEntry(
+              uid,
+              DonorResponse.fromMap(Map<String, dynamic>.from(value as Map)),
+            ),
+          ),
       notifiedDonorIds: Db.stringList(
         map['notifiedDonorIds'] ?? map['notified_donor_ids'],
       ),
-      aiMatchSummary: map['aiMatchSummary'] as String? ??
+      aiMatchSummary:
+          map['aiMatchSummary'] as String? ??
           map['ai_match_summary'] as String?,
       createdAt: Db.dateOr(
         map['createdAt'] ?? map['created_at'],
         DateTime.now(),
       ),
-      fulfilledAt: Db.date(
-        map['fulfilledAt'] ?? map['fulfilled_at'],
-      ),
+      fulfilledAt: Db.date(map['fulfilledAt'] ?? map['fulfilled_at']),
     );
   }
 

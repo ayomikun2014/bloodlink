@@ -37,7 +37,9 @@ class DonorRequestsScreen extends StatelessWidget {
               await context.read<AuthProvider>().refreshUser();
               if (context.mounted) {
                 final updatedUser = context.read<AuthProvider>().currentUser;
-                context.read<RequestProvider>().startDonorRequestsStream(updatedUser.bloodGroup);
+                context.read<RequestProvider>().startDonorRequestsStream(
+                  updatedUser.bloodGroup,
+                );
               }
             }
           },
@@ -72,16 +74,18 @@ class DonorRequestsScreen extends StatelessWidget {
                               bottom: AppSpacing.lg,
                             ),
                             itemCount: requestProvider.donorRequests.length,
-                            separatorBuilder: (context, index) => AppSpacing.gapMd,
+                            separatorBuilder: (context, index) =>
+                                AppSpacing.gapMd,
                             itemBuilder: (context, index) {
-                              final request = requestProvider.donorRequests[index];
+                              final request =
+                                  requestProvider.donorRequests[index];
                               return RequestCard(
                                 request: request,
                                 onTap: () {
                                   requestProvider.selectRequest(request);
-                                  Navigator.of(context).pushNamed(
-                                    AppRoutes.requestDetail,
-                                  );
+                                  Navigator.of(
+                                    context,
+                                  ).pushNamed(AppRoutes.requestDetail);
                                 },
                               );
                             },

@@ -252,7 +252,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
           final displayName = data['display_name'] as String?;
-          _staffLocationController.text = displayName ??
+          _staffLocationController.text =
+              displayName ??
               'Lat: ${position.latitude.toStringAsFixed(4)}, Lng: ${position.longitude.toStringAsFixed(4)}';
         } else {
           _staffLocationController.text =
@@ -297,7 +298,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (!_formKey1.currentState!.validate()) return;
 
       final authProvider = context.read<AuthProvider>();
-      final normalizedPhone = Validators.normalizeNigerianPhone(_phoneController.text.trim());
+      final normalizedPhone = Validators.normalizeNigerianPhone(
+        _phoneController.text.trim(),
+      );
       final email = _emailController.text.trim();
 
       // Check if email or phone is already taken using our premium branded loader
@@ -305,7 +308,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
         context,
         minDuration: const Duration(seconds: 1),
         task: () async {
-          final phoneTaken = await authProvider.isPhoneRegistered(normalizedPhone);
+          final phoneTaken = await authProvider.isPhoneRegistered(
+            normalizedPhone,
+          );
           final emailTaken = await authProvider.isEmailRegistered(email);
           return {'phoneTaken': phoneTaken, 'emailTaken': emailTaken};
         },
@@ -372,7 +377,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
 
     final authProvider = context.read<AuthProvider>();
-    final normalizedPhone = Validators.normalizeNigerianPhone(_phoneController.text.trim());
+    final normalizedPhone = Validators.normalizeNigerianPhone(
+      _phoneController.text.trim(),
+    );
     final success = await showBrandedLoader<bool>(
       context,
       task: () => authProvider.registerDonor(
@@ -429,7 +436,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
 
     final authProvider = context.read<AuthProvider>();
-    final normalizedPhone = Validators.normalizeNigerianPhone(_staffPhoneController.text.trim());
+    final normalizedPhone = Validators.normalizeNigerianPhone(
+      _staffPhoneController.text.trim(),
+    );
     final email = _staffEmailController.text.trim();
     final accessCode = _staffAccessCodeController.text.trim();
 
@@ -439,7 +448,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
       context,
       minDuration: const Duration(seconds: 1),
       task: () async {
-        final phoneTaken = await authProvider.isPhoneRegistered(normalizedPhone);
+        final phoneTaken = await authProvider.isPhoneRegistered(
+          normalizedPhone,
+        );
         final emailTaken = await authProvider.isEmailRegistered(email);
         final codeValid = await authProvider.isAccessCodeValid(accessCode);
         return {
@@ -549,8 +560,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     required bool isDark,
   }) {
     final selected = _selectedTab == index;
-    final unselectedColor =
-        isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final unselectedColor = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return GestureDetector(
       onTap: () => setState(() => _selectedTab = index),
@@ -653,9 +665,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               Expanded(
                 child: AppButton(
                   label: isLast ? 'Create Account' : 'Continue',
-                  onPressed: isLast
-                      ? () => _submit(context)
-                      : _next,
+                  onPressed: isLast ? () => _submit(context) : _next,
                   isLoading: isLast && authProvider.isLoading,
                 ),
               ),
@@ -670,12 +680,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       margin: const EdgeInsets.only(bottom: AppSpacing.xs),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.xs,
+      ),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF143029) : AppColors.primarySurface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
         border: Border.all(
-          color: isDark ? const Color(0xFF2EC4B6) : AppColors.primary.withValues(alpha: 0.4),
+          color: isDark
+              ? const Color(0xFF2EC4B6)
+              : AppColors.primary.withValues(alpha: 0.4),
         ),
       ),
       child: Row(
@@ -704,7 +719,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final steps = ['About', 'Blood', 'Verify', 'Location'];
     final activeColor = isDark ? AppColors.darkPrimary : AppColors.primary;
     final inactiveColor = isDark ? AppColors.darkOutline : AppColors.outline;
-    final textColor = isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final textColor = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -726,7 +743,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
           final isActive = _currentStep == stepIdx;
 
           return GestureDetector(
-            onTap: isCompleted ? () => setState(() => _currentStep = stepIdx) : null,
+            onTap: isCompleted
+                ? () => setState(() => _currentStep = stepIdx)
+                : null,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -739,27 +758,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     color: isActive
                         ? activeColor
                         : (isCompleted
-                            ? activeColor.withValues(alpha: 0.15)
-                            : (isDark ? AppColors.darkSurface : AppColors.surface)),
+                              ? activeColor.withValues(alpha: 0.15)
+                              : (isDark
+                                    ? AppColors.darkSurface
+                                    : AppColors.surface)),
                     border: Border.all(
-                      color: isActive || isCompleted ? activeColor : inactiveColor,
+                      color: isActive || isCompleted
+                          ? activeColor
+                          : inactiveColor,
                       width: isActive ? 2 : 1,
                     ),
                   ),
                   child: Center(
                     child: isCompleted
-                        ? Icon(
-                            Icons.check,
-                            size: 16,
-                            color: activeColor,
-                          )
+                        ? Icon(Icons.check, size: 16, color: activeColor)
                         : Text(
                             '${stepIdx + 1}',
                             style: AppTypography.label.copyWith(
                               color: isActive
                                   ? Colors.white
-                                  : (isDark ? AppColors.darkTextPrimary : AppColors.textPrimary),
-                              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+                                  : (isDark
+                                        ? AppColors.darkTextPrimary
+                                        : AppColors.textPrimary),
+                              fontWeight: isActive
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
                               fontSize: 13,
                             ),
                           ),
@@ -770,7 +793,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   steps[stepIdx],
                   style: AppTypography.caption.copyWith(
                     color: isActive
-                        ? (isDark ? AppColors.darkTextPrimary : AppColors.textPrimary)
+                        ? (isDark
+                              ? AppColors.darkTextPrimary
+                              : AppColors.textPrimary)
                         : textColor,
                     fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
                     fontSize: 11,
@@ -1069,7 +1094,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 padding: const EdgeInsets.all(AppSpacing.md),
                 child: Row(
                   children: [
-                    const Icon(Icons.info_outline, color: AppColors.nurseAccent),
+                    const Icon(
+                      Icons.info_outline,
+                      color: AppColors.nurseAccent,
+                    ),
                     AppSpacing.gapMd,
                     const Expanded(
                       child: Text(

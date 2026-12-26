@@ -20,11 +20,7 @@ class RequestCard extends StatelessWidget {
   final BloodRequestModel request;
   final VoidCallback onTap;
 
-  const RequestCard({
-    super.key,
-    required this.request,
-    required this.onTap,
-  });
+  const RequestCard({super.key, required this.request, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +49,9 @@ class RequestCard extends StatelessWidget {
                         request.hospital,
                         style: AppTypography.bodyLg.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                          color: isDark
+                              ? AppColors.darkTextPrimary
+                              : AppColors.textPrimary,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -69,7 +67,9 @@ class RequestCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.bodySm.copyWith(
-                    color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                    color: isDark
+                        ? AppColors.darkTextSecondary
+                        : AppColors.textSecondary,
                   ),
                 ),
                 AppSpacing.gapSm,
@@ -80,13 +80,17 @@ class RequestCard extends StatelessWidget {
                       'Needs ${request.unitsNeeded} unit${request.unitsNeeded == 1 ? '' : 's'}',
                       style: AppTypography.label.copyWith(
                         fontWeight: FontWeight.w600,
-                        color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                        color: isDark
+                            ? AppColors.darkTextPrimary
+                            : AppColors.textPrimary,
                       ),
                     ),
                     Text(
                       DateHelper.timeAgo(request.createdAt),
                       style: AppTypography.label.copyWith(
-                        color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.textSecondary,
                       ),
                     ),
                   ],

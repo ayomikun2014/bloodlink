@@ -28,10 +28,7 @@ import 'package:bloodlink/widgets/app_text_field.dart';
 class RecordDonationScreen extends StatefulWidget {
   final bool isFullScreen;
 
-  const RecordDonationScreen({
-    super.key,
-    this.isFullScreen = false,
-  });
+  const RecordDonationScreen({super.key, this.isFullScreen = false});
 
   @override
   State<RecordDonationScreen> createState() => _RecordDonationScreenState();
@@ -117,7 +114,9 @@ class _RecordDonationScreenState extends State<RecordDonationScreen> {
         donation: donation,
         storageLocation: _locationController.text.trim(),
         status: _isReserved ? UnitStatus.reserved : UnitStatus.available,
-        reserveReason: _isReserved ? _reserveReasonController.text.trim() : null,
+        reserveReason: _isReserved
+            ? _reserveReasonController.text.trim()
+            : null,
       );
 
       if (!context.mounted) return;
@@ -128,7 +127,9 @@ class _RecordDonationScreenState extends State<RecordDonationScreen> {
           'Donation recorded and blood unit catalogued.',
         );
         _resetForm();
-        if (context.mounted && widget.isFullScreen && Navigator.of(context).canPop()) {
+        if (context.mounted &&
+            widget.isFullScreen &&
+            Navigator.of(context).canPop()) {
           Navigator.of(context).pop();
         }
       } else {
@@ -318,61 +319,64 @@ class _RecordDonationScreenState extends State<RecordDonationScreen> {
                           ),
                           AppSpacing.gapMd,
 
-                           Row(
-                             children: [
-                               Checkbox(
-                                 value: _isReserved,
-                                 activeColor: AppColors.primary,
-                                 onChanged: (value) {
-                                   setState(() {
-                                     _isReserved = value ?? false;
-                                   });
-                                 },
-                               ),
-                               Expanded(
-                                 child: Column(
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Text(
-                                       'Mark as Reserved',
-                                       style: AppTypography.bodyMd.copyWith(
-                                         fontWeight: FontWeight.bold,
-                                       ),
-                                     ),
-                                     Text(
-                                       'Hold this unit for a specific patient or emergency request.',
-                                       style: AppTypography.bodySm.copyWith(
-                                         color: isDark
-                                             ? AppColors.darkTextSecondary
-                                             : AppColors.textSecondary,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
-                             ],
-                           ),
-                           if (_isReserved) ...[
-                             AppSpacing.gapMd,
-                             AppTextField(
-                               label: 'Reservation Reason',
-                               hint: 'e.g. Surgery for Jane Doe, Patient ID #1234',
-                               controller: _reserveReasonController,
-                               prefixIcon: const Icon(Icons.bookmark_outline),
-                               validator: (val) {
-                                 if (_isReserved && (val == null || val.trim().isEmpty)) {
-                                   return 'Please enter a reason for reservation.';
-                                 }
-                                 return null;
-                               },
-                             ),
-                           ],
-                           AppSpacing.gapLg,
+                          Row(
+                            children: [
+                              Checkbox(
+                                value: _isReserved,
+                                activeColor: AppColors.primary,
+                                onChanged: (value) {
+                                  setState(() {
+                                    _isReserved = value ?? false;
+                                  });
+                                },
+                              ),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Mark as Reserved',
+                                      style: AppTypography.bodyMd.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    Text(
+                                      'Hold this unit for a specific patient or emergency request.',
+                                      style: AppTypography.bodySm.copyWith(
+                                        color: isDark
+                                            ? AppColors.darkTextSecondary
+                                            : AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          if (_isReserved) ...[
+                            AppSpacing.gapMd,
+                            AppTextField(
+                              label: 'Reservation Reason',
+                              hint:
+                                  'e.g. Surgery for Jane Doe, Patient ID #1234',
+                              controller: _reserveReasonController,
+                              prefixIcon: const Icon(Icons.bookmark_outline),
+                              validator: (val) {
+                                if (_isReserved &&
+                                    (val == null || val.trim().isEmpty)) {
+                                  return 'Please enter a reason for reservation.';
+                                }
+                                return null;
+                              },
+                            ),
+                          ],
+                          AppSpacing.gapLg,
 
                           AppButton(
                             label: 'Record Donation',
                             onPressed: () => _submit(context),
-                            isLoading: _isSubmitting || donationProvider.isLoading,
+                            isLoading:
+                                _isSubmitting || donationProvider.isLoading,
                           ),
                         ],
                       ),

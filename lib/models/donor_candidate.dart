@@ -23,10 +23,7 @@ class DonorCandidate {
   final UserModel user;
   final DonorModel donor;
 
-  const DonorCandidate({
-    required this.user,
-    required this.donor,
-  });
+  const DonorCandidate({required this.user, required this.donor});
 
   /// Convenience shortcut — the blood group lives on the user doc.
   String get bloodGroup => user.bloodGroup;
@@ -77,6 +74,5 @@ class ScoredDonor {
   String get uid => candidate.uid;
 
   @override
-  String toString() =>
-      'ScoredDonor(uid: $uid, score: $score, reason: $reason)';
+  String toString() => 'ScoredDonor(uid: $uid, score: $score, reason: $reason)';
 }

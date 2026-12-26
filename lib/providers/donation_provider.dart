@@ -52,27 +52,21 @@ class DonationProvider extends ChangeNotifier {
   /// Streams donation history for a specific donor (donor history screen).
   void startDonorHistoryStream(String donorId) {
     _donationsSub?.cancel();
-    _donationsSub = _donationService
-        .streamDonationsByDonor(donorId)
-        .listen(
-      (donations) {
-        _donations = donations;
-        _setState(ViewState.success);
-      },
-      onError: (_) => _setError('Could not load donation history.'),
-    );
+    _donationsSub = _donationService.streamDonationsByDonor(donorId).listen((
+      donations,
+    ) {
+      _donations = donations;
+      _setState(ViewState.success);
+    }, onError: (_) => _setError('Could not load donation history.'));
   }
 
   /// Streams ALL donations (admin/staff panel).
   void startAllDonationsStream() {
     _donationsSub?.cancel();
-    _donationsSub = _donationService.streamAllDonations().listen(
-      (donations) {
-        _donations = donations;
-        _setState(ViewState.success);
-      },
-      onError: (_) => _setError('Could not load donation records.'),
-    );
+    _donationsSub = _donationService.streamAllDonations().listen((donations) {
+      _donations = donations;
+      _setState(ViewState.success);
+    }, onError: (_) => _setError('Could not load donation records.'));
   }
 
   void stopListening() {
@@ -104,7 +98,9 @@ class DonationProvider extends ChangeNotifier {
     _clearError();
     _setState(ViewState.loading);
     try {
-      debugPrint('DonationProvider: Starting recordDonation for donor ${donation.donorId} with status ${status.value}');
+      debugPrint(
+        'DonationProvider: Starting recordDonation for donor ${donation.donorId} with status ${status.value}',
+      );
       final id = await _donationService.recordDonation(
         donation: donation,
         storageLocation: storageLocation,

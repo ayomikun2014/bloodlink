@@ -66,7 +66,9 @@ class _NurseRequestsScreenState extends State<NurseRequestsScreen> {
                       underline: const SizedBox(),
                       icon: const Icon(Icons.arrow_drop_down, size: 20),
                       style: AppTypography.bodySm.copyWith(
-                        color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                        color: isDark
+                            ? AppColors.darkTextPrimary
+                            : AppColors.textPrimary,
                       ),
                       items: [
                         const DropdownMenuItem(
@@ -93,7 +95,9 @@ class _NurseRequestsScreenState extends State<NurseRequestsScreen> {
                       underline: const SizedBox(),
                       icon: const Icon(Icons.arrow_drop_down, size: 20),
                       style: AppTypography.bodySm.copyWith(
-                        color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                        color: isDark
+                            ? AppColors.darkTextPrimary
+                            : AppColors.textPrimary,
                       ),
                       items: [
                         const DropdownMenuItem(
@@ -132,19 +136,23 @@ class _NurseRequestsScreenState extends State<NurseRequestsScreen> {
                             child: EmptyState(
                               icon: Icons.list_alt_rounded,
                               title: 'No Requests Found',
-                              message: 'Adjust your status or urgency filters and try again.',
+                              message:
+                                  'Adjust your status or urgency filters and try again.',
                             ),
                           )
                         : ListView.separated(
                             padding: const EdgeInsets.all(AppSpacing.lg),
                             itemCount: filtered.length,
-                            separatorBuilder: (context, index) => AppSpacing.gapMd,
+                            separatorBuilder: (context, index) =>
+                                AppSpacing.gapMd,
                             itemBuilder: (context, index) {
                               final request = filtered[index];
                               return AppCard(
                                 onTap: () {
                                   requestProvider.selectRequest(request);
-                                  Navigator.of(context).pushNamed(AppRoutes.requestManage);
+                                  Navigator.of(
+                                    context,
+                                  ).pushNamed(AppRoutes.requestManage);
                                 },
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,31 +169,40 @@ class _NurseRequestsScreenState extends State<NurseRequestsScreen> {
                                           child: Center(
                                             child: Text(
                                               request.bloodGroup,
-                                              style: AppTypography.label.copyWith(
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                              ),
+                                              style: AppTypography.label
+                                                  .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                             ),
                                           ),
                                         ),
                                         AppSpacing.gapMd,
                                         Expanded(
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 request.hospital,
-                                                style: AppTypography.bodyLg.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                ),
+                                                style: AppTypography.bodyLg
+                                                    .copyWith(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
                                               Text(
                                                 'Patient: ${request.patientName}',
-                                                style: AppTypography.bodySm.copyWith(
-                                                  color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
-                                                ),
+                                                style: AppTypography.bodySm
+                                                    .copyWith(
+                                                      color: isDark
+                                                          ? AppColors
+                                                                .darkTextSecondary
+                                                          : AppColors
+                                                                .textSecondary,
+                                                    ),
                                               ),
                                             ],
                                           ),
@@ -193,22 +210,26 @@ class _NurseRequestsScreenState extends State<NurseRequestsScreen> {
                                         // Badge: pending responders count
                                         if (request.pendingResponderCount > 0)
                                           Container(
-                                            margin: const EdgeInsets.only(left: AppSpacing.sm),
+                                            margin: const EdgeInsets.only(
+                                              left: AppSpacing.sm,
+                                            ),
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 7,
                                               vertical: 3,
                                             ),
                                             decoration: BoxDecoration(
                                               color: AppColors.primary,
-                                              borderRadius: BorderRadius.circular(20),
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
                                             ),
                                             child: Text(
                                               '${request.pendingResponderCount}',
-                                              style: AppTypography.caption.copyWith(
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11,
-                                              ),
+                                              style: AppTypography.caption
+                                                  .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 11,
+                                                  ),
                                             ),
                                           ),
                                       ],
@@ -217,7 +238,8 @@ class _NurseRequestsScreenState extends State<NurseRequestsScreen> {
                                     const Divider(),
                                     AppSpacing.gapSm,
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         StatusChip.urgency(request.urgency),
                                         Text(

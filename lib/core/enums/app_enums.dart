@@ -42,10 +42,10 @@ enum UserRole {
 
   /// Human-readable label for display in the UI.
   String get displayName => switch (this) {
-        UserRole.donor => 'Donor',
-        UserRole.staff => 'Staff',
-        UserRole.admin => 'Administrator',
-      };
+    UserRole.donor => 'Donor',
+    UserRole.staff => 'Staff',
+    UserRole.admin => 'Administrator',
+  };
 }
 
 // ── Gender ────────────────────────────────────────────────────────────────────
@@ -69,9 +69,9 @@ enum Gender {
   }
 
   String get displayName => switch (this) {
-        Gender.male => 'Male',
-        Gender.female => 'Female',
-      };
+    Gender.male => 'Male',
+    Gender.female => 'Female',
+  };
 }
 
 // ── RequestUrgency ────────────────────────────────────────────────────────────
@@ -99,17 +99,17 @@ enum RequestUrgency {
   }
 
   String get displayName => switch (this) {
-        RequestUrgency.routine => 'Routine',
-        RequestUrgency.urgent => 'Urgent',
-        RequestUrgency.emergency => 'Emergency',
-      };
+    RequestUrgency.routine => 'Routine',
+    RequestUrgency.urgent => 'Urgent',
+    RequestUrgency.emergency => 'Emergency',
+  };
 
   /// Numeric priority used for sorting. Higher number = higher priority.
   int get priority => switch (this) {
-        RequestUrgency.emergency => 3,
-        RequestUrgency.urgent => 2,
-        RequestUrgency.routine => 1,
-      };
+    RequestUrgency.emergency => 3,
+    RequestUrgency.urgent => 2,
+    RequestUrgency.routine => 1,
+  };
 }
 
 // ── RequestStatus ─────────────────────────────────────────────────────────────
@@ -125,7 +125,8 @@ enum RequestStatus {
 
   static RequestStatus fromString(String? s) {
     assert(
-      s == null || const ['pending', 'matched', 'fulfilled', 'cancelled'].contains(s),
+      s == null ||
+          const ['pending', 'matched', 'fulfilled', 'cancelled'].contains(s),
       'Unknown RequestStatus "$s" in Firestore — check the status field.',
     );
     return switch (s) {
@@ -137,11 +138,11 @@ enum RequestStatus {
   }
 
   String get displayName => switch (this) {
-        RequestStatus.pending => 'Pending',
-        RequestStatus.matched => 'Donor Matched',
-        RequestStatus.fulfilled => 'Fulfilled',
-        RequestStatus.cancelled => 'Cancelled',
-      };
+    RequestStatus.pending => 'Pending',
+    RequestStatus.matched => 'Donor Matched',
+    RequestStatus.fulfilled => 'Fulfilled',
+    RequestStatus.cancelled => 'Cancelled',
+  };
 }
 
 // ── UnitStatus ────────────────────────────────────────────────────────────────
@@ -164,8 +165,13 @@ enum UnitStatus {
   static UnitStatus fromString(String? s) {
     assert(
       s == null ||
-          const ['available', 'reserved', 'used', 'expired', 'discarded']
-              .contains(s),
+          const [
+            'available',
+            'reserved',
+            'used',
+            'expired',
+            'discarded',
+          ].contains(s),
       'Unknown UnitStatus "$s" in Firestore — a blood unit may be misclassified!',
     );
     return switch (s) {
@@ -178,12 +184,12 @@ enum UnitStatus {
   }
 
   String get displayName => switch (this) {
-        UnitStatus.available => 'Available',
-        UnitStatus.reserved => 'Reserved',
-        UnitStatus.used => 'Used',
-        UnitStatus.expired => 'Expired',
-        UnitStatus.discarded => 'Discarded',
-      };
+    UnitStatus.available => 'Available',
+    UnitStatus.reserved => 'Reserved',
+    UnitStatus.used => 'Used',
+    UnitStatus.expired => 'Expired',
+    UnitStatus.discarded => 'Discarded',
+  };
 }
 
 // ── DonationStatus ────────────────────────────────────────────────────────────
@@ -209,10 +215,10 @@ enum DonationStatus {
   }
 
   String get displayName => switch (this) {
-        DonationStatus.scheduled => 'Scheduled',
-        DonationStatus.completed => 'Completed',
-        DonationStatus.cancelled => 'Cancelled',
-      };
+    DonationStatus.scheduled => 'Scheduled',
+    DonationStatus.completed => 'Completed',
+    DonationStatus.cancelled => 'Cancelled',
+  };
 }
 
 // ── NotificationType ──────────────────────────────────────────────────────────
@@ -244,11 +250,11 @@ enum NotificationType {
   }
 
   String get displayName => switch (this) {
-        NotificationType.request => 'Blood Request',
-        NotificationType.reminder => 'Reminder',
-        NotificationType.eligibility => 'Eligibility Update',
-        NotificationType.system => 'System',
-      };
+    NotificationType.request => 'Blood Request',
+    NotificationType.reminder => 'Reminder',
+    NotificationType.eligibility => 'Eligibility Update',
+    NotificationType.system => 'System',
+  };
 }
 
 // ── ViewState ─────────────────────────────────────────────────────────────────
@@ -264,16 +270,16 @@ enum ViewState {
   final String value;
 
   static ViewState fromString(String? s) => switch (s) {
-        'loading' => ViewState.loading,
-        'success' => ViewState.success,
-        'error' => ViewState.error,
-        _ => ViewState.idle,
-      };
+    'loading' => ViewState.loading,
+    'success' => ViewState.success,
+    'error' => ViewState.error,
+    _ => ViewState.idle,
+  };
 
   String get displayName => switch (this) {
-        ViewState.idle => 'Idle',
-        ViewState.loading => 'Loading',
-        ViewState.success => 'Success',
-        ViewState.error => 'Error',
-      };
+    ViewState.idle => 'Idle',
+    ViewState.loading => 'Loading',
+    ViewState.success => 'Success',
+    ViewState.error => 'Error',
+  };
 }

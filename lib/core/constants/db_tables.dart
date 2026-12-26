@@ -71,7 +71,8 @@ abstract final class DbTables {
 
   static const String rpcRegisterDonorProfile = 'register_donor_profile';
   static const String rpcRespondToRequest = 'respond_to_request';
-  static const String rpcUpdateDonorResponseStatus = 'update_donor_response_status';
+  static const String rpcUpdateDonorResponseStatus =
+      'update_donor_response_status';
   static const String rpcApproveDonorResponse = 'approve_donor_response';
   static const String rpcDeclineDonorResponse = 'decline_donor_response';
   // record_notified / fulfil_request still exist in schema.sql but have no Dart

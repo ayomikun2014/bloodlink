@@ -138,14 +138,25 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                         DropdownButtonFormField<UserRole>(
                           initialValue: selectedRole,
                           decoration: InputDecoration(
-                            contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 0),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                              vertical: 0,
+                            ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radiusSm,
+                              ),
                             ),
                           ),
                           items: const [
-                            DropdownMenuItem(value: UserRole.staff, child: Text('Staff')),
-                            DropdownMenuItem(value: UserRole.admin, child: Text('Administrator')),
+                            DropdownMenuItem(
+                              value: UserRole.staff,
+                              child: Text('Staff'),
+                            ),
+                            DropdownMenuItem(
+                              value: UserRole.admin,
+                              child: Text('Administrator'),
+                            ),
                           ],
                           onChanged: (val) {
                             if (val != null) {
@@ -159,9 +170,14 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                         DropdownButtonFormField<Gender>(
                           initialValue: selectedGender,
                           decoration: InputDecoration(
-                            contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 0),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                              vertical: 0,
+                            ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radiusSm,
+                              ),
                             ),
                           ),
                           items: Gender.values
@@ -193,7 +209,10 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                               setDialogState(() => selectedDob = date);
                             }
                           },
-                          icon: const Icon(Icons.calendar_today_outlined, size: 16.0),
+                          icon: const Icon(
+                            Icons.calendar_today_outlined,
+                            size: 16.0,
+                          ),
                           label: Text(
                             selectedDob != null
                                 ? DateFormat('yyyy-MM-dd').format(selectedDob!)
@@ -207,7 +226,9 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                         AppSpacing.gapMd,
                         SwitchListTile(
                           value: isActive,
-                          activeThumbColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                          activeThumbColor: isDark
+                              ? AppColors.darkPrimary
+                              : AppColors.primary,
                           onChanged: (val) {
                             setDialogState(() => isActive = val);
                           },
@@ -221,24 +242,36 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                             final confirmed = await AppDialogs.confirm(
                               context,
                               title: 'Delete Staff Account',
-                              message: 'Are you sure you want to permanently delete this employee account? This will erase their profile and cannot be undone.',
+                              message:
+                                  'Are you sure you want to permanently delete this employee account? This will erase their profile and cannot be undone.',
                               confirmLabel: 'Delete Permanently',
                               isDestructive: true,
                             );
                             if (confirmed == true && context.mounted) {
-                              AppDialogs.showLoadingDialog(context, message: 'Deleting staff account...');
+                              AppDialogs.showLoadingDialog(
+                                context,
+                                message: 'Deleting staff account...',
+                              );
                               try {
                                 await UserService().deleteUser(employee.uid);
                                 if (context.mounted) {
                                   AppDialogs.hideLoadingDialog(context);
                                   Navigator.pop(context);
-                                  AppDialogs.showSuccessSnack(context, 'Staff account deleted.');
-                                  context.read<UserProvider>().startAllUsersStream();
+                                  AppDialogs.showSuccessSnack(
+                                    context,
+                                    'Staff account deleted.',
+                                  );
+                                  context
+                                      .read<UserProvider>()
+                                      .startAllUsersStream();
                                 }
                               } catch (e) {
                                 if (context.mounted) {
                                   AppDialogs.hideLoadingDialog(context);
-                                  AppDialogs.showErrorSnack(context, 'Deletion failed: $e');
+                                  AppDialogs.showErrorSnack(
+                                    context,
+                                    'Deletion failed: $e',
+                                  );
                                 }
                               }
                             }
@@ -285,7 +318,10 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                         isActive: isActive,
                       );
 
-                      AppDialogs.showLoadingDialog(context, message: 'Saving changes...');
+                      AppDialogs.showLoadingDialog(
+                        context,
+                        message: 'Saving changes...',
+                      );
                       try {
                         // adminUpdateUser, not updateUser: this dialog edits
                         // role and isActive, which updateUser deliberately
@@ -295,7 +331,10 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                         if (context.mounted) {
                           AppDialogs.hideLoadingDialog(context);
                           Navigator.pop(context);
-                          AppDialogs.showSuccessSnack(context, 'Staff record updated.');
+                          AppDialogs.showSuccessSnack(
+                            context,
+                            'Staff record updated.',
+                          );
                           context.read<UserProvider>().startAllUsersStream();
                         }
                       } catch (e) {
@@ -307,7 +346,9 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                    backgroundColor: isDark
+                        ? AppColors.darkPrimary
+                        : AppColors.primary,
                     foregroundColor: Colors.white,
                   ),
                   child: const Text('Save Changes'),
@@ -337,7 +378,9 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
       await provider.revokeCode(oldCode.id);
     }
 
-    final generated = await provider.generateCode(label: 'Staff Registration Code');
+    final generated = await provider.generateCode(
+      label: 'Staff Registration Code',
+    );
     if (!context.mounted) return;
 
     if (generated != null) {
@@ -385,14 +428,19 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
               TextButton(
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: generated));
-                  AppDialogs.showSuccessSnack(dialogContext, 'Code copied to clipboard.');
+                  AppDialogs.showSuccessSnack(
+                    dialogContext,
+                    'Code copied to clipboard.',
+                  );
                 },
                 child: const Text('Copy Code'),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.pop(dialogContext),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                  backgroundColor: isDark
+                      ? AppColors.darkPrimary
+                      : AppColors.primary,
                   foregroundColor: Colors.white,
                 ),
                 child: const Text('Done'),
@@ -460,7 +508,8 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                     ),
                   ),
                   IconButton(
-                    onPressed: () => context.read<UserProvider>().startAllUsersStream(),
+                    onPressed: () =>
+                        context.read<UserProvider>().startAllUsersStream(),
                     icon: const Icon(Icons.refresh),
                     tooltip: 'Refresh Staff',
                   ),
@@ -502,7 +551,9 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
     AccessCodeProvider codeProvider,
   ) {
     final activeCode = codeProvider.codes.where((c) => c.isActive).firstOrNull;
-    final subtitleColor = isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
+    final subtitleColor = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.textSecondary;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -513,12 +564,18 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
               padding: const EdgeInsets.all(AppSpacing.sm),
               decoration: BoxDecoration(
                 color: activeCode != null
-                    ? (isDark ? const Color(0xFF143029) : AppColors.primarySurface)
-                    : (isDark ? AppColors.darkSurfaceVariant : AppColors.surfaceVariant),
+                    ? (isDark
+                          ? const Color(0xFF143029)
+                          : AppColors.primarySurface)
+                    : (isDark
+                          ? AppColors.darkSurfaceVariant
+                          : AppColors.surfaceVariant),
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                activeCode != null ? Icons.vpn_key_rounded : Icons.key_off_outlined,
+                activeCode != null
+                    ? Icons.vpn_key_rounded
+                    : Icons.key_off_outlined,
                 color: activeCode != null
                     ? (isDark ? const Color(0xFF2EC4B6) : AppColors.primary)
                     : subtitleColor,
@@ -544,25 +601,33 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                               style: AppTypography.bodyLg.copyWith(
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 2.0,
-                                color: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                color: isDark
+                                    ? AppColors.darkPrimary
+                                    : AppColors.primary,
                               ),
                             ),
                             AppSpacing.gapXs,
                             InkWell(
                               onTap: () {
-                                Clipboard.setData(ClipboardData(text: activeCode.code));
+                                Clipboard.setData(
+                                  ClipboardData(text: activeCode.code),
+                                );
                                 AppDialogs.showSuccessSnack(
                                   context,
                                   'Access code copied to clipboard.',
                                 );
                               },
-                              borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radiusSm,
+                              ),
                               child: Padding(
                                 padding: const EdgeInsets.all(AppSpacing.xxs),
                                 child: Icon(
                                   Icons.copy_outlined,
                                   size: 16.0,
-                                  color: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                  color: isDark
+                                      ? AppColors.darkPrimary
+                                      : AppColors.primary,
                                 ),
                               ),
                             ),
@@ -571,7 +636,9 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                         AppSpacing.gapXxs,
                         Text(
                           '${activeCode.usesCount} staff registered • Created ${DateHelper.timeAgo(activeCode.createdAt)}',
-                          style: AppTypography.caption.copyWith(color: subtitleColor),
+                          style: AppTypography.caption.copyWith(
+                            color: subtitleColor,
+                          ),
                         ),
                       ],
                     )
@@ -586,7 +653,9 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                         ),
                         Text(
                           'Generate a code so hospital staff can self-register.',
-                          style: AppTypography.caption.copyWith(color: subtitleColor),
+                          style: AppTypography.caption.copyWith(
+                            color: subtitleColor,
+                          ),
                         ),
                       ],
                     ),
@@ -621,7 +690,9 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
                 icon: const Icon(Icons.add, size: 18.0),
                 label: const Text('Generate Code'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                  backgroundColor: isDark
+                      ? AppColors.darkPrimary
+                      : AppColors.primary,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(0, 40),
                 ),
@@ -633,7 +704,11 @@ class _AdminStaffScreenState extends State<AdminStaffScreen> {
     );
   }
 
-  Widget _buildStaffTile(BuildContext context, bool isDark, UserModel employee) {
+  Widget _buildStaffTile(
+    BuildContext context,
+    bool isDark,
+    UserModel employee,
+  ) {
     return AppCard(
       onTap: () => _showEditStaffDialog(context, employee),
       child: Row(

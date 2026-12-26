@@ -57,7 +57,10 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
         final updatedUser = await userService.getUser(uid);
         if (updatedUser != null && context.mounted) {
           authProvider.updateCachedUser(updatedUser);
-          AppDialogs.showSuccessSnack(context, 'Profile photo updated successfully!');
+          AppDialogs.showSuccessSnack(
+            context,
+            'Profile photo updated successfully!',
+          );
         }
       } catch (e) {
         if (context.mounted) {
@@ -78,7 +81,7 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
     final formKey = GlobalKey<FormState>();
     final nameCtrl = TextEditingController(text: user.fullName);
     final hospitalCtrl = TextEditingController(text: user.hospital ?? '');
-    
+
     // Safely strip the '234' country prefix so only the core 10 digits load for editing
     var phoneText = user.phone;
     final cleanedPhone = phoneText.replaceAll(RegExp(r'[\s\-\(\)\+\.]'), '');
@@ -116,16 +119,18 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                           controller: nameCtrl,
                           label: 'Full Name',
                           prefixIcon: const Icon(Icons.person_outline),
-                          validator: (val) =>
-                              val == null || val.trim().isEmpty ? 'Enter your name' : null,
+                          validator: (val) => val == null || val.trim().isEmpty
+                              ? 'Enter your name'
+                              : null,
                         ),
                         AppSpacing.gapMd,
                         AppTextField(
                           controller: hospitalCtrl,
                           label: 'Hospital / Department Name',
                           prefixIcon: const Icon(Icons.local_hospital_outlined),
-                          validator: (val) =>
-                              val == null || val.trim().isEmpty ? 'Enter hospital name' : null,
+                          validator: (val) => val == null || val.trim().isEmpty
+                              ? 'Enter hospital name'
+                              : null,
                         ),
                         AppSpacing.gapMd,
                         AppTextField(
@@ -139,28 +144,36 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                           validator: (val) => Validators.phone(val),
                         ),
                         AppSpacing.gapMd,
-                        
+
                         // Gender Selector
                         Text(
                           'Gender',
                           style: AppTypography.label.copyWith(
-                            color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                            color: isDark
+                                ? AppColors.darkTextSecondary
+                                : AppColors.textSecondary,
                           ),
                         ),
                         AppSpacing.gapXs,
                         Row(
                           children: Gender.values.map((gender) {
                             return Padding(
-                              padding: const EdgeInsets.only(right: AppSpacing.md),
+                              padding: const EdgeInsets.only(
+                                right: AppSpacing.md,
+                              ),
                               child: Row(
                                 children: [
                                   Radio<Gender>(
                                     value: gender,
                                     groupValue: selectedGender,
-                                    activeColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                    activeColor: isDark
+                                        ? AppColors.darkPrimary
+                                        : AppColors.primary,
                                     onChanged: (val) {
                                       if (val != null) {
-                                        setDialogState(() => selectedGender = val);
+                                        setDialogState(
+                                          () => selectedGender = val,
+                                        );
                                       }
                                     },
                                   ),
@@ -182,14 +195,18 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                                 Text(
                                   'Date of Birth',
                                   style: AppTypography.label.copyWith(
-                                    color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                    color: isDark
+                                        ? AppColors.darkTextSecondary
+                                        : AppColors.textSecondary,
                                   ),
                                 ),
                                 AppSpacing.gapXs,
                                 Text(
                                   selectedDob == null
                                       ? 'Not Selected'
-                                      : DateFormat.yMMMMd().format(selectedDob!),
+                                      : DateFormat.yMMMMd().format(
+                                          selectedDob!,
+                                        ),
                                   style: AppTypography.bodyLg.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -201,7 +218,8 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                                 final now = DateTime.now();
                                 final picked = await showDatePicker(
                                   context: context,
-                                  initialDate: selectedDob ?? DateTime(1990, 1, 1),
+                                  initialDate:
+                                      selectedDob ?? DateTime(1990, 1, 1),
                                   firstDate: DateTime(1930),
                                   lastDate: now,
                                 );
@@ -212,7 +230,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                               icon: const Icon(Icons.calendar_month),
                               label: const Text('Pick Date'),
                               style: TextButton.styleFrom(
-                                foregroundColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                foregroundColor: isDark
+                                    ? AppColors.darkPrimary
+                                    : AppColors.primary,
                               ),
                             ),
                           ],
@@ -230,10 +250,15 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                 ElevatedButton(
                   onPressed: () async {
                     if (!formKey.currentState!.validate()) return;
-                    
-                    AppDialogs.showLoadingDialog(context, message: 'Updating profile...');
+
+                    AppDialogs.showLoadingDialog(
+                      context,
+                      message: 'Updating profile...',
+                    );
                     try {
-                      final normalizedPhone = Validators.normalizeNigerianPhone(phoneCtrl.text.trim());
+                      final normalizedPhone = Validators.normalizeNigerianPhone(
+                        phoneCtrl.text.trim(),
+                      );
                       final updated = user.copyWith(
                         fullName: nameCtrl.text.trim(),
                         hospital: hospitalCtrl.text.trim(),
@@ -241,24 +266,32 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         gender: selectedGender,
                         dateOfBirth: selectedDob,
                       );
-                      
+
                       await UserService().updateUser(updated);
                       authProvider.updateCachedUser(updated);
-                      
+
                       if (context.mounted) {
                         AppDialogs.hideLoadingDialog(context); // hide spinner
                         Navigator.of(context).pop(); // close dialog
-                        AppDialogs.showSuccessSnack(context, 'Profile details updated!');
+                        AppDialogs.showSuccessSnack(
+                          context,
+                          'Profile details updated!',
+                        );
                       }
                     } catch (e) {
                       if (context.mounted) {
                         AppDialogs.hideLoadingDialog(context);
-                        AppDialogs.showErrorSnack(context, 'Failed to update: $e');
+                        AppDialogs.showErrorSnack(
+                          context,
+                          'Failed to update: $e',
+                        );
                       }
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                    backgroundColor: isDark
+                        ? AppColors.darkPrimary
+                        : AppColors.primary,
                     foregroundColor: Colors.white,
                   ),
                   child: const Text('Save'),
@@ -288,10 +321,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
     if (confirmed == true && context.mounted) {
       await context.read<AuthProvider>().logout();
       if (context.mounted) {
-        Navigator.of(context).pushNamedAndRemoveUntil(
-          AppRoutes.authGate,
-          (route) => false,
-        );
+        Navigator.of(
+          context,
+        ).pushNamedAndRemoveUntil(AppRoutes.authGate, (route) => false);
       }
     }
   }
@@ -304,10 +336,16 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Filter real-time stats from UserProvider
-    final totalDonors = userProvider.users.where((u) => u.role == UserRole.donor).length;
-    final totalStaff = userProvider.users.where((u) => u.role == UserRole.staff).length;
+    final totalDonors = userProvider.users
+        .where((u) => u.role == UserRole.donor)
+        .length;
+    final totalStaff = userProvider.users
+        .where((u) => u.role == UserRole.staff)
+        .length;
     final pendingApprovals = userProvider.users
-        .where((u) => u.role == UserRole.donor && u.verificationStatus == 'pending')
+        .where(
+          (u) => u.role == UserRole.donor && u.verificationStatus == 'pending',
+        )
         .length;
 
     return Scaffold(
@@ -337,12 +375,17 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
                         if (isWeb) ...[
                           Row(
                             children: [
-                              Text('Administrator Profile', style: AppTypography.headingSm),
+                              Text(
+                                'Administrator Profile',
+                                style: AppTypography.headingSm,
+                              ),
                               const Spacer(),
                               IconButton(
                                 onPressed: () {
                                   context.read<AuthProvider>().refreshUser();
-                                  context.read<UserProvider>().startAllUsersStream();
+                                  context
+                                      .read<UserProvider>()
+                                      .startAllUsersStream();
                                 },
                                 icon: const Icon(Icons.refresh),
                                 tooltip: 'Refresh Data',
@@ -475,7 +518,10 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
               decoration: BoxDecoration(
                 color: Colors.red.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.red.withValues(alpha: 0.4), width: 1),
+                border: Border.all(
+                  color: Colors.red.withValues(alpha: 0.4),
+                  width: 1,
+                ),
               ),
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
@@ -498,7 +544,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
             Text(
               user.email,
               style: AppTypography.bodySm.copyWith(
-                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -515,7 +563,11 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
   }
 
   // ── Account Details Card widget ───────────────────────────────────────────
-  Widget _buildAccountInfoCard(BuildContext context, UserModel user, bool isDark) {
+  Widget _buildAccountInfoCard(
+    BuildContext context,
+    UserModel user,
+    bool isDark,
+  ) {
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -526,7 +578,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
               AppSpacing.gapSm,
               Text(
                 'Account Information',
-                style: AppTypography.bodyLg.copyWith(fontWeight: FontWeight.bold),
+                style: AppTypography.bodyLg.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -540,7 +594,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
           _ProfileInfoTile(
             icon: Icons.local_hospital_outlined,
             label: 'Hospital Name',
-            value: user.hospital != null && user.hospital!.isNotEmpty ? user.hospital! : 'Not set',
+            value: user.hospital != null && user.hospital!.isNotEmpty
+                ? user.hospital!
+                : 'Not set',
           ),
           const Divider(),
           _ProfileInfoTile(
@@ -676,7 +732,9 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
               AppSpacing.gapSm,
               Text(
                 'Control Center Settings',
-                style: AppTypography.bodyLg.copyWith(fontWeight: FontWeight.bold),
+                style: AppTypography.bodyLg.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -684,16 +742,25 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
           const Divider(),
           SwitchListTile(
             value: themeProvider.isDarkMode,
-            activeThumbColor: isDark ? AppColors.darkPrimary : AppColors.primary,
-            activeTrackColor: (isDark ? AppColors.darkPrimary : AppColors.primary).withValues(alpha: 0.3),
+            activeThumbColor: isDark
+                ? AppColors.darkPrimary
+                : AppColors.primary,
+            activeTrackColor:
+                (isDark ? AppColors.darkPrimary : AppColors.primary).withValues(
+                  alpha: 0.3,
+                ),
             onChanged: (val) {
-              themeProvider.setThemeMode(val ? ThemeMode.dark : ThemeMode.light);
+              themeProvider.setThemeMode(
+                val ? ThemeMode.dark : ThemeMode.light,
+              );
             },
             title: const Text('Dark Color Theme'),
             subtitle: Text(
               'Adjust the interface display contrast scheme.',
               style: AppTypography.bodySm.copyWith(
-                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.textSecondary,
               ),
             ),
             contentPadding: EdgeInsets.zero,
@@ -703,12 +770,17 @@ class _AdminProfileScreenState extends State<AdminProfileScreen> {
             leading: const Icon(Icons.logout, color: AppColors.danger),
             title: const Text(
               'Log Out',
-              style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                color: AppColors.danger,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             subtitle: Text(
               'Sign out of your account on this device.',
               style: AppTypography.bodySm.copyWith(
-                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.textSecondary,
               ),
             ),
             contentPadding: EdgeInsets.zero,
@@ -746,9 +818,7 @@ class _ProfileInfoTile extends StatelessWidget {
             width: 140.0,
             child: Text(
               label,
-              style: AppTypography.bodyMd.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppTypography.bodyMd.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
           AppSpacing.gapMd,
@@ -756,7 +826,9 @@ class _ProfileInfoTile extends StatelessWidget {
             child: Text(
               value,
               style: AppTypography.bodyMd.copyWith(
-                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.textSecondary,
               ),
             ),
           ),

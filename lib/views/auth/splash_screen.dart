@@ -13,7 +13,6 @@ import 'package:bloodlink/core/theme/app_colors.dart';
 import 'package:bloodlink/core/theme/app_spacing.dart';
 import 'package:bloodlink/core/theme/app_typography.dart';
 
-
 /// App intro splash page.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -37,13 +36,15 @@ class _SplashScreenState extends State<SplashScreen>
       vsync: this,
     );
 
-    _scaleAnimation = Tween<double>(begin: 0.5, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 0.5,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
 
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeIn),
-    );
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
 
     _controller.forward();
     _startSessionTimer();
@@ -84,10 +85,7 @@ class _SplashScreenState extends State<SplashScreen>
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              AppColors.primary,
-              AppColors.primaryDark,
-            ],
+            colors: [AppColors.primary, AppColors.primaryDark],
           ),
         ),
         child: SafeArea(
@@ -150,7 +148,9 @@ class _SplashScreenState extends State<SplashScreen>
                                   fontWeight: FontWeight.w500,
                                   shadows: [
                                     BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.15),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.15,
+                                      ),
                                       blurRadius: 4.0,
                                       offset: const Offset(0, 2),
                                     ),
@@ -159,7 +159,9 @@ class _SplashScreenState extends State<SplashScreen>
                                 textAlign: TextAlign.center,
                               ),
                             ),
-                            const SizedBox(height: 80.0), // Spacer to avoid overlaps with the bottom card
+                            const SizedBox(
+                              height: 80.0,
+                            ), // Spacer to avoid overlaps with the bottom card
                           ],
                         ),
                       ),

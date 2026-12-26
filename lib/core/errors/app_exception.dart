@@ -27,11 +27,7 @@ class AppException implements Exception {
   /// The underlying error for debugging purposes. Never surface this to users.
   final Object? originalError;
 
-  const AppException({
-    required this.message,
-    this.code,
-    this.originalError,
-  });
+  const AppException({required this.message, this.code, this.originalError});
 
   @override
   String toString() => 'AppException(code: $code, message: $message)';
@@ -50,7 +46,8 @@ class AppException implements Exception {
 
     final (String friendlyMessage, String code) = switch (raw) {
       // Sign-in failures
-      _ when raw.contains('invalid login credentials') ||
+      _
+          when raw.contains('invalid login credentials') ||
               raw.contains('invalid credentials') =>
         ('Incorrect email or password.', 'invalid-credential'),
 
@@ -64,29 +61,32 @@ class AppException implements Exception {
       ),
 
       // Registration failures
-      _ when raw.contains('already registered') ||
+      _
+          when raw.contains('already registered') ||
               raw.contains('already been registered') ||
               raw.contains('user already exists') =>
         ('This email is already registered.', 'email-already-in-use'),
 
-      _ when raw.contains('password should be') ||
+      _
+          when raw.contains('password should be') ||
               raw.contains('password is too short') ||
               raw.contains('weak password') =>
         ('Password is too weak. Use at least 6 characters.', 'weak-password'),
 
-      _ when raw.contains('invalid email') ||
+      _
+          when raw.contains('invalid email') ||
               raw.contains('unable to validate email') =>
         ('Please enter a valid email address.', 'invalid-email'),
 
       // Network
-      _ when raw.contains('failed host lookup') ||
+      _
+          when raw.contains('failed host lookup') ||
               raw.contains('socketexception') ||
               raw.contains('network') =>
         ('No internet connection. Please try again.', 'network-request-failed'),
 
       // Rate limiting
-      _ when raw.contains('rate limit') ||
-              raw.contains('too many requests') =>
+      _ when raw.contains('rate limit') || raw.contains('too many requests') =>
         (
           'Too many attempts. Please wait a moment and try again.',
           'too-many-requests',
@@ -102,11 +102,7 @@ class AppException implements Exception {
       _ => ('Something went wrong. Please try again.', 'auth-error'),
     };
 
-    return AppException(
-      message: friendlyMessage,
-      code: code,
-      originalError: e,
-    );
+    return AppException(message: friendlyMessage, code: code, originalError: e);
   }
 
   /// Wraps a database (PostgREST/Postgres) error.
@@ -141,7 +137,9 @@ class AppException implements Exception {
         // no_data_found — raised by respond_to_request or access code validation
         case 'P0002':
           return AppException(
-            message: e.message.isNotEmpty ? e.message : 'Invalid access code or record not found.',
+            message: e.message.isNotEmpty
+                ? e.message
+                : 'Invalid access code or record not found.',
             code: 'not-found',
             originalError: e,
           );
@@ -175,7 +173,8 @@ class AppException implements Exception {
   /// Wraps a storage (file upload/download) error.
   factory AppException.fromStorage(Object e) {
     return AppException(
-      message: 'File upload failed. Please check your connection and try again.',
+      message:
+          'File upload failed. Please check your connection and try again.',
       code: 'storage-error',
       originalError: e,
     );

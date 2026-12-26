@@ -38,7 +38,10 @@ class DonorHomeScreen extends StatelessWidget {
 
     if (picked != null && context.mounted) {
       final authProvider = context.read<AuthProvider>();
-      AppDialogs.showLoadingDialog(context, message: 'Uploading test result...');
+      AppDialogs.showLoadingDialog(
+        context,
+        message: 'Uploading test result...',
+      );
 
       final success = await authProvider.uploadBloodTestResult(
         File(picked.path),
@@ -111,10 +114,10 @@ class DonorHomeScreen extends StatelessWidget {
               final currentUser = context.watch<AuthProvider>().currentUser;
               final uid = currentUser.uid;
               if (uid.isEmpty) return const SizedBox.shrink();
-              
+
               final notifProvider = context.watch<NotificationProvider>();
               final unreadCount = notifProvider.unreadCount;
-              
+
               return Stack(
                 alignment: Alignment.center,
                 children: [

@@ -109,11 +109,16 @@ class _AdminShellState extends State<AdminShell> {
     }
   }
 
-  Widget _buildProfileMenu(BuildContext context, bool isDark, UserModel admin, int unreadCount) {
+  Widget _buildProfileMenu(
+    BuildContext context,
+    bool isDark,
+    UserModel admin,
+    int unreadCount,
+  ) {
     return Theme(
-      data: Theme.of(context).copyWith(
-        cardColor: isDark ? const Color(0xFF0C1D18) : Colors.white,
-      ),
+      data: Theme.of(
+        context,
+      ).copyWith(cardColor: isDark ? const Color(0xFF0C1D18) : Colors.white),
       child: PopupMenuButton<int>(
         offset: const Offset(0, 50),
         shape: RoundedRectangleBorder(
@@ -129,7 +134,9 @@ class _AdminShellState extends State<AdminShell> {
             // Profile page also doubles as Admin Settings
             setState(() => _selectedIndex = 6);
           } else if (value == 3) {
-            setState(() => _selectedIndex = 5); // Navigate inline to Notification Center
+            setState(
+              () => _selectedIndex = 5,
+            ); // Navigate inline to Notification Center
           } else if (value == 4) {
             await _logout(context);
           }
@@ -153,22 +160,31 @@ class _AdminShellState extends State<AdminShell> {
                   Text(
                     admin.email,
                     style: AppTypography.caption.copyWith(
-                      color: isDark ? const Color(0xFF2EC4B6) : AppColors.textSecondary,
+                      color: isDark
+                          ? const Color(0xFF2EC4B6)
+                          : AppColors.textSecondary,
                     ),
                   ),
                   AppSpacing.gapSm,
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF143029) : AppColors.primarySurface,
+                          color: isDark
+                              ? const Color(0xFF143029)
+                              : AppColors.primarySurface,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           'ADMINISTRATOR',
                           style: AppTypography.caption.copyWith(
-                            color: isDark ? const Color(0xFF2EC4B6) : AppColors.primary,
+                            color: isDark
+                                ? const Color(0xFF2EC4B6)
+                                : AppColors.primary,
                             fontWeight: FontWeight.bold,
                             fontSize: 9,
                           ),
@@ -176,9 +192,14 @@ class _AdminShellState extends State<AdminShell> {
                       ),
                       AppSpacing.gapXs,
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF14202B) : AppColors.infoSurface,
+                          color: isDark
+                              ? const Color(0xFF14202B)
+                              : AppColors.infoSurface,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -204,7 +225,9 @@ class _AdminShellState extends State<AdminShell> {
                 Icon(
                   Icons.person_outline_rounded,
                   size: 18,
-                  color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                  color: isDark
+                      ? AppColors.darkTextSecondary
+                      : AppColors.textSecondary,
                 ),
                 AppSpacing.gapMd,
                 const Text('My Profile'),
@@ -218,7 +241,9 @@ class _AdminShellState extends State<AdminShell> {
                 Icon(
                   Icons.settings_outlined,
                   size: 18,
-                  color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                  color: isDark
+                      ? AppColors.darkTextSecondary
+                      : AppColors.textSecondary,
                 ),
                 AppSpacing.gapMd,
                 const Text('Settings'),
@@ -235,7 +260,9 @@ class _AdminShellState extends State<AdminShell> {
                     Icon(
                       Icons.notifications_none_outlined,
                       size: 18,
-                      color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.textSecondary,
                     ),
                     AppSpacing.gapMd,
                     const Text('Notification Hub'),
@@ -243,7 +270,10 @@ class _AdminShellState extends State<AdminShell> {
                 ),
                 if (unreadCount > 0)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(10),
@@ -298,7 +328,9 @@ class _AdminShellState extends State<AdminShell> {
             children: [
               CircleAvatar(
                 radius: 12,
-                backgroundColor: isDark ? const Color(0xFF2EC4B6) : AppColors.primary,
+                backgroundColor: isDark
+                    ? const Color(0xFF2EC4B6)
+                    : AppColors.primary,
                 child: const Text(
                   'A',
                   style: TextStyle(
@@ -320,7 +352,9 @@ class _AdminShellState extends State<AdminShell> {
               Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 16,
-                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.textSecondary,
               ),
             ],
           ),
@@ -329,13 +363,18 @@ class _AdminShellState extends State<AdminShell> {
     );
   }
 
-  Widget _buildNotificationMenu(BuildContext context, bool isDark, int unreadCount, List<NotificationModel> notifications) {
+  Widget _buildNotificationMenu(
+    BuildContext context,
+    bool isDark,
+    int unreadCount,
+    List<NotificationModel> notifications,
+  ) {
     final recentNotifs = notifications.take(3).toList();
-    
+
     return Theme(
-      data: Theme.of(context).copyWith(
-        cardColor: isDark ? const Color(0xFF0C1D18) : Colors.white,
-      ),
+      data: Theme.of(
+        context,
+      ).copyWith(cardColor: isDark ? const Color(0xFF0C1D18) : Colors.white),
       child: PopupMenuButton<int>(
         offset: const Offset(0, 50),
         constraints: const BoxConstraints(minWidth: 380, maxWidth: 380),
@@ -348,7 +387,9 @@ class _AdminShellState extends State<AdminShell> {
         onSelected: (value) {
           if (value == 999) {
             // "View All Notifications"
-            setState(() => _selectedIndex = 5); // Navigate to inline Notification screen (index 5)
+            setState(
+              () => _selectedIndex = 5,
+            ); // Navigate to inline Notification screen (index 5)
           } else if (value >= 0 && value < recentNotifs.length) {
             // Opened a specific notification
             final item = recentNotifs[value];
@@ -376,9 +417,14 @@ class _AdminShellState extends State<AdminShell> {
                   ),
                   if (unreadCount > 0)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF7B500), // Yellow/amber color matching the screenshot
+                        color: const Color(
+                          0xFFF7B500,
+                        ), // Yellow/amber color matching the screenshot
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
@@ -395,7 +441,7 @@ class _AdminShellState extends State<AdminShell> {
             ),
           ),
           const PopupMenuDivider(),
-          
+
           if (recentNotifs.isEmpty)
             PopupMenuItem<int>(
               enabled: false,
@@ -408,13 +454,17 @@ class _AdminShellState extends State<AdminShell> {
                     Icon(
                       Icons.notifications_off_outlined,
                       size: 28,
-                      color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.textSecondary,
                     ),
                     AppSpacing.gapSm,
                     Text(
                       'No notifications yet',
                       style: AppTypography.bodySm.copyWith(
-                        color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.textSecondary,
                       ),
                     ),
                   ],
@@ -425,7 +475,7 @@ class _AdminShellState extends State<AdminShell> {
             ...List.generate(recentNotifs.length, (index) {
               final item = recentNotifs[index];
               final emoji = _getEmojiForType(item.type);
-              
+
               return PopupMenuItem<int>(
                 value: index,
                 child: Container(
@@ -438,7 +488,9 @@ class _AdminShellState extends State<AdminShell> {
                         width: 32,
                         height: 32,
                         decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF142E29) : AppColors.primarySurface,
+                          color: isDark
+                              ? const Color(0xFF142E29)
+                              : AppColors.primarySurface,
                           shape: BoxShape.circle,
                         ),
                         alignment: Alignment.center,
@@ -458,8 +510,12 @@ class _AdminShellState extends State<AdminShell> {
                                   child: Text(
                                     item.title,
                                     style: AppTypography.bodySm.copyWith(
-                                      fontWeight: item.isRead ? FontWeight.normal : FontWeight.bold,
-                                      color: isDark ? Colors.white : AppColors.textPrimary,
+                                      fontWeight: item.isRead
+                                          ? FontWeight.normal
+                                          : FontWeight.bold,
+                                      color: isDark
+                                          ? Colors.white
+                                          : AppColors.textPrimary,
                                     ),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
@@ -480,7 +536,9 @@ class _AdminShellState extends State<AdminShell> {
                             Text(
                               item.body,
                               style: AppTypography.caption.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.textSecondary,
                               ),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
@@ -490,9 +548,13 @@ class _AdminShellState extends State<AdminShell> {
                               item.timeAgo,
                               style: AppTypography.caption.copyWith(
                                 fontSize: 9,
-                                color: isDark 
-                                    ? AppColors.darkTextSecondary.withValues(alpha: 0.6) 
-                                    : AppColors.textSecondary.withValues(alpha: 0.6),
+                                color: isDark
+                                    ? AppColors.darkTextSecondary.withValues(
+                                        alpha: 0.6,
+                                      )
+                                    : AppColors.textSecondary.withValues(
+                                        alpha: 0.6,
+                                      ),
                               ),
                             ),
                           ],
@@ -503,7 +565,7 @@ class _AdminShellState extends State<AdminShell> {
                 ),
               );
             }),
-            
+
           const PopupMenuDivider(),
           // View all footer
           PopupMenuItem<int>(
@@ -528,9 +590,12 @@ class _AdminShellState extends State<AdminShell> {
             IconButton(
               icon: Icon(
                 Icons.notifications_none_outlined,
-                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.textSecondary,
               ),
-              onPressed: null, // Disabled so clicking on Stack/child triggers PopupMenuButton
+              onPressed:
+                  null, // Disabled so clicking on Stack/child triggers PopupMenuButton
             ),
             if (unreadCount > 0)
               Positioned(
@@ -598,7 +663,9 @@ class _AdminShellState extends State<AdminShell> {
               Text(
                 item.body,
                 style: AppTypography.bodyMd.copyWith(
-                  color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                  color: isDark
+                      ? AppColors.darkTextPrimary
+                      : AppColors.textPrimary,
                 ),
               ),
               AppSpacing.gapLg,
@@ -607,13 +674,17 @@ class _AdminShellState extends State<AdminShell> {
                   Icon(
                     Icons.access_time,
                     size: 14.0,
-                    color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                    color: isDark
+                        ? AppColors.darkTextSecondary
+                        : AppColors.textSecondary,
                   ),
                   AppSpacing.gapXs,
                   Text(
                     DateFormat('yyyy-MM-dd  HH:mm').format(item.createdAt),
                     style: AppTypography.caption.copyWith(
-                      color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -631,7 +702,12 @@ class _AdminShellState extends State<AdminShell> {
     );
   }
 
-  Widget _buildDrawerContent(BuildContext context, bool isDark, bool isDesktop, List<NavigationRailDestination> navigationItems) {
+  Widget _buildDrawerContent(
+    BuildContext context,
+    bool isDark,
+    bool isDesktop,
+    List<NavigationRailDestination> navigationItems,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -712,7 +788,9 @@ class _AdminShellState extends State<AdminShell> {
     final unreadCount = notifProvider.unreadCount;
 
     final topBarBgColor = isDark ? const Color(0xFF071412) : Colors.white;
-    final topBarBorderColor = isDark ? const Color(0xFF142E29) : AppColors.outline;
+    final topBarBorderColor = isDark
+        ? const Color(0xFF142E29)
+        : AppColors.outline;
 
     final navigationItems = [
       const NavigationRailDestination(
@@ -757,7 +835,9 @@ class _AdminShellState extends State<AdminShell> {
             ? IconButton(
                 icon: Icon(
                   Icons.menu,
-                  color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                  color: isDark
+                      ? AppColors.darkTextPrimary
+                      : AppColors.textPrimary,
                 ),
                 onPressed: () {
                   Scaffold.of(context).openDrawer();
@@ -785,7 +865,7 @@ class _AdminShellState extends State<AdminShell> {
                   ],
                 ),
               );
-      }
+      },
     );
 
     return PopScope(
@@ -801,10 +881,7 @@ class _AdminShellState extends State<AdminShell> {
             decoration: BoxDecoration(
               color: topBarBgColor,
               border: Border(
-                bottom: BorderSide(
-                  color: topBarBorderColor,
-                  width: 1.5,
-                ),
+                bottom: BorderSide(color: topBarBorderColor, width: 1.5),
               ),
             ),
             child: SafeArea(
@@ -831,7 +908,9 @@ class _AdminShellState extends State<AdminShell> {
                               'BloodLink',
                               style: AppTypography.headingSm.copyWith(
                                 fontWeight: FontWeight.bold,
-                                color: isDark ? Colors.white : AppColors.textPrimary,
+                                color: isDark
+                                    ? Colors.white
+                                    : AppColors.textPrimary,
                               ),
                             ),
                           ],
@@ -844,14 +923,19 @@ class _AdminShellState extends State<AdminShell> {
                         icon: Icon(
                           Icons.done_all,
                           color: unreadCount > 0
-                              ? (isDark ? const Color(0xFF2EC4B6) : AppColors.primary)
+                              ? (isDark
+                                    ? const Color(0xFF2EC4B6)
+                                    : AppColors.primary)
                               : Colors.grey.withValues(alpha: 0.5),
                         ),
                         onPressed: unreadCount > 0 && admin.uid.isNotEmpty
                             ? () async {
                                 await notifProvider.markAllAsRead(admin.uid);
                                 if (context.mounted) {
-                                  AppDialogs.showSuccessSnack(context, 'All notifications marked as read.');
+                                  AppDialogs.showSuccessSnack(
+                                    context,
+                                    'All notifications marked as read.',
+                                  );
                                 }
                               }
                             : null,
@@ -860,23 +944,35 @@ class _AdminShellState extends State<AdminShell> {
                         tooltip: 'Clear all',
                         icon: Icon(
                           Icons.delete_sweep_outlined,
-                          color: notifProvider.notifications.isNotEmpty ? AppColors.danger : Colors.grey.withValues(alpha: 0.5),
+                          color: notifProvider.notifications.isNotEmpty
+                              ? AppColors.danger
+                              : Colors.grey.withValues(alpha: 0.5),
                         ),
-                        onPressed: notifProvider.notifications.isNotEmpty && admin.uid.isNotEmpty
+                        onPressed:
+                            notifProvider.notifications.isNotEmpty &&
+                                admin.uid.isNotEmpty
                             ? () async {
                                 final confirm = await showDialog<bool>(
                                   context: context,
                                   builder: (context) => AlertDialog(
-                                    title: const Text('Clear All Notifications'),
-                                    content: const Text('Are you sure you want to permanently clear all notifications from your inbox?'),
+                                    title: const Text(
+                                      'Clear All Notifications',
+                                    ),
+                                    content: const Text(
+                                      'Are you sure you want to permanently clear all notifications from your inbox?',
+                                    ),
                                     actions: [
                                       TextButton(
-                                        onPressed: () => Navigator.pop(context, false),
+                                        onPressed: () =>
+                                            Navigator.pop(context, false),
                                         child: const Text('Cancel'),
                                       ),
                                       TextButton(
-                                        style: TextButton.styleFrom(foregroundColor: AppColors.danger),
-                                        onPressed: () => Navigator.pop(context, true),
+                                        style: TextButton.styleFrom(
+                                          foregroundColor: AppColors.danger,
+                                        ),
+                                        onPressed: () =>
+                                            Navigator.pop(context, true),
                                         child: const Text('Clear All'),
                                       ),
                                     ],
@@ -885,7 +981,10 @@ class _AdminShellState extends State<AdminShell> {
                                 if (confirm == true) {
                                   await notifProvider.clearAll(admin.uid);
                                   if (context.mounted) {
-                                    AppDialogs.showSuccessSnack(context, 'All notifications cleared.');
+                                    AppDialogs.showSuccessSnack(
+                                      context,
+                                      'All notifications cleared.',
+                                    );
                                   }
                                 }
                               }
@@ -895,16 +994,27 @@ class _AdminShellState extends State<AdminShell> {
                     // Theme Toggle
                     IconButton(
                       icon: Icon(
-                        isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-                        color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                        isDark
+                            ? Icons.light_mode_outlined
+                            : Icons.dark_mode_outlined,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.textSecondary,
                       ),
                       onPressed: () async {
-                        final nextMode = isDark ? ThemeMode.light : ThemeMode.dark;
+                        final nextMode = isDark
+                            ? ThemeMode.light
+                            : ThemeMode.dark;
                         await themeProvider.setThemeMode(nextMode);
                       },
                     ),
                     // Notifications dropdown overlay
-                    _buildNotificationMenu(context, isDark, unreadCount, notifProvider.notifications),
+                    _buildNotificationMenu(
+                      context,
+                      isDark,
+                      unreadCount,
+                      notifProvider.notifications,
+                    ),
                     AppSpacing.gapSm,
                     // Profile Dropdown Button
                     _buildProfileMenu(context, isDark, admin, unreadCount),
@@ -915,7 +1025,14 @@ class _AdminShellState extends State<AdminShell> {
           ),
         ),
         drawer: isMobileView
-            ? Drawer(child: _buildDrawerContent(context, isDark, false, navigationItems))
+            ? Drawer(
+                child: _buildDrawerContent(
+                  context,
+                  isDark,
+                  false,
+                  navigationItems,
+                ),
+              )
             : null,
         body: Row(
           children: [
@@ -923,7 +1040,9 @@ class _AdminShellState extends State<AdminShell> {
               SizedBox(
                 width: isLargeDesktop ? 260.0 : 72.0,
                 child: NavigationRail(
-                  selectedIndex: _selectedIndex >= navigationItems.length ? null : _selectedIndex,
+                  selectedIndex: _selectedIndex >= navigationItems.length
+                      ? null
+                      : _selectedIndex,
                   onDestinationSelected: (index) {
                     setState(() => _selectedIndex = index);
                   },
@@ -986,15 +1105,21 @@ class _AdminShellState extends State<AdminShell> {
                                   color: Colors.transparent,
                                   child: InkWell(
                                     onTap: () => _logout(context),
-                                    borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                                    borderRadius: BorderRadius.circular(
+                                      AppSpacing.radiusMd,
+                                    ),
                                     child: Container(
                                       width: 44.0,
                                       height: 44.0,
                                       decoration: BoxDecoration(
-                                        color: AppColors.danger.withValues(alpha: isDark ? 0.14 : 0.08),
+                                        color: AppColors.danger.withValues(
+                                          alpha: isDark ? 0.14 : 0.08,
+                                        ),
                                         shape: BoxShape.circle,
                                         border: Border.all(
-                                          color: AppColors.danger.withValues(alpha: 0.3),
+                                          color: AppColors.danger.withValues(
+                                            alpha: 0.3,
+                                          ),
                                         ),
                                       ),
                                       child: const Icon(

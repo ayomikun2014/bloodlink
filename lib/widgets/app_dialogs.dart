@@ -33,9 +33,7 @@ abstract final class AppDialogs {
         final isDark = theme.brightness == Brightness.dark;
 
         return AlertDialog(
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.zero,
-          ),
+          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
           title: Text(
             title,
             style: AppTypography.headingSm.copyWith(
@@ -157,7 +155,7 @@ abstract final class AppDialogs {
   /// user-friendly explanations.
   static String _getFriendlyErrorMessage(String rawMessage) {
     final lower = rawMessage.toLowerCase();
-    
+
     if (lower.contains('user-not-found') ||
         lower.contains('wrong-password') ||
         lower.contains('invalid-credential') ||
@@ -185,7 +183,7 @@ abstract final class AppDialogs {
     if (lower.contains('user-disabled')) {
       return 'This account has been disabled. Please contact system support.';
     }
-    
+
     // Default safe fallback - stripped of brackets or complex codes
     return rawMessage
         .replaceAll(RegExp(r'\[.*?\]'), '') // strip bracketed error codes
@@ -451,10 +449,7 @@ class _PremiumOverlayNotificationWidgetState
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0.0, -1.2),
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutBack,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
 
     _controller.forward();
 

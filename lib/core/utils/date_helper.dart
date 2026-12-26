@@ -74,12 +74,10 @@ abstract final class DateHelper {
   // ── Day Arithmetic ────────────────────────────────────────────────────────
 
   /// Days until [d] from now. Negative if [d] is in the past.
-  static int daysUntil(DateTime d) =>
-      d.difference(DateTime.now()).inDays;
+  static int daysUntil(DateTime d) => d.difference(DateTime.now()).inDays;
 
   /// Days since [d] (positive when [d] is in the past).
-  static int daysSince(DateTime d) =>
-      DateTime.now().difference(d).inDays;
+  static int daysSince(DateTime d) => DateTime.now().difference(d).inDays;
 
   // ── Blood Expiry ──────────────────────────────────────────────────────────
 
@@ -91,8 +89,7 @@ abstract final class DateHelper {
       collectionDate.add(Duration(days: AppConstants.bloodShelfLifeDays));
 
   /// Returns true if [expiry] is in the past.
-  static bool isExpired(DateTime expiry) =>
-      DateTime.now().isAfter(expiry);
+  static bool isExpired(DateTime expiry) => DateTime.now().isAfter(expiry);
 
   /// Returns true if [expiry] is within [AppConstants.expiryWarningDays] days
   /// from now (but not yet expired). Used to surface "expiring soon" warnings.
@@ -110,9 +107,7 @@ abstract final class DateHelper {
   /// which means they are immediately eligible (subject to other checks).
   static DateTime? nextEligibleDate(DateTime? lastDonation) {
     if (lastDonation == null) return null;
-    return lastDonation.add(
-      Duration(days: AppConstants.donationCooldownDays),
-    );
+    return lastDonation.add(Duration(days: AppConstants.donationCooldownDays));
   }
 
   /// Returns true if the donor is currently within their 90-day cooldown.

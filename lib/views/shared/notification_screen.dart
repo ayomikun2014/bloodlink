@@ -35,7 +35,8 @@ class NotificationScreen extends StatefulWidget {
 
 class _NotificationScreenState extends State<NotificationScreen> {
   String _searchQuery = '';
-  String _selectedFilter = 'all'; // 'all', 'unread', 'request', 'eligibility', 'system', 'reminder'
+  String _selectedFilter =
+      'all'; // 'all', 'unread', 'request', 'eligibility', 'system', 'reminder'
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -56,10 +57,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
     // Filter logic
     final filteredByTab = notifications.where((n) {
       if (_selectedFilter == 'unread') return !n.isRead;
-      if (_selectedFilter == 'request') return n.type == NotificationType.request;
-      if (_selectedFilter == 'eligibility') return n.type == NotificationType.eligibility;
+      if (_selectedFilter == 'request')
+        return n.type == NotificationType.request;
+      if (_selectedFilter == 'eligibility')
+        return n.type == NotificationType.eligibility;
       if (_selectedFilter == 'system') return n.type == NotificationType.system;
-      if (_selectedFilter == 'reminder') return n.type == NotificationType.reminder;
+      if (_selectedFilter == 'reminder')
+        return n.type == NotificationType.reminder;
       return true; // 'all'
     }).toList();
 
@@ -73,10 +77,18 @@ class _NotificationScreenState extends State<NotificationScreen> {
     // Counts for sidebar badges
     final totalCount = notifications.length;
     final unreadCount = notifications.where((n) => !n.isRead).length;
-    final requestCount = notifications.where((n) => !n.isRead && n.type == NotificationType.request).length;
-    final eligibilityCount = notifications.where((n) => !n.isRead && n.type == NotificationType.eligibility).length;
-    final systemCount = notifications.where((n) => !n.isRead && n.type == NotificationType.system).length;
-    final transitCount = notifications.where((n) => !n.isRead && n.type == NotificationType.reminder).length;
+    final requestCount = notifications
+        .where((n) => !n.isRead && n.type == NotificationType.request)
+        .length;
+    final eligibilityCount = notifications
+        .where((n) => !n.isRead && n.type == NotificationType.eligibility)
+        .length;
+    final systemCount = notifications
+        .where((n) => !n.isRead && n.type == NotificationType.system)
+        .length;
+    final transitCount = notifications
+        .where((n) => !n.isRead && n.type == NotificationType.reminder)
+        .length;
 
     Widget mainContent = LayoutBuilder(
       builder: (context, constraints) {
@@ -139,7 +151,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 ? () async {
                     await notifProvider.markAllAsRead(uid);
                     if (context.mounted) {
-                      AppDialogs.showSuccessSnack(context, 'All notifications marked as read.');
+                      AppDialogs.showSuccessSnack(
+                        context,
+                        'All notifications marked as read.',
+                      );
                     }
                   }
                 : null,
@@ -148,7 +163,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
             tooltip: 'Clear all',
             icon: Icon(
               Icons.delete_sweep_outlined,
-              color: totalCount > 0 ? AppColors.danger : Colors.grey.withValues(alpha: 0.5),
+              color: totalCount > 0
+                  ? AppColors.danger
+                  : Colors.grey.withValues(alpha: 0.5),
             ),
             onPressed: totalCount > 0 && uid.isNotEmpty
                 ? () async {
@@ -156,14 +173,18 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       context: context,
                       builder: (context) => AlertDialog(
                         title: const Text('Clear All Notifications'),
-                        content: const Text('Are you sure you want to permanently clear all notifications from your inbox?'),
+                        content: const Text(
+                          'Are you sure you want to permanently clear all notifications from your inbox?',
+                        ),
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(context, false),
                             child: const Text('Cancel'),
                           ),
                           TextButton(
-                            style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.danger,
+                            ),
                             onPressed: () => Navigator.pop(context, true),
                             child: const Text('Clear All'),
                           ),
@@ -173,7 +194,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     if (confirm == true) {
                       await notifProvider.clearAll(uid);
                       if (context.mounted) {
-                        AppDialogs.showSuccessSnack(context, 'All notifications cleared.');
+                        AppDialogs.showSuccessSnack(
+                          context,
+                          'All notifications cleared.',
+                        );
                       }
                     }
                   }
@@ -224,7 +248,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
               Text(
                 'Manage compatibility requests, eligibilities, and donor transit events.',
                 style: AppTypography.caption.copyWith(
-                  color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                  color: isDark
+                      ? AppColors.darkTextSecondary
+                      : AppColors.textSecondary,
                 ),
               ),
             ],
@@ -239,9 +265,20 @@ class _NotificationScreenState extends State<NotificationScreen> {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             children: [
               _buildFilterChip('all', 'All', totalCount, isDark),
-              _buildFilterChip('unread', 'Unread', unreadCount, isDark, badgeColor: AppColors.danger),
+              _buildFilterChip(
+                'unread',
+                'Unread',
+                unreadCount,
+                isDark,
+                badgeColor: AppColors.danger,
+              ),
               _buildFilterChip('request', 'Requests 🩸', requestCount, isDark),
-              _buildFilterChip('eligibility', 'Eligibility ✅', eligibilityCount, isDark),
+              _buildFilterChip(
+                'eligibility',
+                'Eligibility ✅',
+                eligibilityCount,
+                isDark,
+              ),
               _buildFilterChip('system', 'System ⚙️', systemCount, isDark),
               _buildFilterChip('reminder', 'Transit ⏰', transitCount, isDark),
             ],
@@ -263,23 +300,23 @@ class _NotificationScreenState extends State<NotificationScreen> {
           child: notifProvider.isLoading
               ? const Center(child: CircularProgressIndicator())
               : finalFiltered.isEmpty
-                  ? const EmptyState(
-                      icon: Icons.notifications_off_outlined,
-                      title: 'No notifications found',
-                      message: 'Try adjusting your filters or search keywords.',
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      itemCount: finalFiltered.length,
-                      separatorBuilder: (context, index) => AppSpacing.gapMd,
-                      itemBuilder: (context, index) {
-                        return _buildNotificationCard(
-                          context,
-                          finalFiltered[index],
-                          isDark,
-                        );
-                      },
-                    ),
+              ? const EmptyState(
+                  icon: Icons.notifications_off_outlined,
+                  title: 'No notifications found',
+                  message: 'Try adjusting your filters or search keywords.',
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  itemCount: finalFiltered.length,
+                  separatorBuilder: (context, index) => AppSpacing.gapMd,
+                  itemBuilder: (context, index) {
+                    return _buildNotificationCard(
+                      context,
+                      finalFiltered[index],
+                      isDark,
+                    );
+                  },
+                ),
         ),
       ],
     );
@@ -323,7 +360,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
               Text(
                 'Manage real-time compatibility notifications, eligibility updates, and donor transit events.',
                 style: AppTypography.bodyMd.copyWith(
-                  color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                  color: isDark
+                      ? AppColors.darkTextSecondary
+                      : AppColors.textSecondary,
                 ),
               ),
             ],
@@ -342,96 +381,146 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-                      // Sidebar Main Panel
-                      Container(
-                        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                        decoration: BoxDecoration(
-                          color: panelBgColor,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: borderColor),
+                        // Sidebar Main Panel
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppSpacing.md,
+                          ),
+                          decoration: BoxDecoration(
+                            color: panelBgColor,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: borderColor),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.md,
+                                  vertical: 8,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.tune_outlined,
+                                      size: 14,
+                                      color: isDark
+                                          ? const Color(0xFF2EC4B6)
+                                          : AppColors.primary,
+                                    ),
+                                    AppSpacing.gapSm,
+                                    Text(
+                                      'FILTER INBOX',
+                                      style: AppTypography.label.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: isDark
+                                            ? const Color(0xFF2EC4B6)
+                                            : AppColors.primary,
+                                        letterSpacing: 1.2,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              AppSpacing.gapSm,
+                              _buildSidebarTile(
+                                'all',
+                                'All Notifications',
+                                totalCount,
+                                isDark,
+                              ),
+                              _buildSidebarTile(
+                                'unread',
+                                'Unread Only',
+                                unreadCount,
+                                isDark,
+                                activeColor: AppColors.danger,
+                              ),
+                              _buildSidebarTile(
+                                'request',
+                                'Request Alerts 🩸',
+                                requestCount,
+                                isDark,
+                              ),
+                              _buildSidebarTile(
+                                'eligibility',
+                                'Eligibility Updates ✅',
+                                eligibilityCount,
+                                isDark,
+                              ),
+                              _buildSidebarTile(
+                                'system',
+                                'System Messages ⚙️',
+                                systemCount,
+                                isDark,
+                              ),
+                              _buildSidebarTile(
+                                'reminder',
+                                'Transit Reminders ⏰',
+                                transitCount,
+                                isDark,
+                              ),
+                            ],
+                          ),
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 8),
-                              child: Row(
+                        AppSpacing.gapLg,
+                        // "Continuous Tuning" Card
+                        Container(
+                          padding: const EdgeInsets.all(AppSpacing.md),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? const Color(0xFF041B17)
+                                : AppColors.primarySurface,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: isDark
+                                  ? const Color(0xFF142E29)
+                                  : AppColors.primary.withValues(alpha: 0.15),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
                                 children: [
                                   Icon(
-                                    Icons.tune_outlined,
-                                    size: 14,
-                                    color: isDark ? const Color(0xFF2EC4B6) : AppColors.primary,
+                                    Icons.bolt_outlined,
+                                    color: isDark
+                                        ? const Color(0xFF2EC4B6)
+                                        : AppColors.primary,
+                                    size: 18,
                                   ),
                                   AppSpacing.gapSm,
                                   Text(
-                                    'FILTER INBOX',
-                                    style: AppTypography.label.copyWith(
+                                    'Real-time Tracking',
+                                    style: AppTypography.bodyMd.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: isDark ? const Color(0xFF2EC4B6) : AppColors.primary,
-                                      letterSpacing: 1.2,
+                                      color: isDark
+                                          ? Colors.white
+                                          : AppColors.primary,
                                     ),
                                   ),
                                 ],
                               ),
-                            ),
-                            AppSpacing.gapSm,
-                            _buildSidebarTile('all', 'All Notifications', totalCount, isDark),
-                            _buildSidebarTile('unread', 'Unread Only', unreadCount, isDark, activeColor: AppColors.danger),
-                            _buildSidebarTile('request', 'Request Alerts 🩸', requestCount, isDark),
-                            _buildSidebarTile('eligibility', 'Eligibility Updates ✅', eligibilityCount, isDark),
-                            _buildSidebarTile('system', 'System Messages ⚙️', systemCount, isDark),
-                            _buildSidebarTile('reminder', 'Transit Reminders ⏰', transitCount, isDark),
-                          ],
-                        ),
-                      ),
-                      AppSpacing.gapLg,
-                      // "Continuous Tuning" Card
-                      Container(
-                        padding: const EdgeInsets.all(AppSpacing.md),
-                        decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF041B17) : AppColors.primarySurface,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: isDark ? const Color(0xFF142E29) : AppColors.primary.withValues(alpha: 0.15),
+                              AppSpacing.gapSm,
+                              Text(
+                                'Our system filters donor compatibility and monitors transit paths in real-time. Check back regularly to secure immediate lifelines.',
+                                style: AppTypography.caption.copyWith(
+                                  color: isDark
+                                      ? AppColors.darkTextSecondary
+                                      : AppColors.textSecondary,
+                                  height: 1.4,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Icon(
-                                  Icons.bolt_outlined,
-                                  color: isDark ? const Color(0xFF2EC4B6) : AppColors.primary,
-                                  size: 18,
-                                ),
-                                AppSpacing.gapSm,
-                                Text(
-                                  'Real-time Tracking',
-                                  style: AppTypography.bodyMd.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: isDark ? Colors.white : AppColors.primary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            AppSpacing.gapSm,
-                            Text(
-                              'Our system filters donor compatibility and monitors transit paths in real-time. Check back regularly to secure immediate lifelines.',
-                              style: AppTypography.caption.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
-                                height: 1.4,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
 
-              AppSpacing.gapLg,
+                AppSpacing.gapLg,
 
                 // Right Main List Pane
                 Expanded(
@@ -444,22 +533,24 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         child: notifProvider.isLoading
                             ? const Center(child: CircularProgressIndicator())
                             : finalFiltered.isEmpty
-                                ? EmptyState(
-                                    icon: Icons.notifications_off_outlined,
-                                    title: 'Inbox is clear',
-                                    message: 'No notifications found for "$_selectedFilter" category${_searchQuery.isNotEmpty ? ' matching "$_searchQuery"' : ''}.',
-                                  )
-                                : ListView.separated(
-                                    itemCount: finalFiltered.length,
-                                    separatorBuilder: (context, index) => AppSpacing.gapMd,
-                                    itemBuilder: (context, index) {
-                                      return _buildNotificationCard(
-                                        context,
-                                        finalFiltered[index],
-                                        isDark,
-                                      );
-                                    },
-                                  ),
+                            ? EmptyState(
+                                icon: Icons.notifications_off_outlined,
+                                title: 'Inbox is clear',
+                                message:
+                                    'No notifications found for "$_selectedFilter" category${_searchQuery.isNotEmpty ? ' matching "$_searchQuery"' : ''}.',
+                              )
+                            : ListView.separated(
+                                itemCount: finalFiltered.length,
+                                separatorBuilder: (context, index) =>
+                                    AppSpacing.gapMd,
+                                itemBuilder: (context, index) {
+                                  return _buildNotificationCard(
+                                    context,
+                                    finalFiltered[index],
+                                    isDark,
+                                  );
+                                },
+                              ),
                       ),
                     ],
                   ),
@@ -514,12 +605,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
             width: 1.5,
           ),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
       ),
     );
   }
-
-
 
   Widget _buildFilterChip(
     String filter,
@@ -529,8 +621,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
     Color? badgeColor,
   }) {
     final isSelected = _selectedFilter == filter;
-    final activeBgColor = isDark ? const Color(0xFF143029) : AppColors.primarySurface;
-    final activeTextColor = isDark ? const Color(0xFF2EC4B6) : AppColors.primary;
+    final activeBgColor = isDark
+        ? const Color(0xFF143029)
+        : AppColors.primarySurface;
+    final activeTextColor = isDark
+        ? const Color(0xFF2EC4B6)
+        : AppColors.primary;
 
     return Padding(
       padding: const EdgeInsets.only(right: 8.0),
@@ -543,7 +639,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
               label,
               style: TextStyle(
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: isSelected ? activeTextColor : (isDark ? AppColors.darkTextSecondary : AppColors.textSecondary),
+                color: isSelected
+                    ? activeTextColor
+                    : (isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.textSecondary),
               ),
             ),
             if (count > 0) ...[
@@ -551,7 +651,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: badgeColor ?? (isDark ? const Color(0xFF142E29) : AppColors.outline),
+                  color:
+                      badgeColor ??
+                      (isDark ? const Color(0xFF142E29) : AppColors.outline),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -559,7 +661,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
-                    color: badgeColor != null ? Colors.white : (isDark ? Colors.white : AppColors.textPrimary),
+                    color: badgeColor != null
+                        ? Colors.white
+                        : (isDark ? Colors.white : AppColors.textPrimary),
                   ),
                 ),
               ),
@@ -576,7 +680,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
           borderRadius: BorderRadius.circular(10),
           side: BorderSide(
             color: isSelected
-                ? (isDark ? const Color(0xFF142E29) : AppColors.primary.withValues(alpha: 0.3))
+                ? (isDark
+                      ? const Color(0xFF142E29)
+                      : AppColors.primary.withValues(alpha: 0.3))
                 : (isDark ? const Color(0xFF142E29) : AppColors.outline),
           ),
         ),
@@ -592,9 +698,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
     Color? activeColor,
   }) {
     final isSelected = _selectedFilter == filter;
-    final activeTextColor = activeColor ?? (isDark ? const Color(0xFF2EC4B6) : AppColors.primary);
+    final activeTextColor =
+        activeColor ?? (isDark ? const Color(0xFF2EC4B6) : AppColors.primary);
     final tileColor = isSelected
-        ? (isDark ? const Color(0xFF142321) : AppColors.primary.withValues(alpha: 0.05))
+        ? (isDark
+              ? const Color(0xFF142321)
+              : AppColors.primary.withValues(alpha: 0.05))
         : Colors.transparent;
 
     return Padding(
@@ -613,20 +722,32 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   child: Text(
                     label,
                     style: AppTypography.bodyMd.copyWith(
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      fontWeight: isSelected
+                          ? FontWeight.bold
+                          : FontWeight.normal,
                       color: isSelected
                           ? activeTextColor
-                          : (isDark ? AppColors.darkTextPrimary : AppColors.textPrimary),
+                          : (isDark
+                                ? AppColors.darkTextPrimary
+                                : AppColors.textPrimary),
                     ),
                   ),
                 ),
                 if (count > 0)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? (activeColor ?? (isDark ? const Color(0xFF143029) : AppColors.primarySurface))
-                          : (isDark ? const Color(0xFF142E29) : AppColors.outline.withValues(alpha: 0.5)),
+                          ? (activeColor ??
+                                (isDark
+                                    ? const Color(0xFF143029)
+                                    : AppColors.primarySurface))
+                          : (isDark
+                                ? const Color(0xFF142E29)
+                                : AppColors.outline.withValues(alpha: 0.5)),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -635,7 +756,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         color: isSelected
-                            ? (activeColor != null ? Colors.white : activeTextColor)
+                            ? (activeColor != null
+                                  ? Colors.white
+                                  : activeTextColor)
                             : (isDark ? Colors.white : AppColors.textPrimary),
                       ),
                     ),
@@ -667,7 +790,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
           border: Border.all(
             color: item.isRead
                 ? borderColor
-                : (isDark ? const Color(0xFF1D4A44) : AppColors.primary.withValues(alpha: 0.3)),
+                : (isDark
+                      ? const Color(0xFF1D4A44)
+                      : AppColors.primary.withValues(alpha: 0.3)),
             width: item.isRead ? 1.0 : 1.5,
           ),
         ),
@@ -691,11 +816,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   color: config.color.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  config.icon,
-                  color: config.color,
-                  size: 20.0,
-                ),
+                child: Icon(config.icon, color: config.color, size: 20.0),
               ),
               AppSpacing.gapMd,
               // Details
@@ -712,8 +833,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             child: Text(
                               item.title,
                               style: AppTypography.bodyMd.copyWith(
-                                fontWeight: item.isRead ? FontWeight.normal : FontWeight.bold,
-                                color: isDark ? Colors.white : AppColors.textPrimary,
+                                fontWeight: item.isRead
+                                    ? FontWeight.normal
+                                    : FontWeight.bold,
+                                color: isDark
+                                    ? Colors.white
+                                    : AppColors.textPrimary,
                               ),
                             ),
                           ),
@@ -721,8 +846,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             item.timeAgo,
                             style: AppTypography.caption.copyWith(
                               color: isDark
-                                  ? AppColors.darkTextSecondary.withValues(alpha: 0.7)
-                                  : AppColors.textSecondary.withValues(alpha: 0.7),
+                                  ? AppColors.darkTextSecondary.withValues(
+                                      alpha: 0.7,
+                                    )
+                                  : AppColors.textSecondary.withValues(
+                                      alpha: 0.7,
+                                    ),
                             ),
                           ),
                           const SizedBox(width: 16),
@@ -734,7 +863,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         child: Text(
                           item.body,
                           style: AppTypography.bodySm.copyWith(
-                            color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                            color: isDark
+                                ? AppColors.darkTextSecondary
+                                : AppColors.textSecondary,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -745,9 +876,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         children: [
                           // Category capsule badge
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
-                              color: config.color.withValues(alpha: isDark ? 0.15 : 0.08),
+                              color: config.color.withValues(
+                                alpha: isDark ? 0.15 : 0.08,
+                              ),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -763,17 +899,24 @@ class _NotificationScreenState extends State<NotificationScreen> {
                           if (!item.isRead) ...[
                             TextButton(
                               style: TextButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 6,
+                                ),
                                 minimumSize: Size.zero,
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               ),
                               onPressed: () {
-                                context.read<NotificationProvider>().markAsRead(item.id);
+                                context.read<NotificationProvider>().markAsRead(
+                                  item.id,
+                                );
                               },
                               child: Text(
                                 'Mark as Read',
                                 style: AppTypography.caption.copyWith(
-                                  color: isDark ? const Color(0xFF2EC4B6) : AppColors.primary,
+                                  color: isDark
+                                      ? const Color(0xFF2EC4B6)
+                                      : AppColors.primary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -837,7 +980,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
               Text(
                 item.body,
                 style: AppTypography.bodyMd.copyWith(
-                  color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                  color: isDark
+                      ? AppColors.darkTextPrimary
+                      : AppColors.textPrimary,
                 ),
               ),
               AppSpacing.gapLg,
@@ -846,13 +991,17 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   Icon(
                     Icons.access_time,
                     size: 14.0,
-                    color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                    color: isDark
+                        ? AppColors.darkTextSecondary
+                        : AppColors.textSecondary,
                   ),
                   AppSpacing.gapXs,
                   Text(
                     DateFormat('yyyy-MM-dd  HH:mm').format(item.createdAt),
                     style: AppTypography.caption.copyWith(
-                      color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -877,12 +1026,17 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 label: const Text('View Request'),
                 onPressed: () async {
                   Navigator.of(context).pop(); // Close dialog
-                  
+
                   // Show loading
-                  AppDialogs.showLoadingDialog(context, message: 'Opening request details...');
-                  
+                  AppDialogs.showLoadingDialog(
+                    context,
+                    message: 'Opening request details...',
+                  );
+
                   try {
-                    final reqModel = await RequestService().getRequest(item.requestId!);
+                    final reqModel = await RequestService().getRequest(
+                      item.requestId!,
+                    );
                     if (!context.mounted) return;
                     AppDialogs.hideLoadingDialog(context);
 
@@ -890,12 +1044,18 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       context.read<RequestProvider>().selectRequest(reqModel);
                       Navigator.pushNamed(context, AppRoutes.requestDetail);
                     } else {
-                      AppDialogs.showErrorSnack(context, 'This blood request is no longer available.');
+                      AppDialogs.showErrorSnack(
+                        context,
+                        'This blood request is no longer available.',
+                      );
                     }
                   } catch (e) {
                     if (context.mounted) {
                       AppDialogs.hideLoadingDialog(context);
-                      AppDialogs.showErrorSnack(context, 'Could not retrieve request details.');
+                      AppDialogs.showErrorSnack(
+                        context,
+                        'Could not retrieve request details.',
+                      );
                     }
                   }
                 },

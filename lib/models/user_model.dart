@@ -103,14 +103,16 @@ class UserModel {
   factory UserModel.fromMap(Map<String, dynamic> map, String id) {
     return UserModel(
       uid: id,
-      fullName: map['fullName'] as String? ??
+      fullName:
+          map['fullName'] as String? ??
           map['full_name'] as String? ??
           map['name'] as String? ??
           map['displayName'] as String? ??
           map['display_name'] as String? ??
           '',
       email: map['email'] as String? ?? '',
-      phone: map['phone'] as String? ??
+      phone:
+          map['phone'] as String? ??
           map['phone_number'] as String? ??
           map['phoneNumber'] as String? ??
           '',
@@ -120,9 +122,8 @@ class UserModel {
             map['providerType'] as String? ??
             map['provider_type'] as String?,
       ),
-      bloodGroup: map['bloodGroup'] as String? ??
-          map['blood_group'] as String? ??
-          '',
+      bloodGroup:
+          map['bloodGroup'] as String? ?? map['blood_group'] as String? ?? '',
       gender: Gender.fromString(
         map['gender'] as String? ?? map['sex'] as String?,
       ),
@@ -130,11 +131,13 @@ class UserModel {
         map['dateOfBirth'] ?? map['date_of_birth'] ?? map['dob'],
         DateTime(1990),
       ),
-      photoUrl: map['photoUrl'] as String? ??
+      photoUrl:
+          map['photoUrl'] as String? ??
           map['photo_url'] as String? ??
           map['avatar_url'] as String?,
       fcmToken: map['fcmToken'] as String? ?? map['fcm_token'] as String?,
-      hospital: map['hospital'] as String? ??
+      hospital:
+          map['hospital'] as String? ??
           map['hospitalName'] as String? ??
           map['hospital_name'] as String?,
       hospitalLocation: GeoPoint.fromJson(
@@ -145,24 +148,29 @@ class UserModel {
         map['createdAt'] ?? map['created_at'],
         DateTime.now(),
       ),
-      verificationStatus: map['verificationStatus'] as String? ??
+      verificationStatus:
+          map['verificationStatus'] as String? ??
           map['verification_status'] as String? ??
           'pending',
-      bloodTestUrl: map['bloodTestUrl'] as String? ??
-          map['blood_test_url'] as String?,
+      bloodTestUrl:
+          map['bloodTestUrl'] as String? ?? map['blood_test_url'] as String?,
       scheduledTestDate: Db.date(
         map['scheduledTestDate'] ?? map['scheduled_test_date'],
       ),
-      scheduledTestHospital: map['scheduledTestHospital'] as String? ??
+      scheduledTestHospital:
+          map['scheduledTestHospital'] as String? ??
           map['scheduled_test_hospital'] as String?,
-      scheduledTestAddress: map['scheduledTestAddress'] as String? ??
+      scheduledTestAddress:
+          map['scheduledTestAddress'] as String? ??
           map['scheduled_test_address'] as String?,
       scheduledTestIsPaid: Db.boolOrNull(
         map['scheduledTestIsPaid'] ?? map['scheduled_test_is_paid'],
       ),
-      scheduledTestCost: map['scheduledTestCost'] as String? ??
+      scheduledTestCost:
+          map['scheduledTestCost'] as String? ??
           map['scheduled_test_cost'] as String?,
-      scheduledTestNotes: map['scheduledTestNotes'] as String? ??
+      scheduledTestNotes:
+          map['scheduledTestNotes'] as String? ??
           map['scheduled_test_notes'] as String?,
     );
   }

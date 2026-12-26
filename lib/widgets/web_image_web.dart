@@ -16,17 +16,14 @@ Widget buildWebImage(String url, {double? height, double? width, BoxFit? fit}) {
   // Register the element factory. platformViewRegistry lives in dart:ui_web
   // on modern Flutter (it was removed from dart:ui). Re-registering the same
   // viewId is a no-op, so calling this on every build is safe.
-  ui_web.platformViewRegistry.registerViewFactory(
-    viewId,
-    (int viewId) {
-      final element = html.ImageElement()
-        ..src = url
-        ..style.width = '100%'
-        ..style.height = '100%'
-        ..style.objectFit = fit == BoxFit.contain ? 'contain' : 'cover';
-      return element;
-    },
-  );
+  ui_web.platformViewRegistry.registerViewFactory(viewId, (int viewId) {
+    final element = html.ImageElement()
+      ..src = url
+      ..style.width = '100%'
+      ..style.height = '100%'
+      ..style.objectFit = fit == BoxFit.contain ? 'contain' : 'cover';
+    return element;
+  });
 
   return SizedBox(
     height: height,

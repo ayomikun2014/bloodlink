@@ -36,7 +36,5 @@ class AppScaffold extends Scaffold {
     super.drawerEnableOpenDragGesture = true,
     super.endDrawerEnableOpenDragGesture = true,
     super.restorationId,
-  }) : super(
-          body: AppBackground(child: body),
-        );
+  }) : super(body: AppBackground(child: body));
 }

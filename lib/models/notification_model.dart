@@ -133,8 +133,9 @@ class NotificationModel {
     required String userId,
     required BloodRequestModel request,
   }) {
-    final urgencyLabel =
-        request.isEmergency ? 'Emergency' : request.urgency.displayName;
+    final urgencyLabel = request.isEmergency
+        ? 'Emergency'
+        : request.urgency.displayName;
 
     return NotificationModel(
       id: id,

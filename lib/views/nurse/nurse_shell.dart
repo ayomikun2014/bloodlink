@@ -47,7 +47,7 @@ class _NurseShellState extends State<NurseShell> {
       context.read<RequestProvider>().startOpenRequestsStream();
       context.read<InventoryProvider>().startStockStream();
       context.read<AnalyticsProvider>().loadDashboard();
-      
+
       final staff = context.read<AuthProvider>().currentUser;
       if (staff.uid.isNotEmpty) {
         context.read<NotificationProvider>().startListening(staff.uid);
@@ -88,11 +88,12 @@ class _NurseShellState extends State<NurseShell> {
 
     // Total pending donor responses across all open requests
     final totalResponders = requests
-        .where((r) => r.status == RequestStatus.pending || r.status == RequestStatus.matched)
-        .fold<int>(
-          0,
-          (sum, r) => sum + r.pendingResponderCount,
-        );
+        .where(
+          (r) =>
+              r.status == RequestStatus.pending ||
+              r.status == RequestStatus.matched,
+        )
+        .fold<int>(0, (sum, r) => sum + r.pendingResponderCount);
 
     return AppScaffold(
       body: IndexedStack(
@@ -128,7 +129,10 @@ class _NurseShellState extends State<NurseShell> {
                 style: const TextStyle(fontSize: 10, color: Colors.white),
               ),
               backgroundColor: AppColors.primary,
-              child: const Icon(Icons.format_list_bulleted, color: AppColors.primary),
+              child: const Icon(
+                Icons.format_list_bulleted,
+                color: AppColors.primary,
+              ),
             ),
             label: 'Requests',
           ),

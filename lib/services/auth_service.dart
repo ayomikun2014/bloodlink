@@ -54,10 +54,10 @@ class AuthService extends SupabaseService {
   /// AuthProvider uses this to react instantly when an admin deactivates or
   /// deletes the account while the user is using the app.
   Stream<UserModel?> streamUserDoc(String uid) => streamDoc(
-    db.from(DbTables.users).stream(primaryKey: [DbTables.uidKey]).eq(
-      DbTables.uidKey,
-      uid,
-    ),
+    db
+        .from(DbTables.users)
+        .stream(primaryKey: [DbTables.uidKey])
+        .eq(DbTables.uidKey, uid),
     UserModel.fromMap,
     idKey: DbTables.uidKey,
   );
@@ -121,7 +121,8 @@ class AuthService extends SupabaseService {
       // friendly message; the index is what actually guarantees uniqueness.
       if (await isPhoneRegistered(phone)) {
         throw const AppException(
-          message: 'This phone number is already registered to another account.',
+          message:
+              'This phone number is already registered to another account.',
           code: 'phone-already-in-use',
         );
       }
@@ -167,7 +168,9 @@ class AuthService extends SupabaseService {
       // and nothing further printed.
       String? fcmToken;
       try {
-        fcmToken = await FirebaseMessaging.instance.getToken().timeout(const Duration(seconds: 6));
+        fcmToken = await FirebaseMessaging.instance.getToken().timeout(
+          const Duration(seconds: 6),
+        );
       } catch (e) {
         debugPrint('Error retrieving FCM token in registerDonor: $e');
       }
@@ -222,7 +225,9 @@ class AuthService extends SupabaseService {
       throw AppException.fromAuth(e);
     } on PostgrestException catch (e) {
       throw AppException(
-        message: e.message.isNotEmpty ? e.message : 'A database error occurred.',
+        message: e.message.isNotEmpty
+            ? e.message
+            : 'A database error occurred.',
         code: e.code,
       );
     } catch (e, stack) {
@@ -489,7 +494,8 @@ class AuthService extends SupabaseService {
       // Step 1 — Check if phone is already registered
       if (await isPhoneRegistered(phone)) {
         throw const AppException(
-          message: 'This phone number is already registered to another account.',
+          message:
+              'This phone number is already registered to another account.',
           code: 'phone-already-in-use',
         );
       }
@@ -526,7 +532,9 @@ class AuthService extends SupabaseService {
       // Bounded — see the note in registerDonor().
       String? fcmToken;
       try {
-        fcmToken = await FirebaseMessaging.instance.getToken().timeout(const Duration(seconds: 6));
+        fcmToken = await FirebaseMessaging.instance.getToken().timeout(
+          const Duration(seconds: 6),
+        );
       } catch (e) {
         debugPrint('Error retrieving FCM token in registerStaff: $e');
       }
@@ -563,10 +571,7 @@ class AuthService extends SupabaseService {
         );
       } on PostgrestException catch (e) {
         if (e.code == 'P0002') {
-          throw AppException(
-            message: e.message,
-            code: 'invalid-access-code',
-          );
+          throw AppException(message: e.message, code: 'invalid-access-code');
         }
         rethrow;
       }
@@ -578,11 +583,9 @@ class AuthService extends SupabaseService {
       // vetting (see the header comment on this method) — so registration
       // itself is their "approved" moment, unlike donors.
       unawaited(
-        NotificationService(this).sendSms(
-          type: 'account_approved',
-          phone: phone,
-          fullName: fullName,
-        ),
+        NotificationService(
+          this,
+        ).sendSms(type: 'account_approved', phone: phone, fullName: fullName),
       );
 
       return userModel;
@@ -592,7 +595,9 @@ class AuthService extends SupabaseService {
       throw AppException.fromAuth(e);
     } on PostgrestException catch (e) {
       throw AppException(
-        message: e.message.isNotEmpty ? e.message : 'A database error occurred.',
+        message: e.message.isNotEmpty
+            ? e.message
+            : 'A database error occurred.',
         code: e.code,
       );
     } catch (e, stack) {
@@ -605,5 +610,4 @@ class AuthService extends SupabaseService {
       throw AppException.fromDatabase(e);
     }
   }
-
 }

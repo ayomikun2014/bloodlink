@@ -1,17 +1,41 @@
-# bloodlink
+# BloodLink
 
-Connecting blood to those who need it
+A role-based blood bank management app for donors, nurses, and hospital administrators.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Donors:** View urgent blood requests, track donation history, check eligibility, and manage profiles.
+- **Nurses & Staff:** Record donations, manage blood unit inventory, and create or fulfill blood requests.
+- **Admins:** Monitor inventory levels, manage staff and donor accounts, and review reports.
+- **Real-time Updates & Push Notifications:** Powered by Supabase Realtime and Firebase Cloud Messaging (via a Supabase Edge Function).
 
-A few resources to get you started if this is your first Flutter project:
+## Tech Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Frontend:** Flutter, Dart, Provider
+- **Backend & Auth:** Supabase (PostgreSQL, Row Level Security, Storage, Edge Functions)
+- **Push Notifications:** Firebase Cloud Messaging (FCM)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Setup
+
+1. Clone the repository and install dependencies:
+   ```bash
+   flutter pub get
+   ```
+
+2. Configure environment variables:
+   ```bash
+   cp .env.example .env
+   ```
+   Fill in your Supabase project URL, publishable key, and Firebase API keys in `.env`.
+
+3. For Android builds, copy the Firebase config template and add your own `google-services.json`:
+   ```bash
+   cp android/app/google-services.json.example android/app/google-services.json
+   ```
+
+4. Apply the database schema and Edge Functions in `supabase/` to your Supabase project (see `SUPABASE_SETUP.md`).
+
+5. Run the app:
+   ```bash
+   flutter run --dart-define-from-file=.env
+   ```

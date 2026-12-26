@@ -52,11 +52,7 @@ class StatCard extends StatelessWidget {
                   color: color.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  icon,
-                  color: color,
-                  size: AppSpacing.iconMd,
-                ),
+                child: Icon(icon, color: color, size: AppSpacing.iconMd),
               ),
               if (trend != null)
                 Row(
@@ -64,14 +60,18 @@ class StatCard extends StatelessWidget {
                   children: [
                     Icon(
                       trendPositive ? Icons.trending_up : Icons.trending_down,
-                      color: trendPositive ? AppColors.success : AppColors.danger,
+                      color: trendPositive
+                          ? AppColors.success
+                          : AppColors.danger,
                       size: 16.0,
                     ),
                     const SizedBox(width: 2.0),
                     Text(
                       trend!,
                       style: AppTypography.caption.copyWith(
-                        color: trendPositive ? AppColors.success : AppColors.danger,
+                        color: trendPositive
+                            ? AppColors.success
+                            : AppColors.danger,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -91,7 +91,9 @@ class StatCard extends StatelessWidget {
           Text(
             label,
             style: AppTypography.bodySm.copyWith(
-              color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+              color: isDark
+                  ? AppColors.darkTextSecondary
+                  : AppColors.textSecondary,
               fontWeight: FontWeight.w500,
             ),
           ),

@@ -57,10 +57,10 @@ class NurseHomeScreen extends StatelessWidget {
               final currentUser = context.watch<AuthProvider>().currentUser;
               final uid = currentUser.uid;
               if (uid.isEmpty) return const SizedBox.shrink();
-              
+
               final notifProvider = context.watch<NotificationProvider>();
               final unreadCount = notifProvider.unreadCount;
-              
+
               return Stack(
                 alignment: Alignment.center,
                 children: [
@@ -127,7 +127,9 @@ class NurseHomeScreen extends StatelessWidget {
                     Text(
                       'Welcome back,',
                       style: AppTypography.bodyLg.copyWith(
-                        color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.textSecondary,
                       ),
                     ),
                     Text(
@@ -168,7 +170,8 @@ class NurseHomeScreen extends StatelessWidget {
                         Expanded(
                           child: StatCard(
                             icon: Icons.dangerous_outlined,
-                            value: '${analyticsProvider.stats.totalExpiredUnits}',
+                            value:
+                                '${analyticsProvider.stats.totalExpiredUnits}',
                             label: 'Expired Units',
                             color: AppColors.danger,
                           ),
@@ -187,10 +190,7 @@ class NurseHomeScreen extends StatelessWidget {
                     AppSpacing.gapLg,
 
                     // Action shortcuts list
-                    Text(
-                      'Quick Actions',
-                      style: AppTypography.headingSm,
-                    ),
+                    Text('Quick Actions', style: AppTypography.headingSm),
                     AppSpacing.gapMd,
 
                     Row(
@@ -198,15 +198,23 @@ class NurseHomeScreen extends StatelessWidget {
                         Expanded(
                           child: AppCard(
                             onTap: () {
-                              Navigator.of(context).pushNamed(AppRoutes.createRequest);
+                              Navigator.of(
+                                context,
+                              ).pushNamed(AppRoutes.createRequest);
                             },
                             child: Column(
                               children: [
-                                const Icon(Icons.add_alert_outlined, color: AppColors.primary, size: 32.0),
+                                const Icon(
+                                  Icons.add_alert_outlined,
+                                  color: AppColors.primary,
+                                  size: 32.0,
+                                ),
                                 AppSpacing.gapSm,
                                 Text(
                                   'Raise Request',
-                                  style: AppTypography.bodyMd.copyWith(fontWeight: FontWeight.bold),
+                                  style: AppTypography.bodyMd.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                   textAlign: TextAlign.center,
                                 ),
                               ],
@@ -217,15 +225,23 @@ class NurseHomeScreen extends StatelessWidget {
                         Expanded(
                           child: AppCard(
                             onTap: () {
-                              Navigator.of(context).pushNamed(AppRoutes.recordDonation);
+                              Navigator.of(
+                                context,
+                              ).pushNamed(AppRoutes.recordDonation);
                             },
                             child: Column(
                               children: [
-                                const Icon(Icons.volunteer_activism_outlined, color: AppColors.success, size: 32.0),
+                                const Icon(
+                                  Icons.volunteer_activism_outlined,
+                                  color: AppColors.success,
+                                  size: 32.0,
+                                ),
                                 AppSpacing.gapSm,
                                 Text(
                                   'Record Donor',
-                                  style: AppTypography.bodyMd.copyWith(fontWeight: FontWeight.bold),
+                                  style: AppTypography.bodyMd.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                   textAlign: TextAlign.center,
                                 ),
                               ],
@@ -236,15 +252,23 @@ class NurseHomeScreen extends StatelessWidget {
                         Expanded(
                           child: AppCard(
                             onTap: () {
-                              Navigator.of(context).pushNamed(AppRoutes.addBloodUnit);
+                              Navigator.of(
+                                context,
+                              ).pushNamed(AppRoutes.addBloodUnit);
                             },
                             child: Column(
                               children: [
-                                const Icon(Icons.add_box_outlined, color: AppColors.info, size: 32.0),
+                                const Icon(
+                                  Icons.add_box_outlined,
+                                  color: AppColors.info,
+                                  size: 32.0,
+                                ),
                                 AppSpacing.gapSm,
                                 Text(
                                   'Add Unit',
-                                  style: AppTypography.bodyMd.copyWith(fontWeight: FontWeight.bold),
+                                  style: AppTypography.bodyMd.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                   textAlign: TextAlign.center,
                                 ),
                               ],
@@ -259,7 +283,11 @@ class NurseHomeScreen extends StatelessWidget {
                     Builder(
                       builder: (context) {
                         final openRequestsList = requestProvider.openRequests
-                            .where((r) => r.status == RequestStatus.pending || r.status == RequestStatus.matched)
+                            .where(
+                              (r) =>
+                                  r.status == RequestStatus.pending ||
+                                  r.status == RequestStatus.matched,
+                            )
                             .toList();
 
                         return Column(
@@ -276,7 +304,9 @@ class NurseHomeScreen extends StatelessWidget {
                                   Text(
                                     '${openRequestsList.length} pending',
                                     style: AppTypography.bodySm.copyWith(
-                                      color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                      color: isDark
+                                          ? AppColors.darkTextSecondary
+                                          : AppColors.textSecondary,
                                     ),
                                   ),
                               ],
@@ -287,85 +317,103 @@ class NurseHomeScreen extends StatelessWidget {
                               const EmptyState(
                                 icon: Icons.done_all_rounded,
                                 title: 'No Pending Requests',
-                                message: 'All patients have been matched and transfusion units fulfilled successfully.',
+                                message:
+                                    'All patients have been matched and transfusion units fulfilled successfully.',
                               )
                             else
                               ListView.separated(
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
                                 itemCount: openRequestsList.take(5).length,
-                                separatorBuilder: (context, index) => AppSpacing.gapMd,
+                                separatorBuilder: (context, index) =>
+                                    AppSpacing.gapMd,
                                 itemBuilder: (context, index) {
                                   final request = openRequestsList[index];
-                          return AppCard(
-                            onTap: () {
-                              requestProvider.selectRequest(request);
-                              Navigator.of(context).pushNamed(AppRoutes.requestManage);
-                            },
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      width: 44.0,
-                                      height: 44.0,
-                                      decoration: const BoxDecoration(
-                                        color: AppColors.primary,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Center(
-                                        child: Text(
-                                          request.bloodGroup,
-                                          style: AppTypography.label.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    AppSpacing.gapMd,
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            request.hospital,
-                                            style: AppTypography.bodyLg.copyWith(fontWeight: FontWeight.bold),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                          Text(
-                                            'Patient: ${request.patientName}',
-                                            style: AppTypography.bodySm.copyWith(
-                                              color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                  return AppCard(
+                                    onTap: () {
+                                      requestProvider.selectRequest(request);
+                                      Navigator.of(
+                                        context,
+                                      ).pushNamed(AppRoutes.requestManage);
+                                    },
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Container(
+                                              width: 44.0,
+                                              height: 44.0,
+                                              decoration: const BoxDecoration(
+                                                color: AppColors.primary,
+                                                shape: BoxShape.circle,
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  request.bloodGroup,
+                                                  style: AppTypography.label
+                                                      .copyWith(
+                                                        color: Colors.white,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                ),
+                                              ),
                                             ),
-                                          ),
-                                        ],
-                                      ),
+                                            AppSpacing.gapMd,
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    request.hospital,
+                                                    style: AppTypography.bodyLg
+                                                        .copyWith(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                  Text(
+                                                    'Patient: ${request.patientName}',
+                                                    style: AppTypography.bodySm
+                                                        .copyWith(
+                                                          color: isDark
+                                                              ? AppColors
+                                                                    .darkTextSecondary
+                                                              : AppColors
+                                                                    .textSecondary,
+                                                        ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            AppSpacing.gapSm,
+                                            StatusChip.urgency(request.urgency),
+                                          ],
+                                        ),
+                                        AppSpacing.gapMd,
+                                        RequestActivityStrip(request: request),
+                                      ],
                                     ),
-                                    AppSpacing.gapSm,
-                                    StatusChip.urgency(request.urgency),
-                                  ],
-                                ),
-                                AppSpacing.gapMd,
-                                RequestActivityStrip(request: request),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
+                                  );
+                                },
+                              ),
+                          ],
+                        );
+                      },
+                    ),
                   ],
-                );
-              },
+                ),
+              ),
             ),
-          ],
+          ),
         ),
       ),
-    ),
-  ),
-),
-),
-);
+    );
   }
 }

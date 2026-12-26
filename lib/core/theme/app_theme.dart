@@ -55,7 +55,7 @@ abstract final class AppTheme {
       brightness: Brightness.light,
       primaryColor: AppColors.primary,
       scaffoldBackgroundColor: AppColors.background,
-      
+
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         secondary: AppColors.donorAccent,
@@ -76,37 +76,40 @@ abstract final class AppTheme {
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.textPrimary),
         actionsIconTheme: const IconThemeData(color: AppColors.textPrimary),
-        titleTextStyle: AppTypography.headingMd.copyWith(color: AppColors.textPrimary),
+        titleTextStyle: AppTypography.headingMd.copyWith(
+          color: AppColors.textPrimary,
+        ),
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.onPrimary,
-          minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          ),
-          textStyle: AppTypography.label,
-          elevation: 0,
-        ).copyWith(
-          backgroundColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.disabled)) {
-              return AppColors.textDisabled.withValues(alpha: 0.3);
-            }
-            if (states.contains(WidgetState.pressed)) {
-              return AppColors.primaryDark;
-            }
-            return AppColors.primary;
-          }),
-          foregroundColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.disabled)) {
-              return AppColors.textDisabled;
-            }
-            return AppColors.onPrimary;
-          }),
-        ),
+        style:
+            ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: AppColors.onPrimary,
+              minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+              ),
+              textStyle: AppTypography.label,
+              elevation: 0,
+            ).copyWith(
+              backgroundColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.disabled)) {
+                  return AppColors.textDisabled.withValues(alpha: 0.3);
+                }
+                if (states.contains(WidgetState.pressed)) {
+                  return AppColors.primaryDark;
+                }
+                return AppColors.primary;
+              }),
+              foregroundColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.disabled)) {
+                  return AppColors.textDisabled;
+                }
+                return AppColors.onPrimary;
+              }),
+            ),
       ),
 
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -141,7 +144,9 @@ abstract final class AppTheme {
         filled: true,
         fillColor: AppColors.surfaceVariant,
         contentPadding: const EdgeInsets.all(AppSpacing.md),
-        hintStyle: AppTypography.bodyMd.copyWith(color: AppColors.textSecondary),
+        hintStyle: AppTypography.bodyMd.copyWith(
+          color: AppColors.textSecondary,
+        ),
         labelStyle: AppTypography.bodyMd.copyWith(color: AppColors.textPrimary),
         errorStyle: AppTypography.caption.copyWith(color: AppColors.danger),
         border: OutlineInputBorder(
@@ -204,7 +209,10 @@ abstract final class AppTheme {
         indicatorColor: AppColors.primarySurface,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppTypography.caption.copyWith(color: AppColors.primary, fontWeight: FontWeight.bold);
+            return AppTypography.caption.copyWith(
+              color: AppColors.primary,
+              fontWeight: FontWeight.bold,
+            );
           }
           return AppTypography.caption.copyWith(color: AppColors.textSecondary);
         }),
@@ -213,9 +221,7 @@ abstract final class AppTheme {
       dialogTheme: const DialogThemeData(
         backgroundColor: AppColors.surface,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.zero,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
       ),
 
       progressIndicatorTheme: const ProgressIndicatorThemeData(
@@ -231,7 +237,7 @@ abstract final class AppTheme {
       brightness: Brightness.dark,
       primaryColor: AppColors.darkPrimary,
       scaffoldBackgroundColor: AppColors.darkBackground,
-      
+
       colorScheme: const ColorScheme.dark(
         primary: AppColors.darkPrimary,
         secondary: AppColors.donorAccent,
@@ -252,28 +258,31 @@ abstract final class AppTheme {
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.darkTextPrimary),
         actionsIconTheme: const IconThemeData(color: AppColors.darkTextPrimary),
-        titleTextStyle: AppTypography.headingMd.copyWith(color: AppColors.darkTextPrimary),
+        titleTextStyle: AppTypography.headingMd.copyWith(
+          color: AppColors.darkTextPrimary,
+        ),
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.darkPrimary,
-          foregroundColor: AppColors.textPrimary,
-          minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-          ),
-          textStyle: AppTypography.label,
-          elevation: 0,
-        ).copyWith(
-          backgroundColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.disabled)) {
-              return AppColors.darkOutline;
-            }
-            return AppColors.darkPrimary;
-          }),
-        ),
+        style:
+            ElevatedButton.styleFrom(
+              backgroundColor: AppColors.darkPrimary,
+              foregroundColor: AppColors.textPrimary,
+              minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+              ),
+              textStyle: AppTypography.label,
+              elevation: 0,
+            ).copyWith(
+              backgroundColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.disabled)) {
+                  return AppColors.darkOutline;
+                }
+                return AppColors.darkPrimary;
+              }),
+            ),
       ),
 
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -308,20 +317,33 @@ abstract final class AppTheme {
         filled: true,
         fillColor: AppColors.darkSurfaceVariant,
         contentPadding: const EdgeInsets.all(AppSpacing.md),
-        hintStyle: AppTypography.bodyMd.copyWith(color: AppColors.darkTextSecondary),
-        labelStyle: AppTypography.bodyMd.copyWith(color: AppColors.darkTextPrimary),
+        hintStyle: AppTypography.bodyMd.copyWith(
+          color: AppColors.darkTextSecondary,
+        ),
+        labelStyle: AppTypography.bodyMd.copyWith(
+          color: AppColors.darkTextPrimary,
+        ),
         errorStyle: AppTypography.caption.copyWith(color: AppColors.danger),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          borderSide: const BorderSide(color: AppColors.darkOutline, width: 1.0),
+          borderSide: const BorderSide(
+            color: AppColors.darkOutline,
+            width: 1.0,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          borderSide: const BorderSide(color: AppColors.darkOutline, width: 1.0),
+          borderSide: const BorderSide(
+            color: AppColors.darkOutline,
+            width: 1.0,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          borderSide: const BorderSide(color: AppColors.darkPrimary, width: 1.5),
+          borderSide: const BorderSide(
+            color: AppColors.darkPrimary,
+            width: 1.5,
+          ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
@@ -349,7 +371,9 @@ abstract final class AppTheme {
         selectedColor: AppColors.darkSurfaceVariant,
         secondarySelectedColor: AppColors.darkPrimary,
         padding: const EdgeInsets.all(AppSpacing.xs),
-        labelStyle: AppTypography.bodySm.copyWith(color: AppColors.darkTextPrimary),
+        labelStyle: AppTypography.bodySm.copyWith(
+          color: AppColors.darkTextPrimary,
+        ),
         secondaryLabelStyle: AppTypography.bodySm.copyWith(color: Colors.white),
         brightness: Brightness.dark,
         shape: RoundedRectangleBorder(
@@ -371,18 +395,21 @@ abstract final class AppTheme {
         indicatorColor: AppColors.darkSurfaceVariant,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppTypography.caption.copyWith(color: AppColors.darkPrimary, fontWeight: FontWeight.bold);
+            return AppTypography.caption.copyWith(
+              color: AppColors.darkPrimary,
+              fontWeight: FontWeight.bold,
+            );
           }
-          return AppTypography.caption.copyWith(color: AppColors.darkTextSecondary);
+          return AppTypography.caption.copyWith(
+            color: AppColors.darkTextSecondary,
+          );
         }),
       ),
 
       dialogTheme: const DialogThemeData(
         backgroundColor: AppColors.darkSurface,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.zero,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
       ),
 
       progressIndicatorTheme: const ProgressIndicatorThemeData(

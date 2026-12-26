@@ -42,9 +42,9 @@ class EligibilityResult {
 
   /// Shortcut for an eligible result.
   const EligibilityResult.eligible()
-      : isEligible = true,
-        reason = null,
-        eligibleFrom = null;
+    : isEligible = true,
+      reason = null,
+      eligibleFrom = null;
 }
 
 /// Pure business logic for donor eligibility — zero Firebase dependencies.
@@ -64,7 +64,8 @@ class EligibilityService {
     if (!user.isActive) {
       return const EligibilityResult(
         isEligible: false,
-        reason: 'Your account is not currently active. '
+        reason:
+            'Your account is not currently active. '
             'Please contact support for assistance.',
       );
     }
@@ -73,7 +74,8 @@ class EligibilityService {
     if (user.verificationStatus != 'verified') {
       return const EligibilityResult(
         isEligible: false,
-        reason: 'Your account is pending verification. '
+        reason:
+            'Your account is pending verification. '
             'Please complete the verification process first.',
       );
     }

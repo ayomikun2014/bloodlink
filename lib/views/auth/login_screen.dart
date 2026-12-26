@@ -64,7 +64,10 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!context.mounted) return;
 
     if (success) {
-      AppDialogs.showSuccessSnack(context, 'Signed in successfully! Welcome back.');
+      AppDialogs.showSuccessSnack(
+        context,
+        'Signed in successfully! Welcome back.',
+      );
       // Direct navigation to AuthGate which routes user based on role
       Navigator.of(context).pushReplacementNamed(AppRoutes.authGate);
     } else {
@@ -108,7 +111,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         Text(
                           'Sign in to continue to BloodLink',
                           style: AppTypography.bodyMd.copyWith(
-                            color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                            color: isDark
+                                ? AppColors.darkTextSecondary
+                                : AppColors.textSecondary,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -129,15 +134,19 @@ class _LoginScreenState extends State<LoginScreen> {
                           controller: _passwordController,
                           obscureText: true,
                           textInputAction: TextInputAction.done,
-                          validator: (value) =>
-                              Validators.required(value, 'Password is required'),
+                          validator: (value) => Validators.required(
+                            value,
+                            'Password is required',
+                          ),
                           prefixIcon: const Icon(Icons.lock_outlined),
                         ),
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
                             onPressed: () {
-                              Navigator.of(context).pushNamed(AppRoutes.forgotPassword);
+                              Navigator.of(
+                                context,
+                              ).pushNamed(AppRoutes.forgotPassword);
                             },
                             child: const Text('Forgot password?'),
                           ),
@@ -147,7 +156,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           label: 'Sign In',
                           onPressed: () => _submit(context),
                           // We use showBrandedLoader overlay instead of button loader
-                          isLoading: false, 
+                          isLoading: false,
                         ),
                         AppSpacing.gapLg,
                         Row(
@@ -156,17 +165,23 @@ class _LoginScreenState extends State<LoginScreen> {
                             Text(
                               "New here? ",
                               style: AppTypography.bodySm.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.textSecondary,
                               ),
                             ),
                             InkWell(
                               onTap: () {
-                                Navigator.of(context).pushNamed(AppRoutes.register);
+                                Navigator.of(
+                                  context,
+                                ).pushNamed(AppRoutes.register);
                               },
                               child: Text(
                                 'Create a donor account',
                                 style: AppTypography.bodySm.copyWith(
-                                  color: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                  color: isDark
+                                      ? AppColors.darkPrimary
+                                      : AppColors.primary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),

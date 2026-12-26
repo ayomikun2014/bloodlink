@@ -32,10 +32,7 @@ class BloodGroupSelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          'Blood Group',
-          style: AppTypography.label,
-        ),
+        Text('Blood Group', style: AppTypography.label),
         AppSpacing.gapXs,
         GridView.builder(
           shrinkWrap: true,
@@ -63,7 +60,11 @@ class BloodGroupSelector extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                   border: Border.fromBorderSide(
                     BorderSide(
-                      color: isSelected ? color : (isDark ? AppColors.darkOutline : AppColors.outline),
+                      color: isSelected
+                          ? color
+                          : (isDark
+                                ? AppColors.darkOutline
+                                : AppColors.outline),
                       width: isSelected ? 2.0 : 1.0,
                     ),
                   ),
@@ -74,8 +75,12 @@ class BloodGroupSelector extends StatelessWidget {
                     style: AppTypography.headingSm.copyWith(
                       color: isSelected
                           ? Colors.white
-                          : (isDark ? AppColors.darkTextPrimary : AppColors.textPrimary),
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                          : (isDark
+                                ? AppColors.darkTextPrimary
+                                : AppColors.textPrimary),
+                      fontWeight: isSelected
+                          ? FontWeight.bold
+                          : FontWeight.normal,
                     ),
                   ),
                 ),

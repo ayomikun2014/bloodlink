@@ -43,7 +43,9 @@ class LocationService {
 
       if (status == LocationPermission.deniedForever) {
         // User has permanently denied — open App Settings so they can grant permission
-        debugPrint('LocationService: location permission permanently denied. Prompting to open app settings...');
+        debugPrint(
+          'LocationService: location permission permanently denied. Prompting to open app settings...',
+        );
         await Geolocator.openAppSettings();
         return false;
       }
@@ -79,14 +81,18 @@ class LocationService {
   Future<Position?> getCurrentPosition() async {
     // 1. Device-level check: GPS switched off. If off, open settings to let user enable it.
     if (!await isServiceEnabled()) {
-      debugPrint('LocationService: device location services are disabled. Prompting to enable...');
+      debugPrint(
+        'LocationService: device location services are disabled. Prompting to enable...',
+      );
       await Geolocator.openLocationSettings();
-      
+
       // Wait a brief moment for user to potentially toggle it
       await Future.delayed(const Duration(milliseconds: 1500));
-      
+
       if (!await isServiceEnabled()) {
-        debugPrint('LocationService: device location services are still disabled.');
+        debugPrint(
+          'LocationService: device location services are still disabled.',
+        );
         return null;
       }
     }

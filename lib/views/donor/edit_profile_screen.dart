@@ -33,7 +33,7 @@ class EditProfileScreen extends StatefulWidget {
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
-  
+
   late TextEditingController _nameController;
   late TextEditingController _phoneController;
   late TextEditingController _weightController;
@@ -48,7 +48,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final donor = context.read<DonorProvider>().donor;
 
     _nameController = TextEditingController(text: user.fullName);
-    
+
     // Safely strip the '234' country prefix so the user only edits the core 10 digits
     var phoneText = user.phone;
     final cleaned = phoneText.replaceAll(RegExp(r'[\s\-\(\)\+\.]'), '');
@@ -78,13 +78,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       final position = await locService.getCurrentPosition();
       if (position != null) {
         _detectedLocation = GeoPoint(position.latitude, position.longitude);
-        
+
         final url = Uri.parse(
           'https://nominatim.openstreetmap.org/reverse?format=json&lat=${position.latitude}&lon=${position.longitude}',
         );
-        final response = await http.get(url, headers: {
-          'User-Agent': 'BloodLinkApp/1.0',
-        });
+        final response = await http.get(
+          url,
+          headers: {'User-Agent': 'BloodLinkApp/1.0'},
+        );
 
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
@@ -92,13 +93,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           if (displayName != null) {
             _addressController.text = displayName;
           } else {
-            _addressController.text = 'Lat: ${position.latitude.toStringAsFixed(4)}, Lng: ${position.longitude.toStringAsFixed(4)}';
+            _addressController.text =
+                'Lat: ${position.latitude.toStringAsFixed(4)}, Lng: ${position.longitude.toStringAsFixed(4)}';
           }
         } else {
-          _addressController.text = 'Lat: ${position.latitude.toStringAsFixed(4)}, Lng: ${position.longitude.toStringAsFixed(4)}';
+          _addressController.text =
+              'Lat: ${position.latitude.toStringAsFixed(4)}, Lng: ${position.longitude.toStringAsFixed(4)}';
         }
         if (mounted) {
-          AppDialogs.showSuccessSnack(context, 'Current location detected successfully.');
+          AppDialogs.showSuccessSnack(
+            context,
+            'Current location detected successfully.',
+          );
         }
       } else {
         if (mounted) {
@@ -140,7 +146,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     try {
       final authProvider = context.read<AuthProvider>();
       final donorProvider = context.read<DonorProvider>();
-      
+
       final user = authProvider.currentUser;
       final donor = donorProvider.donor;
 
@@ -148,7 +154,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         throw Exception('Donor profile details not loaded.');
       }
 
-      final normalizedPhone = Validators.normalizeNigerianPhone(_phoneController.text.trim());
+      final normalizedPhone = Validators.normalizeNigerianPhone(
+        _phoneController.text.trim(),
+      );
       final updatedUser = user.copyWith(
         fullName: _nameController.text.trim(),
         phone: normalizedPhone,
@@ -174,7 +182,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (success) {
         // 3. Update AuthProvider cache so name/avatar updates in home immediately
         authProvider.updateCachedUser(updatedUser);
-        AppDialogs.showSuccessSnack(context, 'Profile details updated successfully.');
+        AppDialogs.showSuccessSnack(
+          context,
+          'Profile details updated successfully.',
+        );
         Navigator.of(context).pop();
       } else {
         AppDialogs.showErrorSnack(
@@ -183,10 +194,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         );
       }
     } catch (e) {
-      AppDialogs.showErrorSnack(
-        context,
-        e.toString(),
-      );
+      AppDialogs.showErrorSnack(context, e.toString());
     } finally {
       if (mounted) {
         setState(() => _isSaving = false);
@@ -197,9 +205,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      appBar: AppBar(
-        title: const Text('Edit Profile'),
-      ),
+      appBar: AppBar(title: const Text('Edit Profile')),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -215,7 +221,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       label: 'Full Name',
                       hint: 'John Doe',
                       controller: _nameController,
-                      validator: (v) => Validators.required(v, 'Name is required'),
+                      validator: (v) =>
+                          Validators.required(v, 'Name is required'),
                       prefixIcon: const Icon(Icons.person_outline),
                     ),
                     AppSpacing.gapMd,
@@ -234,15 +241,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       label: 'Weight (kg)',
                       hint: '70.0',
                       controller: _weightController,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
                       validator: (v) {
-                        final req = Validators.required(v, 'Weight is required');
+                        final req = Validators.required(
+                          v,
+                          'Weight is required',
+                        );
                         if (req != null) return req;
                         final val = double.tryParse(v!);
                         // See register_screen: this must track
                         // AppConstants.minDonorWeightKg, not a literal, or the
                         // form and EligibilityService disagree.
-                        if (val == null || val < AppConstants.minDonorWeightKg) {
+                        if (val == null ||
+                            val < AppConstants.minDonorWeightKg) {
                           return 'Weight must be at least '
                               '${AppConstants.minDonorWeightKg.toInt()} kg';
                         }
@@ -255,7 +268,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       label: 'Residential Address',
                       hint: '123 Main St, City',
                       controller: _addressController,
-                      validator: (v) => Validators.required(v, 'Address is required'),
+                      validator: (v) =>
+                          Validators.required(v, 'Address is required'),
                       prefixIcon: const Icon(Icons.home_outlined),
                       suffixIcon: _isDetectingLocation
                           ? const SizedBox(
@@ -263,11 +277,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               height: 24,
                               child: Padding(
                                 padding: EdgeInsets.all(12.0),
-                                child: CircularProgressIndicator(strokeWidth: 2.0),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.0,
+                                ),
                               ),
                             )
                           : IconButton(
-                              icon: const Icon(Icons.my_location, color: AppColors.primary),
+                              icon: const Icon(
+                                Icons.my_location,
+                                color: AppColors.primary,
+                              ),
                               onPressed: _detectLocation,
                             ),
                     ),

@@ -56,12 +56,16 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
 
   void _refreshListening() {
     context.read<InventoryProvider>().startListening(
-          filterStatus: _filterStatus,
-          bloodGroup: _filterGroup,
-        );
+      filterStatus: _filterStatus,
+      bloodGroup: _filterGroup,
+    );
   }
 
-  Future<void> _discard(BuildContext context, String unitId, {bool isExpired = false}) async {
+  Future<void> _discard(
+    BuildContext context,
+    String unitId, {
+    bool isExpired = false,
+  }) async {
     final confirmed = await AppDialogs.confirm(
       context,
       title: isExpired ? 'Remove Expired Blood Unit' : 'Discard Blood Unit',
@@ -73,14 +77,17 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
     );
 
     if (confirmed == true && context.mounted) {
-      final success = await context
-          .read<InventoryProvider>()
-          .updateUnitStatus(unitId, UnitStatus.discarded);
+      final success = await context.read<InventoryProvider>().updateUnitStatus(
+        unitId,
+        UnitStatus.discarded,
+      );
       if (context.mounted) {
         if (success) {
           AppDialogs.showSuccessSnack(
             context,
-            isExpired ? 'Expired unit removed from fridge.' : 'Blood unit marked as discarded.',
+            isExpired
+                ? 'Expired unit removed from fridge.'
+                : 'Blood unit marked as discarded.',
           );
           _refreshListening();
         } else {
@@ -95,14 +102,16 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
     final confirmed = await AppDialogs.confirm(
       context,
       title: 'Mark Blood Unit as Used',
-      message: 'Are you sure you want to mark this blood unit as used (transfused)? This action cannot be undone.',
+      message:
+          'Are you sure you want to mark this blood unit as used (transfused)? This action cannot be undone.',
       confirmLabel: 'Mark Used',
     );
 
     if (confirmed == true && context.mounted) {
-      final success = await context
-          .read<InventoryProvider>()
-          .updateUnitStatus(unitId, UnitStatus.used);
+      final success = await context.read<InventoryProvider>().updateUnitStatus(
+        unitId,
+        UnitStatus.used,
+      );
       if (context.mounted) {
         if (success) {
           AppDialogs.showSuccessSnack(context, 'Blood unit marked as used.');
@@ -119,14 +128,16 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
     final confirmed = await AppDialogs.confirm(
       context,
       title: 'Make Blood Unit Available',
-      message: 'Are you sure you want to release this blood unit and make it available for general use?',
+      message:
+          'Are you sure you want to release this blood unit and make it available for general use?',
       confirmLabel: 'Release',
     );
 
     if (confirmed == true && context.mounted) {
-      final success = await context
-          .read<InventoryProvider>()
-          .updateUnitStatus(unitId, UnitStatus.available);
+      final success = await context.read<InventoryProvider>().updateUnitStatus(
+        unitId,
+        UnitStatus.available,
+      );
       if (context.mounted) {
         if (success) {
           AppDialogs.showSuccessSnack(context, 'Blood unit is now available.');
@@ -139,16 +150,15 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
     }
   }
 
-
-
-  Future<void> _showUnitDetails(BuildContext context, BloodUnitModel unit) async {
+  Future<void> _showUnitDetails(
+    BuildContext context,
+    BloodUnitModel unit,
+  ) async {
     // Show a loading dialog while we fetch donor and donation details
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => const Center(
-        child: CircularProgressIndicator(),
-      ),
+      builder: (context) => const Center(child: CircularProgressIndicator()),
     );
 
     UserModel? donor;
@@ -208,10 +218,17 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
                 _detailItem('Bag ID', unit.id.toUpperCase()),
                 _detailItem('Volume', '${unit.volumeMl} mL'),
                 _detailItem('Status', unit.status.displayName),
-                _detailItem('Collection Date', DateHelper.formatDate(unit.collectionDate)),
-                _detailItem('Expiry Date', DateHelper.formatDate(unit.expiryDate)),
+                _detailItem(
+                  'Collection Date',
+                  DateHelper.formatDate(unit.collectionDate),
+                ),
+                _detailItem(
+                  'Expiry Date',
+                  DateHelper.formatDate(unit.expiryDate),
+                ),
                 _detailItem('Location Shelf', unit.storageLocation),
-                if (unit.status == UnitStatus.reserved && unit.reserveReason != null) ...[
+                if (unit.status == UnitStatus.reserved &&
+                    unit.reserveReason != null) ...[
                   _detailItem('Reservation Reason', unit.reserveReason!),
                 ],
                 const Divider(),
@@ -299,7 +316,10 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
           children: [
             // Search & Filters section
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.md,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -325,7 +345,9 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
                           underline: const SizedBox(),
                           icon: const Icon(Icons.arrow_drop_down, size: 20),
                           style: AppTypography.bodySm.copyWith(
-                            color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                            color: isDark
+                                ? AppColors.darkTextPrimary
+                                : AppColors.textPrimary,
                           ),
                           items: const [
                             DropdownMenuItem(
@@ -356,7 +378,9 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
                           underline: const SizedBox(),
                           icon: const Icon(Icons.arrow_drop_down, size: 20),
                           style: AppTypography.bodySm.copyWith(
-                            color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                            color: isDark
+                                ? AppColors.darkTextPrimary
+                                : AppColors.textPrimary,
                           ),
                           items: [
                             const DropdownMenuItem(
@@ -400,21 +424,26 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
                             child: EmptyState(
                               icon: Icons.kitchen_outlined,
                               title: 'No Available Blood Units',
-                              message: 'There are no available blood units catalogued under the selected filter criteria.',
+                              message:
+                                  'There are no available blood units catalogued under the selected filter criteria.',
                             ),
                           )
                         : ListView.separated(
                             padding: const EdgeInsets.all(AppSpacing.lg),
                             itemCount: filteredUnits.length,
-                            separatorBuilder: (context, index) => AppSpacing.gapMd,
+                            separatorBuilder: (context, index) =>
+                                AppSpacing.gapMd,
                             itemBuilder: (context, index) {
                               final unit = filteredUnits[index];
-                              final expired = DateHelper.isExpired(unit.expiryDate);
-                              
+                              final expired = DateHelper.isExpired(
+                                unit.expiryDate,
+                              );
+
                               return AppCard(
                                 onTap: () => _showUnitDetails(context, unit),
                                 child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
                                     Row(
                                       children: [
@@ -422,47 +451,62 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
                                           width: 44.0,
                                           height: 44.0,
                                           decoration: BoxDecoration(
-                                            color: AppColors.bloodGroupColor(unit.bloodGroup),
+                                            color: AppColors.bloodGroupColor(
+                                              unit.bloodGroup,
+                                            ),
                                             shape: BoxShape.circle,
                                           ),
                                           child: Center(
                                             child: Text(
                                               unit.bloodGroup,
-                                              style: AppTypography.label.copyWith(
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                              ),
+                                              style: AppTypography.label
+                                                  .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                             ),
                                           ),
                                         ),
                                         AppSpacing.gapMd,
                                         Expanded(
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 'Bag ID: ${unit.id.substring(0, 8).toUpperCase()}',
-                                                style: AppTypography.bodyMd.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                ),
+                                                style: AppTypography.bodyMd
+                                                    .copyWith(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                               ),
                                               Text(
                                                 'Expiry: ${DateHelper.formatDate(unit.expiryDate)}',
                                                 style: AppTypography.bodySm.copyWith(
-                                                  color: expired 
-                                                      ? AppColors.danger 
-                                                      : (isDark ? AppColors.darkTextSecondary : AppColors.textSecondary),
-                                                  fontWeight: expired ? FontWeight.bold : FontWeight.normal,
+                                                  color: expired
+                                                      ? AppColors.danger
+                                                      : (isDark
+                                                            ? AppColors
+                                                                  .darkTextSecondary
+                                                            : AppColors
+                                                                  .textSecondary),
+                                                  fontWeight: expired
+                                                      ? FontWeight.bold
+                                                      : FontWeight.normal,
                                                 ),
                                               ),
-                                              if (unit.status == UnitStatus.expired) ...[
+                                              if (unit.status ==
+                                                  UnitStatus.expired) ...[
                                                 AppSpacing.gapXs,
                                                 Text(
                                                   '⚠️ Expired - Please remove from fridge',
-                                                  style: AppTypography.bodySm.copyWith(
-                                                    color: AppColors.danger,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                                  style: AppTypography.bodySm
+                                                      .copyWith(
+                                                        color: AppColors.danger,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
                                                 ),
                                               ],
                                             ],
@@ -472,82 +516,175 @@ class _NurseInventoryScreenState extends State<NurseInventoryScreen> {
                                         StatusChip.unitStatus(unit.status),
                                       ],
                                     ),
-                                    if (unit.status == UnitStatus.available || 
-                                        unit.status == UnitStatus.reserved || 
+                                    if (unit.status == UnitStatus.available ||
+                                        unit.status == UnitStatus.reserved ||
                                         unit.status == UnitStatus.expired) ...[
                                       AppSpacing.gapMd,
                                       const Divider(height: 1),
                                       AppSpacing.gapMd,
                                       Row(
-                                        mainAxisAlignment: MainAxisAlignment.end,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
                                         children: [
-                                          if (unit.status == UnitStatus.reserved) ...[
+                                          if (unit.status ==
+                                              UnitStatus.reserved) ...[
                                             ElevatedButton.icon(
-                                              onPressed: () => _makeAvailable(context, unit.id),
-                                              icon: const Icon(Icons.lock_open_outlined, size: 16.0),
-                                              label: const Text('Make Available'),
+                                              onPressed: () => _makeAvailable(
+                                                context,
+                                                unit.id,
+                                              ),
+                                              icon: const Icon(
+                                                Icons.lock_open_outlined,
+                                                size: 16.0,
+                                              ),
+                                              label: const Text(
+                                                'Make Available',
+                                              ),
                                               style: ElevatedButton.styleFrom(
-                                                backgroundColor: isDark 
-                                                    ? AppColors.darkPrimary.withValues(alpha: 0.15) 
-                                                    : AppColors.primary.withValues(alpha: 0.1),
-                                                foregroundColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                                backgroundColor: isDark
+                                                    ? AppColors.darkPrimary
+                                                          .withValues(
+                                                            alpha: 0.15,
+                                                          )
+                                                    : AppColors.primary
+                                                          .withValues(
+                                                            alpha: 0.1,
+                                                          ),
+                                                foregroundColor: isDark
+                                                    ? AppColors.darkPrimary
+                                                    : AppColors.primary,
                                                 elevation: 0,
-                                                minimumSize: const Size(0, 36.0),
-                                                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                                                minimumSize: const Size(
+                                                  0,
+                                                  36.0,
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: AppSpacing.md,
+                                                    ),
                                               ),
                                             ),
                                             AppSpacing.gapMd,
                                             OutlinedButton.icon(
-                                              onPressed: () => _discard(context, unit.id, isExpired: false),
-                                              icon: const Icon(Icons.delete_outline, size: 16.0),
+                                              onPressed: () => _discard(
+                                                context,
+                                                unit.id,
+                                                isExpired: false,
+                                              ),
+                                              icon: const Icon(
+                                                Icons.delete_outline,
+                                                size: 16.0,
+                                              ),
                                               label: const Text('Discard'),
                                               style: OutlinedButton.styleFrom(
-                                                foregroundColor: AppColors.danger,
-                                                side: const BorderSide(color: AppColors.danger),
-                                                minimumSize: const Size(0, 36.0),
-                                                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                                                foregroundColor:
+                                                    AppColors.danger,
+                                                side: const BorderSide(
+                                                  color: AppColors.danger,
+                                                ),
+                                                minimumSize: const Size(
+                                                  0,
+                                                  36.0,
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: AppSpacing.md,
+                                                    ),
                                               ),
                                             ),
                                           ],
-                                          if (unit.status == UnitStatus.available) ...[
+                                          if (unit.status ==
+                                              UnitStatus.available) ...[
                                             ElevatedButton.icon(
-                                              onPressed: () => _markAsUsed(context, unit.id),
-                                              icon: const Icon(Icons.volunteer_activism_outlined, size: 16.0),
+                                              onPressed: () =>
+                                                  _markAsUsed(context, unit.id),
+                                              icon: const Icon(
+                                                Icons
+                                                    .volunteer_activism_outlined,
+                                                size: 16.0,
+                                              ),
                                               label: const Text('Use'),
                                               style: ElevatedButton.styleFrom(
-                                                backgroundColor: isDark 
-                                                    ? AppColors.darkPrimary.withValues(alpha: 0.15) 
-                                                    : AppColors.primary.withValues(alpha: 0.1),
-                                                foregroundColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                                                backgroundColor: isDark
+                                                    ? AppColors.darkPrimary
+                                                          .withValues(
+                                                            alpha: 0.15,
+                                                          )
+                                                    : AppColors.primary
+                                                          .withValues(
+                                                            alpha: 0.1,
+                                                          ),
+                                                foregroundColor: isDark
+                                                    ? AppColors.darkPrimary
+                                                    : AppColors.primary,
                                                 elevation: 0,
-                                                minimumSize: const Size(0, 36.0),
-                                                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                                                minimumSize: const Size(
+                                                  0,
+                                                  36.0,
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: AppSpacing.md,
+                                                    ),
                                               ),
                                             ),
                                             AppSpacing.gapMd,
                                             OutlinedButton.icon(
-                                              onPressed: () => _discard(context, unit.id, isExpired: false),
-                                              icon: const Icon(Icons.delete_outline, size: 16.0),
+                                              onPressed: () => _discard(
+                                                context,
+                                                unit.id,
+                                                isExpired: false,
+                                              ),
+                                              icon: const Icon(
+                                                Icons.delete_outline,
+                                                size: 16.0,
+                                              ),
                                               label: const Text('Discard'),
                                               style: OutlinedButton.styleFrom(
-                                                foregroundColor: AppColors.danger,
-                                                side: const BorderSide(color: AppColors.danger),
-                                                minimumSize: const Size(0, 36.0),
-                                                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                                                foregroundColor:
+                                                    AppColors.danger,
+                                                side: const BorderSide(
+                                                  color: AppColors.danger,
+                                                ),
+                                                minimumSize: const Size(
+                                                  0,
+                                                  36.0,
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: AppSpacing.md,
+                                                    ),
                                               ),
                                             ),
                                           ],
-                                          if (unit.status == UnitStatus.expired) ...[
+                                          if (unit.status ==
+                                              UnitStatus.expired) ...[
                                             ElevatedButton.icon(
-                                              onPressed: () => _discard(context, unit.id, isExpired: true),
-                                              icon: const Icon(Icons.delete_sweep_outlined, size: 16.0),
+                                              onPressed: () => _discard(
+                                                context,
+                                                unit.id,
+                                                isExpired: true,
+                                              ),
+                                              icon: const Icon(
+                                                Icons.delete_sweep_outlined,
+                                                size: 16.0,
+                                              ),
                                               label: const Text('Remove'),
                                               style: ElevatedButton.styleFrom(
-                                                backgroundColor: AppColors.danger.withValues(alpha: 0.1),
-                                                foregroundColor: AppColors.danger,
+                                                backgroundColor: AppColors
+                                                    .danger
+                                                    .withValues(alpha: 0.1),
+                                                foregroundColor:
+                                                    AppColors.danger,
                                                 elevation: 0,
-                                                minimumSize: const Size(0, 36.0),
-                                                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                                                minimumSize: const Size(
+                                                  0,
+                                                  36.0,
+                                                ),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                      horizontal: AppSpacing.md,
+                                                    ),
                                               ),
                                             ),
                                           ],

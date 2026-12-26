@@ -134,7 +134,8 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
     final confirmed = await AppDialogs.confirm(
       context,
       title: 'Approve Donor Application',
-      message: 'Are you sure you want to approve this donor to come in? Blood is only recorded to inventory once they arrive and you mark the donation fulfilled.',
+      message:
+          'Are you sure you want to approve this donor to come in? Blood is only recorded to inventory once they arrive and you mark the donation fulfilled.',
       confirmLabel: 'Approve',
     );
 
@@ -151,7 +152,10 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
         if (success) {
           AppDialogs.showSuccessSnack(context, 'Donor approved.');
         } else {
-          AppDialogs.showErrorSnack(context, provider.errorMessage ?? 'Failed to approve donor.');
+          AppDialogs.showErrorSnack(
+            context,
+            provider.errorMessage ?? 'Failed to approve donor.',
+          );
         }
       }
     }
@@ -161,7 +165,10 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
   /// the unit and records it via DonationService.recordDonation — the ONE
   /// place that writes to inventory (blood_units), updates the donor's
   /// eligibility, and increments the request's unitsFulfilled, all atomically.
-  Future<void> _markResponderFulfilled(BuildContext context, String donorId) async {
+  Future<void> _markResponderFulfilled(
+    BuildContext context,
+    String donorId,
+  ) async {
     final request = context.read<RequestProvider>().selectedRequest;
     final staff = context.read<AuthProvider>().currentUser;
     final donor = _responderUsers[donorId];
@@ -217,7 +224,10 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
 
     final volume = int.tryParse(volumeText);
     if (volume == null || volume < 200 || volume > 600) {
-      AppDialogs.showErrorSnack(context, 'Enter a valid volume between 200 and 600 mL.');
+      AppDialogs.showErrorSnack(
+        context,
+        'Enter a valid volume between 200 and 600 mL.',
+      );
       return;
     }
 
@@ -243,11 +253,15 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
 
     if (!context.mounted) return;
     if (donationId != null) {
-      AppDialogs.showSuccessSnack(context, 'Donation recorded — blood unit saved to inventory.');
+      AppDialogs.showSuccessSnack(
+        context,
+        'Donation recorded — blood unit saved to inventory.',
+      );
     } else {
       AppDialogs.showErrorSnack(
         context,
-        donationProvider.errorMessage ?? 'Could not record the donation. Please try again.',
+        donationProvider.errorMessage ??
+            'Could not record the donation. Please try again.',
       );
     }
   }
@@ -271,7 +285,10 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
         if (success) {
           AppDialogs.showSuccessSnack(context, 'Donor application declined.');
         } else {
-          AppDialogs.showErrorSnack(context, provider.errorMessage ?? 'Failed to decline donor.');
+          AppDialogs.showErrorSnack(
+            context,
+            provider.errorMessage ?? 'Failed to decline donor.',
+          );
         }
       }
     }
@@ -281,14 +298,18 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
   /// otherwise there was no way to free them up and let staff move on to
   /// another candidate. Reuses decline_donor_response: it's a no-op only once
   /// blood was already collected ('fulfilled'), so it's still safe here.
-  Future<void> _releaseNoShowResponder(BuildContext context, String donorId) async {
+  Future<void> _releaseNoShowResponder(
+    BuildContext context,
+    String donorId,
+  ) async {
     final request = context.read<RequestProvider>().selectedRequest;
     if (request == null) return;
 
     final confirmed = await AppDialogs.confirm(
       context,
       title: 'Mark as No-Show',
-      message: 'This donor never arrived. Releasing them declines their response so you can follow up with someone else.',
+      message:
+          'This donor never arrived. Releasing them declines their response so you can follow up with someone else.',
       confirmLabel: 'Release Donor',
       isDestructive: true,
     );
@@ -300,7 +321,10 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
         if (success) {
           AppDialogs.showSuccessSnack(context, 'Donor released as a no-show.');
         } else {
-          AppDialogs.showErrorSnack(context, provider.errorMessage ?? 'Failed to release donor.');
+          AppDialogs.showErrorSnack(
+            context,
+            provider.errorMessage ?? 'Failed to release donor.',
+          );
         }
       }
     }
@@ -409,7 +433,9 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
                       ),
                       decoration: BoxDecoration(
                         color: color.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusXl,
+                        ),
                         border: Border.all(color: color),
                       ),
                       child: Row(
@@ -458,11 +484,18 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
                   children: [
                     TextButton.icon(
                       onPressed: () => _declineResponder(context, uid),
-                      icon: const Icon(Icons.cancel_outlined, color: AppColors.danger, size: 18.0),
+                      icon: const Icon(
+                        Icons.cancel_outlined,
+                        color: AppColors.danger,
+                        size: 18.0,
+                      ),
                       label: const Text('Decline'),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.danger,
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                       ),
                     ),
                     ElevatedButton.icon(
@@ -473,9 +506,14 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
                         backgroundColor: AppColors.success,
                         foregroundColor: Colors.white,
                         elevation: 0,
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radiusMd,
+                          ),
                         ),
                       ),
                     ),
@@ -498,7 +536,10 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
                     backgroundColor: AppColors.success,
                     foregroundColor: Colors.white,
                     elevation: 0,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                     ),
@@ -515,11 +556,18 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
                 alignment: Alignment.centerRight,
                 child: TextButton.icon(
                   onPressed: () => _releaseNoShowResponder(context, uid),
-                  icon: const Icon(Icons.person_off_outlined, color: AppColors.danger, size: 18.0),
+                  icon: const Icon(
+                    Icons.person_off_outlined,
+                    color: AppColors.danger,
+                    size: 18.0,
+                  ),
                   label: const Text('Mark as No-Show'),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.danger,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                   ),
                 ),
               ),
@@ -678,354 +726,362 @@ class _RequestManageScreenState extends State<RequestManageScreen> {
                   child: RefreshIndicator(
                     onRefresh: _refreshRequest,
                     child: SingleChildScrollView(
-                    // AlwaysScrollable so pull-to-refresh still works when the
-                    // content is shorter than the viewport.
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // Patient & Hospital Info Card
-                        AppCard(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  // Expanded gives the ellipsis a bounded
-                                  // width to clip against. Without it, a Text
-                                  // with maxLines/overflow set is still sized
-                                  // to its own intrinsic (full) width inside a
-                                  // Row, so a long hospital name pushed past
-                                  // the chip instead of truncating — that was
-                                  // the 110px RenderFlex overflow.
-                                  Expanded(
-                                    child: Text(
-                                      request.hospital,
-                                      style: AppTypography.headingSm,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  const SizedBox(width: AppSpacing.sm),
-                                  StatusChip.urgency(request.urgency),
-                                ],
-                              ),
-                              AppSpacing.gapSm,
-                              Text(
-                                'Patient: ${request.patientName}',
-                                style: AppTypography.bodyMd.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Text(
-                                'Required Group: ${request.bloodGroup}',
-                                style: AppTypography.bodySm.copyWith(
-                                  color: isDark
-                                      ? AppColors.darkTextSecondary
-                                      : AppColors.textSecondary,
-                                ),
-                              ),
-                              Text(
-                                'Transfusion Reason: ${request.reason}',
-                                style: AppTypography.bodySm.copyWith(
-                                  color: isDark
-                                      ? AppColors.darkTextSecondary
-                                      : AppColors.textSecondary,
-                                ),
-                              ),
-                              AppSpacing.gapLg,
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    'Status: ${request.status.displayName}',
-                                    style: AppTypography.bodySm.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  Text(
-                                    'Fulfilled: ${request.unitsFulfilled} / ${request.unitsNeeded}',
-                                    style: AppTypography.bodySm.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              AppSpacing.gapSm,
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(
-                                  AppSpacing.radiusSm,
-                                ),
-                                child: LinearProgressIndicator(
-                                  value: request.fulfilmentProgress,
-                                  backgroundColor: isDark
-                                      ? AppColors.darkOutline
-                                      : AppColors.outline,
-                                  valueColor:
-                                      const AlwaysStoppedAnimation<Color>(
-                                        AppColors.primary,
-                                      ),
-                                  minHeight: 6.0,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        AppSpacing.gapLg,
-
-                        // Status action controls
-                        if (request.status == RequestStatus.pending ||
-                            request.status == RequestStatus.matched) ...[
-                          AppSection(
-                            title: 'Clinical Controls',
-                            child: Row(
+                      // AlwaysScrollable so pull-to-refresh still works when the
+                      // content is shorter than the viewport.
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Patient & Hospital Info Card
+                          AppCard(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Expanded(
-                                  child: OutlinedButton(
-                                    onPressed: () => _updateStatus(
-                                      context,
-                                      RequestStatus.cancelled,
-                                    ),
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor: AppColors.danger,
-                                      side: const BorderSide(
-                                        color: AppColors.danger,
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    // Expanded gives the ellipsis a bounded
+                                    // width to clip against. Without it, a Text
+                                    // with maxLines/overflow set is still sized
+                                    // to its own intrinsic (full) width inside a
+                                    // Row, so a long hospital name pushed past
+                                    // the chip instead of truncating — that was
+                                    // the 110px RenderFlex overflow.
+                                    Expanded(
+                                      child: Text(
+                                        request.hospital,
+                                        style: AppTypography.headingSm,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
-                                    child: const Text('Cancel Request'),
+                                    const SizedBox(width: AppSpacing.sm),
+                                    StatusChip.urgency(request.urgency),
+                                  ],
+                                ),
+                                AppSpacing.gapSm,
+                                Text(
+                                  'Patient: ${request.patientName}',
+                                  style: AppTypography.bodyMd.copyWith(
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                AppSpacing.gapMd,
-                                Expanded(
-                                  child: AppButton(
-                                    label: 'Mark Fulfilled',
-                                    onPressed: () => _updateStatus(
-                                      context,
-                                      RequestStatus.fulfilled,
+                                Text(
+                                  'Required Group: ${request.bloodGroup}',
+                                  style: AppTypography.bodySm.copyWith(
+                                    color: isDark
+                                        ? AppColors.darkTextSecondary
+                                        : AppColors.textSecondary,
+                                  ),
+                                ),
+                                Text(
+                                  'Transfusion Reason: ${request.reason}',
+                                  style: AppTypography.bodySm.copyWith(
+                                    color: isDark
+                                        ? AppColors.darkTextSecondary
+                                        : AppColors.textSecondary,
+                                  ),
+                                ),
+                                AppSpacing.gapLg,
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      'Status: ${request.status.displayName}',
+                                      style: AppTypography.bodySm.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
-                                    variant: AppButtonVariant.primary,
+                                    Text(
+                                      'Fulfilled: ${request.unitsFulfilled} / ${request.unitsNeeded}',
+                                      style: AppTypography.bodySm.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                AppSpacing.gapSm,
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(
+                                    AppSpacing.radiusSm,
+                                  ),
+                                  child: LinearProgressIndicator(
+                                    value: request.fulfilmentProgress,
+                                    backgroundColor: isDark
+                                        ? AppColors.darkOutline
+                                        : AppColors.outline,
+                                    valueColor:
+                                        const AlwaysStoppedAnimation<Color>(
+                                          AppColors.primary,
+                                        ),
+                                    minHeight: 6.0,
                                   ),
                                 ),
                               ],
                             ),
                           ),
                           AppSpacing.gapLg,
-                        ],
 
-                        // Live responder tracking — who is coming, their
-                        // movement status, and how far they are.
-                        AppSection(
-                          title:
-                              'Responding Donors (${request.donorResponses.length})',
-                          child: request.donorResponses.isEmpty
-                              ? AppCard(
-                                  child: Row(
-                                    children: [
-                                      const Icon(
-                                        Icons.hourglass_empty,
-                                        color: AppColors.textSecondary,
+                          // Status action controls
+                          if (request.status == RequestStatus.pending ||
+                              request.status == RequestStatus.matched) ...[
+                            AppSection(
+                              title: 'Clinical Controls',
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: OutlinedButton(
+                                      onPressed: () => _updateStatus(
+                                        context,
+                                        RequestStatus.cancelled,
                                       ),
-                                      AppSpacing.gapMd,
-                                      Expanded(
-                                        child: Text(
-                                          'No donors have committed yet. Use the match analyzer below to notify compatible candidates.',
-                                          style: AppTypography.bodySm.copyWith(
-                                            color: isDark
-                                                ? AppColors.darkTextSecondary
-                                                : AppColors.textSecondary,
-                                          ),
+                                      style: OutlinedButton.styleFrom(
+                                        foregroundColor: AppColors.danger,
+                                        side: const BorderSide(
+                                          color: AppColors.danger,
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                )
-                              : Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children:
-                                      (request.donorResponses.entries.toList()
-                                            ..sort(
-                                              (a, b) =>
-                                                  a.value.respondedAt.compareTo(
-                                                    b.value.respondedAt,
-                                                  ),
-                                            ))
-                                          .map(
-                                            (e) => _buildResponderCard(
-                                              e.key,
-                                              e.value,
-                                              // Prefer the location stamped on
-                                              // the request at creation; fall
-                                              // back to the staff's current GPS.
-                                              request.location ??
-                                                  matchingProvider
-                                                      .hospitalLocation,
-                                              isDark,
-                                            ),
-                                          )
-                                          .toList(),
-                                ),
-                        ),
-                        AppSpacing.gapLg,
-
-                        // Donor match visualizer
-                        AppSection(
-                          title: 'Donor Match Analyzer',
-                          child: matchingProvider.isLoading
-                              ? const SizedBox(
-                                  height: 200.0,
-                                  child: Center(
-                                    child: AppLoader(
-                                      message: 'Analyzing candidate matches...',
+                                      child: const Text('Cancel Request'),
                                     ),
                                   ),
-                                )
-                              : Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    if (matchingProvider.rankedDonors.isEmpty)
-                                      const EmptyState(
-                                        icon: Icons.group_off_outlined,
-                                        title: 'No Compatible Candidates',
-                                        message:
-                                            'There are no active eligible donors matching compatibility requirements.',
-                                      )
-                                    else ...[
-                                      // Notify action kept at the top so staff
-                                      // don't have to scroll past a long
-                                      // candidate list to reach it.
-                                      if (request.status ==
-                                              RequestStatus.pending ||
-                                          request.status ==
-                                              RequestStatus.matched) ...[
-                                        AppButton(
-                                          label:
-                                              matchingProvider.notificationsSent
-                                              ? 'Re-notify Candidates'
-                                              : 'Notify Matched Candidates',
-                                          onPressed: () =>
-                                              _notifyDonors(context),
-                                          isLoading: matchingProvider.isLoading,
-                                          icon: Icons.send_outlined,
-                                        ),
-                                        AppSpacing.gapLg,
-                                      ],
-                                      ListView.separated(
-                                        shrinkWrap: true,
-                                        physics:
-                                            const NeverScrollableScrollPhysics(),
-                                        itemCount: matchingProvider
-                                            .rankedDonors
-                                            .length,
-                                        separatorBuilder: (context, index) =>
-                                            AppSpacing.gapMd,
-                                        itemBuilder: (context, index) {
-                                          final scored = matchingProvider
-                                              .rankedDonors[index];
-                                          return AppCard(
-                                            child: Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Container(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                        horizontal:
-                                                            AppSpacing.sm,
-                                                        vertical: AppSpacing.xs,
-                                                      ),
-                                                  decoration: BoxDecoration(
-                                                    color: AppColors.primary
-                                                        .withValues(alpha: 0.1),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          AppSpacing.radiusSm,
-                                                        ),
-                                                  ),
-                                                  child: Column(
-                                                    children: [
-                                                      Text(
-                                                        'Score',
-                                                        style: AppTypography
-                                                            .label
-                                                            .copyWith(
-                                                              color: AppColors
-                                                                  .primary,
-                                                            ),
-                                                      ),
-                                                      Text(
-                                                        '${scored.score}',
-                                                        style: AppTypography
-                                                            .bodyLg
-                                                            .copyWith(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                              color: AppColors
-                                                                  .primary,
-                                                            ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                AppSpacing.gapMd,
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        scored.user.fullName,
-                                                        style: AppTypography
-                                                            .bodyMd
-                                                            .copyWith(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                            ),
-                                                      ),
-                                                      Text(
-                                                        'Blood: ${scored.bloodGroup} • ${scored.donor.address}',
-                                                        style: AppTypography
-                                                            .bodySm
-                                                            .copyWith(
-                                                              color: isDark
-                                                                  ? AppColors
-                                                                        .darkTextSecondary
-                                                                  : AppColors
-                                                                        .textSecondary,
-                                                            ),
-                                                      ),
-                                                      AppSpacing.gapXs,
-                                                      Text(
-                                                        scored.reason,
-                                                        style: AppTypography
-                                                            .caption
-                                                            .copyWith(
-                                                              color: AppColors
-                                                                  .primary,
-                                                            ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          );
-                                        },
+                                  AppSpacing.gapMd,
+                                  Expanded(
+                                    child: AppButton(
+                                      label: 'Mark Fulfilled',
+                                      onPressed: () => _updateStatus(
+                                        context,
+                                        RequestStatus.fulfilled,
                                       ),
+                                      variant: AppButtonVariant.primary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            AppSpacing.gapLg,
+                          ],
+
+                          // Live responder tracking — who is coming, their
+                          // movement status, and how far they are.
+                          AppSection(
+                            title:
+                                'Responding Donors (${request.donorResponses.length})',
+                            child: request.donorResponses.isEmpty
+                                ? AppCard(
+                                    child: Row(
+                                      children: [
+                                        const Icon(
+                                          Icons.hourglass_empty,
+                                          color: AppColors.textSecondary,
+                                        ),
+                                        AppSpacing.gapMd,
+                                        Expanded(
+                                          child: Text(
+                                            'No donors have committed yet. Use the match analyzer below to notify compatible candidates.',
+                                            style: AppTypography.bodySm
+                                                .copyWith(
+                                                  color: isDark
+                                                      ? AppColors
+                                                            .darkTextSecondary
+                                                      : AppColors.textSecondary,
+                                                ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                : Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children:
+                                        (request.donorResponses.entries.toList()
+                                              ..sort(
+                                                (a, b) => a.value.respondedAt
+                                                    .compareTo(
+                                                      b.value.respondedAt,
+                                                    ),
+                                              ))
+                                            .map(
+                                              (e) => _buildResponderCard(
+                                                e.key,
+                                                e.value,
+                                                // Prefer the location stamped on
+                                                // the request at creation; fall
+                                                // back to the staff's current GPS.
+                                                request.location ??
+                                                    matchingProvider
+                                                        .hospitalLocation,
+                                                isDark,
+                                              ),
+                                            )
+                                            .toList(),
+                                  ),
+                          ),
+                          AppSpacing.gapLg,
+
+                          // Donor match visualizer
+                          AppSection(
+                            title: 'Donor Match Analyzer',
+                            child: matchingProvider.isLoading
+                                ? const SizedBox(
+                                    height: 200.0,
+                                    child: Center(
+                                      child: AppLoader(
+                                        message:
+                                            'Analyzing candidate matches...',
+                                      ),
+                                    ),
+                                  )
+                                : Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      if (matchingProvider.rankedDonors.isEmpty)
+                                        const EmptyState(
+                                          icon: Icons.group_off_outlined,
+                                          title: 'No Compatible Candidates',
+                                          message:
+                                              'There are no active eligible donors matching compatibility requirements.',
+                                        )
+                                      else ...[
+                                        // Notify action kept at the top so staff
+                                        // don't have to scroll past a long
+                                        // candidate list to reach it.
+                                        if (request.status ==
+                                                RequestStatus.pending ||
+                                            request.status ==
+                                                RequestStatus.matched) ...[
+                                          AppButton(
+                                            label:
+                                                matchingProvider
+                                                    .notificationsSent
+                                                ? 'Re-notify Candidates'
+                                                : 'Notify Matched Candidates',
+                                            onPressed: () =>
+                                                _notifyDonors(context),
+                                            isLoading:
+                                                matchingProvider.isLoading,
+                                            icon: Icons.send_outlined,
+                                          ),
+                                          AppSpacing.gapLg,
+                                        ],
+                                        ListView.separated(
+                                          shrinkWrap: true,
+                                          physics:
+                                              const NeverScrollableScrollPhysics(),
+                                          itemCount: matchingProvider
+                                              .rankedDonors
+                                              .length,
+                                          separatorBuilder: (context, index) =>
+                                              AppSpacing.gapMd,
+                                          itemBuilder: (context, index) {
+                                            final scored = matchingProvider
+                                                .rankedDonors[index];
+                                            return AppCard(
+                                              child: Row(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal:
+                                                              AppSpacing.sm,
+                                                          vertical:
+                                                              AppSpacing.xs,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      color: AppColors.primary
+                                                          .withValues(
+                                                            alpha: 0.1,
+                                                          ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            AppSpacing.radiusSm,
+                                                          ),
+                                                    ),
+                                                    child: Column(
+                                                      children: [
+                                                        Text(
+                                                          'Score',
+                                                          style: AppTypography
+                                                              .label
+                                                              .copyWith(
+                                                                color: AppColors
+                                                                    .primary,
+                                                              ),
+                                                        ),
+                                                        Text(
+                                                          '${scored.score}',
+                                                          style: AppTypography
+                                                              .bodyLg
+                                                              .copyWith(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                color: AppColors
+                                                                    .primary,
+                                                              ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  AppSpacing.gapMd,
+                                                  Expanded(
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          scored.user.fullName,
+                                                          style: AppTypography
+                                                              .bodyMd
+                                                              .copyWith(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                              ),
+                                                        ),
+                                                        Text(
+                                                          'Blood: ${scored.bloodGroup} • ${scored.donor.address}',
+                                                          style: AppTypography
+                                                              .bodySm
+                                                              .copyWith(
+                                                                color: isDark
+                                                                    ? AppColors
+                                                                          .darkTextSecondary
+                                                                    : AppColors
+                                                                          .textSecondary,
+                                                              ),
+                                                        ),
+                                                        AppSpacing.gapXs,
+                                                        Text(
+                                                          scored.reason,
+                                                          style: AppTypography
+                                                              .caption
+                                                              .copyWith(
+                                                                color: AppColors
+                                                                    .primary,
+                                                              ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ],
                                     ],
-                                  ],
-                                ),
-                        ),
-                      ],
+                                  ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   ),
                 ),
               ],

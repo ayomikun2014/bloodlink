@@ -55,10 +55,19 @@ class RequestProvider extends ChangeNotifier {
       .toList();
 
   int get openCount => _openRequests
-      .where((r) => r.status == RequestStatus.pending || r.status == RequestStatus.matched)
+      .where(
+        (r) =>
+            r.status == RequestStatus.pending ||
+            r.status == RequestStatus.matched,
+      )
       .length;
   int get emergencyCount => _openRequests
-      .where((r) => r.isEmergency && (r.status == RequestStatus.pending || r.status == RequestStatus.matched))
+      .where(
+        (r) =>
+            r.isEmergency &&
+            (r.status == RequestStatus.pending ||
+                r.status == RequestStatus.matched),
+      )
       .length;
 
   // ── Streams ───────────────────────────────────────────────────────────────
@@ -325,7 +334,9 @@ class RequestProvider extends ChangeNotifier {
             type: 'donor_approved',
             phone: donorPhone,
             fullName: donorName ?? '',
-            hospital: _selectedRequest?.id == requestId ? _selectedRequest?.hospital : null,
+            hospital: _selectedRequest?.id == requestId
+                ? _selectedRequest?.hospital
+                : null,
           ),
         );
       }

@@ -53,16 +53,22 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
       if (!context.mounted) return;
 
       if (success) {
-        AppDialogs.showSuccessSnack(context, 'Profile photo updated successfully!');
+        AppDialogs.showSuccessSnack(
+          context,
+          'Profile photo updated successfully!',
+        );
         // Refresh the cached UserModel in AuthProvider
-        final updatedUser = await UserService().getUser(authProvider.currentUser.uid);
+        final updatedUser = await UserService().getUser(
+          authProvider.currentUser.uid,
+        );
         if (updatedUser != null && context.mounted) {
           authProvider.updateCachedUser(updatedUser);
         }
       } else {
         AppDialogs.showErrorSnack(
           context,
-          donorProvider.errorMessage ?? 'Photo upload failed. Please try again.',
+          donorProvider.errorMessage ??
+              'Photo upload failed. Please try again.',
         );
       }
     }
@@ -79,10 +85,9 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
     if (confirmed == true && context.mounted) {
       await context.read<AuthProvider>().logout();
       if (context.mounted) {
-        Navigator.of(context).pushNamedAndRemoveUntil(
-          AppRoutes.authGate,
-          (route) => false,
-        );
+        Navigator.of(
+          context,
+        ).pushNamedAndRemoveUntil(AppRoutes.authGate, (route) => false);
       }
     }
   }
@@ -91,7 +96,8 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
     final confirmed = await AppDialogs.confirm(
       context,
       title: 'Delete Account Permanently',
-      message: 'Are you sure you want to permanently delete your account? This action is irreversible and will erase all your profile data and donation history.',
+      message:
+          'Are you sure you want to permanently delete your account? This action is irreversible and will erase all your profile data and donation history.',
       confirmLabel: 'Delete Permanently',
       isDestructive: true,
     );
@@ -101,17 +107,19 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
       try {
         final uid = context.read<AuthProvider>().currentUser.uid;
         await UserService().deleteUser(uid);
-        
+
         if (context.mounted) {
           await context.read<AuthProvider>().logout();
-          
+
           if (context.mounted) {
             AppDialogs.hideLoadingDialog(context); // 1. Hide loader first
-            AppDialogs.showSuccessSnack(context, 'Your account has been permanently deleted.');
-            Navigator.of(context).pushNamedAndRemoveUntil(
-              AppRoutes.authGate,
-              (route) => false,
+            AppDialogs.showSuccessSnack(
+              context,
+              'Your account has been permanently deleted.',
             );
+            Navigator.of(
+              context,
+            ).pushNamedAndRemoveUntil(AppRoutes.authGate, (route) => false);
           }
         }
       } catch (e) {
@@ -171,7 +179,10 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                           children: [
                             if (user.verificationStatus == 'pending')
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
                                   color: Colors.orange.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(4),
@@ -179,12 +190,19 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                                 ),
                                 child: const Text(
                                   'Pending Verification',
-                                  style: TextStyle(color: Colors.orange, fontSize: 11, fontWeight: FontWeight.bold),
+                                  style: TextStyle(
+                                    color: Colors.orange,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               )
                             else if (user.verificationStatus == 'scheduled')
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
                                   color: Colors.blue.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(4),
@@ -192,12 +210,19 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                                 ),
                                 child: const Text(
                                   'Blood Test Scheduled',
-                                  style: TextStyle(color: Colors.blue, fontSize: 11, fontWeight: FontWeight.bold),
+                                  style: TextStyle(
+                                    color: Colors.blue,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               )
                             else if (user.verificationStatus == 'verified')
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
                                   color: Colors.green.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(4),
@@ -205,7 +230,11 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                                 ),
                                 child: const Text(
                                   'Verified Donor',
-                                  style: TextStyle(color: Colors.green, fontSize: 11, fontWeight: FontWeight.bold),
+                                  style: TextStyle(
+                                    color: Colors.green,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                           ],
@@ -214,7 +243,9 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                         Text(
                           user.email,
                           style: AppTypography.bodySm.copyWith(
-                            color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                            color: isDark
+                                ? AppColors.darkTextSecondary
+                                : AppColors.textSecondary,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -222,7 +253,9 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                         AppButton(
                           label: 'Edit Profile Details',
                           onPressed: () {
-                            Navigator.of(context).pushNamed(AppRoutes.editProfile);
+                            Navigator.of(
+                              context,
+                            ).pushNamed(AppRoutes.editProfile);
                           },
                           isFullWidth: false,
                         ),
@@ -246,25 +279,33 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                           _ProfileInfoTile(
                             icon: Icons.phone_outlined,
                             label: 'Phone Number',
-                            value: user.phone.isNotEmpty ? user.phone : 'Not set',
+                            value: user.phone.isNotEmpty
+                                ? user.phone
+                                : 'Not set',
                           ),
                           const Divider(),
                           _ProfileInfoTile(
                             icon: Icons.water_drop_outlined,
                             label: 'Blood Type',
-                            value: user.bloodGroup.isNotEmpty ? user.bloodGroup : 'Not set',
+                            value: user.bloodGroup.isNotEmpty
+                                ? user.bloodGroup
+                                : 'Not set',
                           ),
                           const Divider(),
                           _ProfileInfoTile(
                             icon: Icons.scale_outlined,
                             label: 'Weight (kg)',
-                            value: donor != null ? '${donor.weightKg} kg' : '--',
+                            value: donor != null
+                                ? '${donor.weightKg} kg'
+                                : '--',
                           ),
                           const Divider(),
                           _ProfileInfoTile(
                             icon: Icons.location_on_outlined,
                             label: 'Address',
-                            value: donor != null && donor.address.isNotEmpty ? donor.address : 'No address set',
+                            value: donor != null && donor.address.isNotEmpty
+                                ? donor.address
+                                : 'No address set',
                           ),
                         ],
                       ),
@@ -280,7 +321,9 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                         children: [
                           SwitchListTile(
                             value: _notificationsEnabled,
-                            activeThumbColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                            activeThumbColor: isDark
+                                ? AppColors.darkPrimary
+                                : AppColors.primary,
                             onChanged: (val) {
                               setState(() => _notificationsEnabled = val);
                             },
@@ -288,7 +331,9 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                             subtitle: Text(
                               'Receive notification warnings when compatible requests arise.',
                               style: AppTypography.bodySm.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.textSecondary,
                               ),
                             ),
                             contentPadding: EdgeInsets.zero,
@@ -296,30 +341,44 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                           const Divider(),
                           SwitchListTile(
                             value: themeProvider.isDarkMode,
-                            activeThumbColor: isDark ? AppColors.darkPrimary : AppColors.primary,
+                            activeThumbColor: isDark
+                                ? AppColors.darkPrimary
+                                : AppColors.primary,
                             onChanged: (val) {
-                              themeProvider.setThemeMode(val ? ThemeMode.dark : ThemeMode.light);
+                              themeProvider.setThemeMode(
+                                val ? ThemeMode.dark : ThemeMode.light,
+                              );
                             },
                             title: const Text('Dark Color Theme'),
                             subtitle: Text(
                               'Adjust the interface display contrast scheme.',
                               style: AppTypography.bodySm.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.textSecondary,
                               ),
                             ),
                             contentPadding: EdgeInsets.zero,
                           ),
                           const Divider(),
                           ListTile(
-                            leading: const Icon(Icons.logout, color: AppColors.danger),
+                            leading: const Icon(
+                              Icons.logout,
+                              color: AppColors.danger,
+                            ),
                             title: const Text(
                               'Log Out',
-                              style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                color: AppColors.danger,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             subtitle: Text(
                               'Sign out of your account on this device.',
                               style: AppTypography.bodySm.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.textSecondary,
                               ),
                             ),
                             contentPadding: EdgeInsets.zero,
@@ -327,15 +386,23 @@ class _DonorProfileScreenState extends State<DonorProfileScreen> {
                           ),
                           const Divider(),
                           ListTile(
-                            leading: const Icon(Icons.delete_forever_outlined, color: AppColors.danger),
+                            leading: const Icon(
+                              Icons.delete_forever_outlined,
+                              color: AppColors.danger,
+                            ),
                             title: const Text(
                               'Delete Account',
-                              style: TextStyle(color: AppColors.danger, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                color: AppColors.danger,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             subtitle: Text(
                               'Permanently erase your account and donation history.',
                               style: AppTypography.bodySm.copyWith(
-                                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.textSecondary,
                               ),
                             ),
                             contentPadding: EdgeInsets.zero,
@@ -382,9 +449,7 @@ class _ProfileInfoTile extends StatelessWidget {
             width: 110.0,
             child: Text(
               label,
-              style: AppTypography.bodyMd.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppTypography.bodyMd.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
           AppSpacing.gapMd,
@@ -392,7 +457,9 @@ class _ProfileInfoTile extends StatelessWidget {
             child: Text(
               value,
               style: AppTypography.bodyMd.copyWith(
-                color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.textSecondary,
               ),
             ),
           ),

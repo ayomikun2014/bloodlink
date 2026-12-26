@@ -124,7 +124,8 @@ class UserProvider extends ChangeNotifier {
         await _notificationService.send(
           userId: uid,
           title: 'Blood Test Scheduled! 📅',
-          body: 'Your test is scheduled at $hospital on ${date.toLocal().toString().substring(0, 16)}.',
+          body:
+              'Your test is scheduled at $hospital on ${date.toLocal().toString().substring(0, 16)}.',
           type: NotificationType.eligibility,
           data: {
             'scheduledTestHospital': hospital,
@@ -164,7 +165,8 @@ class UserProvider extends ChangeNotifier {
         await _notificationService.send(
           userId: uid,
           title: 'Account Approved & Verified! 🎉',
-          body: 'Your profile has been approved. You are now an active verified donor.',
+          body:
+              'Your profile has been approved. You are now an active verified donor.',
           type: NotificationType.eligibility,
         );
       } catch (e) {

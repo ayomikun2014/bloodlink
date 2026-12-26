@@ -72,10 +72,7 @@ class _AppTextFieldState extends State<AppTextField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          widget.label,
-          style: AppTypography.label,
-        ),
+        Text(widget.label, style: AppTypography.label),
         AppSpacing.gapXs,
         TextFormField(
           controller: widget.controller,
@@ -148,16 +145,14 @@ class AppDropdownField<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final textColor = theme.textTheme.bodyMedium?.color ?? theme.colorScheme.onSurface;
+    final textColor =
+        theme.textTheme.bodyMedium?.color ?? theme.colorScheme.onSurface;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          label,
-          style: AppTypography.label,
-        ),
+        Text(label, style: AppTypography.label),
         AppSpacing.gapXs,
         DropdownButtonFormField<T>(
           initialValue: value,
@@ -166,10 +161,7 @@ class AppDropdownField<T> extends StatelessWidget {
           validator: validator,
           dropdownColor: theme.colorScheme.surface,
           style: AppTypography.bodyMd.copyWith(color: textColor),
-          decoration: InputDecoration(
-            hintText: hint,
-            enabled: enabled,
-          ),
+          decoration: InputDecoration(hintText: hint, enabled: enabled),
         ),
       ],
     );

@@ -35,10 +35,8 @@ Future<T> showBrandedLoader<T>(
         ),
       );
     },
-    pageBuilder: (context, animation, secondaryAnimation) => const PopScope(
-      canPop: false,
-      child: _BrandedLoaderContent(),
-    ),
+    pageBuilder: (context, animation, secondaryAnimation) =>
+        const PopScope(canPop: false, child: _BrandedLoaderContent()),
   );
 
   try {
@@ -80,13 +78,15 @@ class _BrandedLoaderContentState extends State<_BrandedLoaderContent>
       duration: const Duration(milliseconds: 1400),
     )..repeat(reverse: true);
 
-    _scaleAnimation = Tween<double>(begin: 0.85, end: 1.08).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 0.85,
+      end: 1.08,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
-    _glowAnimation = Tween<double>(begin: 4.0, end: 28.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _glowAnimation = Tween<double>(
+      begin: 4.0,
+      end: 28.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -159,9 +159,10 @@ class _BrandedLoaderWidgetState extends State<BrandedLoaderWidget>
       duration: const Duration(milliseconds: 1000),
     )..repeat(reverse: true);
 
-    _scaleAnimation = Tween<double>(begin: 0.7, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 0.7,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override

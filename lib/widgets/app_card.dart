@@ -89,7 +89,9 @@ class AppSection extends StatelessWidget {
             Text(
               title,
               style: AppTypography.headingSm.copyWith(
-                color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+                color: isDark
+                    ? AppColors.darkTextPrimary
+                    : AppColors.textPrimary,
               ),
             ),
             if (trailingLabel != null && onTrailingTap != null)

@@ -47,14 +47,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     if (!context.mounted) return;
 
     if (success) {
-      AppDialogs.showSuccessSnack(context, 'Password reset email sent successfully!');
+      AppDialogs.showSuccessSnack(
+        context,
+        'Password reset email sent successfully!',
+      );
       setState(() {
         _emailSent = true;
       });
     } else {
       AppDialogs.showErrorSnack(
         context,
-        authProvider.errorMessage ?? 'Failed to send password reset email. Please try again.',
+        authProvider.errorMessage ??
+            'Failed to send password reset email. Please try again.',
       );
     }
   }
@@ -65,9 +69,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return AppScaffold(
-      appBar: AppBar(
-        title: const Text('Reset Password'),
-      ),
+      appBar: AppBar(title: const Text('Reset Password')),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -81,7 +83,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       children: [
                         Icon(
                           Icons.mark_email_read_outlined,
-                          color: isDark ? AppColors.darkPrimary : AppColors.primary,
+                          color: isDark
+                              ? AppColors.darkPrimary
+                              : AppColors.primary,
                           size: 72.0,
                         ),
                         AppSpacing.gapMd,
@@ -95,7 +99,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           "We've sent a password reset link to ${_emailController.text.trim()}. Please check your inbox.",
                           textAlign: TextAlign.center,
                           style: AppTypography.bodyMd.copyWith(
-                            color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                            color: isDark
+                                ? AppColors.darkTextSecondary
+                                : AppColors.textSecondary,
                           ),
                         ),
                         AppSpacing.gapLg,
@@ -122,7 +128,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           Text(
                             'Enter your email address below and we will send you a link to reset your password.',
                             style: AppTypography.bodyMd.copyWith(
-                              color: isDark ? AppColors.darkTextSecondary : AppColors.textSecondary,
+                              color: isDark
+                                  ? AppColors.darkTextSecondary
+                                  : AppColors.textSecondary,
                             ),
                             textAlign: TextAlign.center,
                           ),

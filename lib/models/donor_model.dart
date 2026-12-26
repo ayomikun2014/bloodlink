@@ -88,7 +88,8 @@ class DonorModel {
         true,
       ),
       isEligible: Db.boolOr(map['isEligible'] ?? map['is_eligible'], false),
-      ineligibilityReason: map['ineligibilityReason'] as String? ??
+      ineligibilityReason:
+          map['ineligibilityReason'] as String? ??
           map['ineligibility_reason'] as String?,
       location: GeoPoint.fromJson(map['location']),
       address: map['address'] as String? ?? '',

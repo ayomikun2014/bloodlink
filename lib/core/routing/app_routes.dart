@@ -26,8 +26,6 @@ import 'package:bloodlink/views/admin/admin_shell.dart';
 import 'package:bloodlink/views/auth/admin_login_screen.dart';
 import 'package:bloodlink/views/shared/notification_screen.dart';
 
-
-
 /// The central routing registry for BloodLink.
 abstract final class AppRoutes {
   static const String splash = '/';
@@ -36,7 +34,7 @@ abstract final class AppRoutes {
   static const String login = '/login';
   static const String register = '/register';
   static const String forgotPassword = '/forgot-password';
-  
+
   // Admin login (web only)
   static const String adminLogin = '/admin-login';
 

@@ -48,7 +48,6 @@ class _AdminDonorsScreenState extends State<AdminDonorsScreen> {
     super.dispose();
   }
 
-
   /// Opens the uploaded blood test document in the browser / external viewer.
   /// Works on web (new tab) and mobile (external browser) via url_launcher.
   Future<void> _openTestResult(String url) async {
@@ -649,24 +648,40 @@ class _AdminDonorsScreenState extends State<AdminDonorsScreen> {
                   final confirmed = await AppDialogs.confirm(
                     context,
                     title: 'Delete Donor Account',
-                    message: 'Are you sure you want to permanently delete this donor account? This will erase their profile and donation records, and cannot be undone.',
+                    message:
+                        'Are you sure you want to permanently delete this donor account? This will erase their profile and donation records, and cannot be undone.',
                     confirmLabel: 'Delete Permanently',
                     isDestructive: true,
                   );
                   if (confirmed == true && context.mounted) {
-                    AppDialogs.showLoadingDialog(context, message: 'Deleting donor account...');
+                    AppDialogs.showLoadingDialog(
+                      context,
+                      message: 'Deleting donor account...',
+                    );
                     try {
                       await UserService().deleteUser(currentDonor.uid);
                       if (context.mounted) {
-                        AppDialogs.hideLoadingDialog(context); // 1. Hide loader first
+                        AppDialogs.hideLoadingDialog(
+                          context,
+                        ); // 1. Hide loader first
                         Navigator.pop(context); // 2. Close details drawer
-                        AppDialogs.showSuccessSnack(context, 'Donor account deleted successfully.');
-                        context.read<UserProvider>().startAllUsersStream(); // Refresh donor list
+                        AppDialogs.showSuccessSnack(
+                          context,
+                          'Donor account deleted successfully.',
+                        );
+                        context
+                            .read<UserProvider>()
+                            .startAllUsersStream(); // Refresh donor list
                       }
                     } catch (e) {
                       if (context.mounted) {
-                        AppDialogs.hideLoadingDialog(context); // Hide loader on error
-                        AppDialogs.showErrorSnack(context, 'Deletion failed: $e');
+                        AppDialogs.hideLoadingDialog(
+                          context,
+                        ); // Hide loader on error
+                        AppDialogs.showErrorSnack(
+                          context,
+                          'Deletion failed: $e',
+                        );
                       }
                     }
                   }
@@ -818,7 +833,8 @@ class _AdminDonorsScreenState extends State<AdminDonorsScreen> {
                                     ),
                                   ),
                                   AppSpacing.gapSm,
-                                  if (donorUser.verificationStatus == 'verified')
+                                  if (donorUser.verificationStatus ==
+                                      'verified')
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
                                         horizontal: 12.0,

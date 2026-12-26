@@ -16,10 +16,7 @@ import 'package:bloodlink/models/blood_request_model.dart';
 class RequestActivityStrip extends StatelessWidget {
   final BloodRequestModel request;
 
-  const RequestActivityStrip({
-    super.key,
-    required this.request,
-  });
+  const RequestActivityStrip({super.key, required this.request});
 
   Widget _buildItem(
     BuildContext context,
@@ -47,8 +44,12 @@ class RequestActivityStrip extends StatelessWidget {
               style: AppTypography.caption.copyWith(
                 fontWeight: FontWeight.bold,
                 color: isDark
-                    ? (hasActiveCount ? Colors.white : Colors.white.withValues(alpha: 0.25))
-                    : (hasActiveCount ? Colors.black87 : Colors.black.withValues(alpha: 0.25)),
+                    ? (hasActiveCount
+                          ? Colors.white
+                          : Colors.white.withValues(alpha: 0.25))
+                    : (hasActiveCount
+                          ? Colors.black87
+                          : Colors.black.withValues(alpha: 0.25)),
                 fontSize: 11.5,
               ),
             ),
@@ -60,10 +61,16 @@ class RequestActivityStrip extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTypography.caption.copyWith(
                 color: isDark
-                    ? (hasActiveCount ? Colors.white70 : Colors.white.withValues(alpha: 0.25))
-                    : (hasActiveCount ? Colors.black54 : Colors.black.withValues(alpha: 0.25)),
+                    ? (hasActiveCount
+                          ? Colors.white70
+                          : Colors.white.withValues(alpha: 0.25))
+                    : (hasActiveCount
+                          ? Colors.black54
+                          : Colors.black.withValues(alpha: 0.25)),
                 fontSize: 8.5,
-                fontWeight: hasActiveCount ? FontWeight.w600 : FontWeight.normal,
+                fontWeight: hasActiveCount
+                    ? FontWeight.w600
+                    : FontWeight.normal,
               ),
             ),
           ],

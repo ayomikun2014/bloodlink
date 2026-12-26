@@ -58,13 +58,10 @@ class DonorProvider extends ChangeNotifier {
   /// Cancel by calling [stopListening] on logout.
   void startListening(String uid) {
     _donorSub?.cancel();
-    _donorSub = _donorService.streamDonor(uid).listen(
-      (donor) {
-        _donor = donor;
-        _setState(ViewState.success);
-      },
-      onError: (e) => _setError('Could not load donor profile.'),
-    );
+    _donorSub = _donorService.streamDonor(uid).listen((donor) {
+      _donor = donor;
+      _setState(ViewState.success);
+    }, onError: (e) => _setError('Could not load donor profile.'));
   }
 
   /// Cancels the Firestore stream. Call on logout.

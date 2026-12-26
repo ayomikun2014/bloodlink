@@ -43,7 +43,16 @@ class _AddBloodUnitScreenState extends State<AddBloodUnitScreen> {
   bool _isReserved = false;
   bool _isSubmitting = false;
 
-  static const _bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+  static const _bloodGroups = [
+    'A+',
+    'A-',
+    'B+',
+    'B-',
+    'AB+',
+    'AB-',
+    'O+',
+    'O-',
+  ];
 
   @override
   void dispose() {
@@ -77,7 +86,9 @@ class _AddBloodUnitScreenState extends State<AddBloodUnitScreen> {
         storageLocation: _locationController.text.trim(),
         status: _isReserved ? UnitStatus.reserved : UnitStatus.available,
         addedBy: staff.uid,
-        reserveReason: _isReserved ? _reserveReasonController.text.trim() : null,
+        reserveReason: _isReserved
+            ? _reserveReasonController.text.trim()
+            : null,
         createdAt: DateTime.now(),
       );
 
@@ -144,18 +155,20 @@ class _AddBloodUnitScreenState extends State<AddBloodUnitScreen> {
                       padding: const EdgeInsets.all(AppSpacing.md),
                       decoration: BoxDecoration(
                         color: AppColors.info.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusMd,
+                        ),
                         border: Border.all(
                           color: AppColors.info.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.info_outline,
-                              color: isDark
-                                  ? AppColors.info
-                                  : AppColors.info,
-                              size: 20),
+                          Icon(
+                            Icons.info_outline,
+                            color: isDark ? AppColors.info : AppColors.info,
+                            size: 20,
+                          ),
                           AppSpacing.gapSm,
                           Expanded(
                             child: Text(
@@ -190,21 +203,24 @@ class _AddBloodUnitScreenState extends State<AddBloodUnitScreen> {
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 10),
+                              horizontal: 16,
+                              vertical: 10,
+                            ),
                             decoration: BoxDecoration(
                               color: selected
                                   ? AppColors.primary
                                   : isDark
-                                      ? AppColors.darkSurface
-                                      : AppColors.surface,
-                              borderRadius:
-                                  BorderRadius.circular(AppSpacing.radiusMd),
+                                  ? AppColors.darkSurface
+                                  : AppColors.surface,
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radiusMd,
+                              ),
                               border: Border.all(
                                 color: selected
                                     ? AppColors.primary
                                     : isDark
-                                        ? AppColors.darkOutline
-                                        : AppColors.outline,
+                                    ? AppColors.darkOutline
+                                    : AppColors.outline,
                               ),
                             ),
                             child: Text(
@@ -213,8 +229,8 @@ class _AddBloodUnitScreenState extends State<AddBloodUnitScreen> {
                                 color: selected
                                     ? Colors.white
                                     : isDark
-                                        ? AppColors.darkTextPrimary
-                                        : AppColors.textPrimary,
+                                    ? AppColors.darkTextPrimary
+                                    : AppColors.textPrimary,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -239,7 +255,10 @@ class _AddBloodUnitScreenState extends State<AddBloodUnitScreen> {
                       controller: _volumeController,
                       keyboardType: TextInputType.number,
                       validator: (v) {
-                        final req = Validators.required(v, 'Volume is required');
+                        final req = Validators.required(
+                          v,
+                          'Volume is required',
+                        );
                         if (req != null) return req;
                         final vol = int.tryParse(v!);
                         if (vol == null || vol < 200 || vol > 600) {
@@ -255,8 +274,10 @@ class _AddBloodUnitScreenState extends State<AddBloodUnitScreen> {
                       label: 'Storage Location',
                       hint: 'Fridge A – Shelf 2',
                       controller: _locationController,
-                      validator: (v) =>
-                          Validators.required(v, 'Storage location is required'),
+                      validator: (v) => Validators.required(
+                        v,
+                        'Storage location is required',
+                      ),
                       prefixIcon: const Icon(Icons.location_on_outlined),
                     ),
                     AppSpacing.gapMd,
